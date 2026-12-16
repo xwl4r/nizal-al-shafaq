@@ -1,6 +1,7 @@
 """Protected build: minified, compressed, scrambled; unlocks only on the hosts it was built for.
 python3 pack.py web|apk  ->  dist/<kind>.html"""
-import sys,subprocess,zlib,base64,os,struct,re
+import sys,subprocess,zlib,base64,os,struct,re,shutil
+ESB=os.environ.get('ESBUILD') or shutil.which('esbuild') or '/opt/npm-tools/node_modules/esbuild/bin/esbuild'  # set ESBUILD to point at a local install
 kind=sys.argv[1];HOST={'web':['itch.zone','itch.io'],'apk':['apk:android_asset']}[kind];M=0xffffffff
 h=open('index.html',encoding='utf8').read()
 def cut(a,b):
@@ -11,7 +12,7 @@ h=h.replace('<script src="lang.js"></script>','').replace('<script src="bodies.j
 i18=cut('<script>\n','</script>');main=cut('<script>\n','</script>')
 js='(()=>{'+open('lang.js',encoding='utf8').read()+i18+open('bodies.js').read()+'\n'+main+'\n})();'
 open('/tmp/in.js','w',encoding='utf8').write(js)
-js=subprocess.run(['/opt/npm-tools/node_modules/esbuild/bin/esbuild','/tmp/in.js','--minify','--charset=utf8','--target=es2019','--legal-comments=none'],capture_output=True,check=True).stdout
+js=subprocess.run([ESB,'/tmp/in.js','--minify','--charset=utf8','--target=es2019','--legal-comments=none'],capture_output=True,check=True).stdout
 mul=lambda a,b:(a*b)&M
 def H(s):
     a,b,c,d=1779033703,3144134277,1013904242,2773480762
@@ -42,7 +43,7 @@ const e=document.createElement('script');e.textContent=new TextDecoder().decode(
 wjs='['+','.join('['+','.join(map(str,w))+']' for w in wr)+']'
 ld=ld.replace('%W',wjs).replace('%C',str(chk)).replace('%L',str(len(js)))
 open('/tmp/ld.js','w',encoding='utf8').write(ld)
-ld=subprocess.run(['/opt/npm-tools/node_modules/esbuild/bin/esbuild','/tmp/ld.js','--minify','--charset=utf8','--target=es2019'],capture_output=True,check=True).stdout.decode().replace('%P',base64.b64encode(enc).decode())
+ld=subprocess.run([ESB,'/tmp/ld.js','--minify','--charset=utf8','--target=es2019'],capture_output=True,check=True).stdout.decode().replace('%P',base64.b64encode(enc).decode())
 h=h.replace('<p class="big" data-i="title"></p>','<p class="big" data-i="title">نزال الشفق</p>')
 h=re.sub(r'\n{2,}','\n',h).replace('</body>','<script>'+ld+'</script>\n</body>')
 assert h.count('<script')==1,h.count('<script')
