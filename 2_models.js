@@ -39,6 +39,7 @@ const ATH=46*D2,APH=8*D2;
 const b64=(s,T)=>{const r=atob(s),n=r.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=r.charCodeAt(i);return new T(u.buffer)};
 function rig(d){const R=BODIES[d.id],sx=R.sx,k=R.hk,h=p=>[p[0]*k,1.46+(p[1]-1.46)*k,p[2]*k],B=BIND.map(p=>p.slice());for(const s of[1,-1]){const o=s>0?3:6,q=s>0?9:12;B[o]=[s*sx,1.392,0];B[o+1]=[s*sx,1.124,0];B[o+2]=[s*sx,.879,0];B[q]=[s*.092,.93,0];B[q+1]=[s*.092,.51,0];B[q+2]=[s*.092,.09,0]}for(const i of[15,16,17])B[i]=h(BIND[i]);
  if(R.J)for(let i=0;i<NB;i++)B[i]=R.J[i].slice();// real models carry their own joints
+ if(d.id==='jamra'&&R.real&&R.ha){const T=jTail(R);B[15]=T;B[16]=[T[0],T[1]-.05,T[2]-.09];B[17]=[T[0],T[1]-.28,T[2]-.13]}// ponytail bones follow the tail
  const W=[],IB=new Float32Array(NB*16);for(let i=0;i<NB;i++){const p=PAR[i]<0?[0,0,0]:B[PAR[i]],t=M.trs(B[i][0]-p[0],B[i][1]-p[1],B[i][2]-p[2],0,0,i===3?ATH:i===6?-ATH:i===9?APH:i===12?-APH:0,1);W[i]=PAR[i]<0?t:M.mul(W[PAR[i]],t);const w=W[i],o=i*16;for(let r=0;r<3;r++)for(let c=0;c<3;c++)IB[o+c*4+r]=w[r*4+c];for(let r=0;r<3;r++)IB[o+12+r]=-(w[r*4]*w[12]+w[r*4+1]*w[13]+w[r*4+2]*w[14]);IB[o+15]=1}
  d.B=B;d.IB=IB;d.BW=W;return R}
 function buildFighter(d){const R=rig(d),m=new MB(1.6),w=d.wd,S=d.skin;
@@ -74,10 +75,15 @@ function buildFighter(d){const R=rig(d),m=new MB(1.6),w=d.wd,S=d.skin;
  if(d.id==='jamra'){const c=0xd32a22,c2=0xee4a2c;m.em=2;if(!R.real){cap(c);
   for(let i=0;i<5;i++){const x=(i-2)*.048;m.spike([x*.8,1.79,.055],[x*1.75,1.655+Math.abs(i-2)*-.012+(i===2?.02:0),.152-Math.abs(x)*.5],[x*.3,.03,.05],.032,i%2?c2:c,6,.55)}
   for(const s of[1,-1]){m.spike([s*.125,1.71,.05],[s*.15,1.46,.07],[s*.035,0,.01],.03,c,6,.6);m.spike([s*.13,1.68,.0],[s*.15,1.53,.0],[s*.03,0,0],.034,c2,6,.6)}
-  }m.ell([0,1.735,-.14],[.05,.05,.04],0xffb02e,{seg:10,rings:7});
+  }if(R.real&&R.ha){// real model: root tucked into the hair, tie on the hair surface, tail hangs close to the head
+  const T=jTail(R),A=(x,y,z)=>[T[0]+x,T[1]+y,T[2]+z];m.X=null;
+  m.wf=p=>{const s=Math.max(0,T[2]-p[2])+Math.max(0,T[1]-p[1]);return s<.18?[16,15,clamp((s-.06)/.08,0,1)]:[17,16,clamp((s-.28)/.12,0,1)]};
+  const tl=(ox,oy,k,cc)=>m.tube([A(0,-.02,.09),A(0,0,0),A(ox*.5,.015+oy*.3,-.045),A(ox,-.035+oy,-.085),A(ox*1.1,-.15+oy,-.115),A(ox*.9,-.31+oy,-.125),A(ox*.5,-.47+oy,-.115),A(0,-.6+oy,-.095)],[.05,.032,.046,.064,.068,.058,.036,.003].map(r=>r*k),8,cc);
+  tl(0,0,1,c);tl(.045,.04,.72,c2);tl(-.05,.07,.7,c);m.ell(A(0,0,-.004),[.042,.042,.026],0xffb02e,{seg:10,rings:7});m.wf=null;m.X=HR;m.em=0}
+  else{m.ell([0,1.735,-.14],[.05,.05,.04],0xffb02e,{seg:10,rings:7});
   m.wf=p=>{const z=-p[2]/R.hk;return z<.33?[16,15,clamp((z-.22)/.11,0,1)]:[17,16,clamp((z-.4)/.1,0,1)]};
   const tail=(ox,oy,k,cc)=>m.tube([[0,1.735,-.14],[ox*.5,1.77+oy*.4,-.22],[ox,1.72+oy,-.33],[ox*1.2,1.56+oy,-.43],[ox*.9,1.36+oy,-.5],[ox*.5,1.14+oy,-.52],[0,.98+oy,-.5]],[.03,.062,.082,.085,.07,.04,.003].map(r=>r*k),8,cc);
-  tail(0,0,1,c);tail(.05,.06,.72,c2);tail(-.055,.1,.7,c);m.wf=null;m.em=0}
+  tail(0,0,1,c);tail(.05,.06,.72,c2);tail(-.055,.1,.7,c);m.wf=null;m.em=0}}
  if(d.id==='ghaith'){const c=0xe2e9ee,c2=0xc9d6df;m.em=2;if(!R.real){cap(c,.99);
   for(let i=0;i<7;i++){const x=(i-3)*.032;m.spike([x,1.79-Math.abs(x)*.25,.075],[x*1.5,1.845-Math.abs(x)*.5,-.09],[0,.055,0],.034,i%2?c:c2,6,.7)}for(let i=0;i<9;i++)H(Math.PI+(i-4)*.4,.25,0,.07,i%2?c:c2,.05,-.02);}
   for(let i=0;i<9;i++){const a=(i-4)*.34;m.spike([Math.sin(a)*.1,1.535+Math.abs(i-4)*.016,Math.cos(a)*.1],[Math.sin(a)*.1,1.44+Math.abs(i-4)*.026,Math.cos(a)*.135],[0,0,.02],.034,i%2?c:c2,6,.7)}m.em=0}
@@ -105,6 +111,7 @@ function buildFighter(d){const R=rig(d),m=new MB(1.6),w=d.wd,S=d.skin;
  if(R.md){const n=R.mn,v=new Float32Array(m.v.slice(R.ml*14,(R.ml+n)*14)),b=new Float32Array(n*3);for(let i=0;i<n;i++)b.set(v.subarray(i*14,i*14+3),i*3);mesh.mor={lo:R.ml,n,v,b,D:b64(R.md,Int16Array),cur:0}}
  return{mesh,tex}}
 // real models: old head space (centre y 1.655, radius .132) onto the measured face: centre behind the face front by its half width; k widens it (hood over hair)
+function jTail(R){const h=R.ha,y=h[1]+.5*h[4];return[h[0],y,h[2]-h[5]*Math.sqrt(.75)-.012]}// ponytail root on the back of the real hair
 function hmap(b,k){const r=b[3],c=[0,b[1],b[2]+b[5]-r];return M.mul(M.trs(c[0],c[1],c[2],0,0,0,r/.132*k),M.trs(0,-1.655,0))}
 // real models: face states 1-3 are baked vertex offsets, written into the face's vertex range when the state changes
 function morph(m,s){const q=m.mor;if(!q||q.cur===s)return;q.cur=s;for(let i=0;i<q.n;i++)for(let k=0;k<3;k++)q.v[i*14+k]=q.b[i*3+k]+(s?q.D[((s-1)*q.n+i)*3+k]/12000:0);gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.bufferSubData(gl.ARRAY_BUFFER,q.lo*56,q.v)}
