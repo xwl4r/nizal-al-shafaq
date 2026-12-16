@@ -77,7 +77,8 @@ function camFollow(dt){const p=G.f[0],o=G.f[1],d=p.dist(),A=p.angTo(),por=ASP<1;
  const e=[m[0]-f[0]*D,.82+d*.085+hi*.3,m[2]-f[2]*D],t=[m[0],1.02+y*.85,m[2]],q=CAM.cut?1:1-Math.exp(-8*dt),qt=CAM.cut?1:1-Math.exp(-(fight?7:11)*dt);CAM.e=V.mix(CAM.e,e,q);CAM.t=V.mix(CAM.t,t,qt);
  CAM.fov=lerp(CAM.fov,44-(CALM?0:5*(G.punch||0))+(p.st==='dash'||p.st==='rush'?7:0),CAM.cut?1:Math.min(1,dt*12));CAM.roll*=.9;CAM.sy=por?.2:.0;CAM.sx=0;CAM.cut=0}
 // ---------- match flow ----------
-const S={me:0,op:1,sp:4,ar:0,df:1,kind:'quick',q:2,best:0,slot:'me',mu:4,fx:4,lang:'ar'};try{Object.assign(S,JSON.parse(localStorage.getItem('shafaq')||'{}'))}catch(e){}
+const MOB=APK||/; wv\)|Android/.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches;// phones, tablets and the Android app start on Light graphics
+const S={me:0,op:1,sp:4,ar:0,df:1,kind:'quick',q:MOB?1:2,best:0,slot:'me',mu:4,fx:4,lang:'ar'};try{Object.assign(S,JSON.parse(localStorage.getItem('shafaq')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('shafaq',JSON.stringify(S))}catch(e){}};
 let TOUR=null;const TASK=['cn','cu','cd','cs','dash','full','jutsu','sub','sup','ult'];
 const clr=()=>{for(const i of['#ban','#call','#say','#cb','#j0','#j1','#task'])$(i).hidden=true};
@@ -121,8 +122,7 @@ function release(b){if(b==='ck'&&IN.ck){IN.ck=false;const p=G.f[0];if(IN.ckT<.22
 function input(p,dt){let x=IN.x,y=IN.y;const k=IN.k;if(k.l)x-=1;if(k.r)x+=1;if(k.u)y+=1;if(k.d)y-=1;const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}const sa=Math.atan2(x,y);if(m<.2)IN.ref=null;else if(IN.ref==null||Math.abs(angd(IN.sa,sa))>.55){IN.ref=CAM.yaw;IN.sa=sa}const s=Math.sin(IN.ref??CAM.yaw),c=Math.cos(IN.ref??CAM.yaw);p.mx=s*y-c*x;p.mz=c*y+s*x;p.dir=y>.45&&y>=Math.abs(x)?'u':y<-.45&&-y>=Math.abs(x)?'d':Math.abs(x)>.5?'s':'n';if(IN.ck)IN.ckT+=dt;p.wC=IN.ck&&IN.ckT>.2;p.wG=IN.g}
 const GP0={};function pad(){let g;try{g=[...(navigator.getGamepads?navigator.getGamepads():[])].find(Boolean)}catch(e){}if(!g)return;const x=g.axes[0]||0,y=g.axes[1]||0,on=Math.hypot(x,y)>.22;if(on||GP0.s){IN.x=on?x:0;IN.y=on?-y:0;GP0.s=on}const m={0:'jp',1:'th',2:'at',3:'ck',4:'sp',5:'gd',6:'gd',7:'gd'};for(const i in m){const d=!!(g.buttons[i]&&g.buttons[i].pressed);if(d&&!GP0[i]){auInit();press(m[i])}if(!d&&GP0[i])release(m[i]);GP0[i]=d}}
 // ---------- HUD + UI ----------
-const PICS=[];
-function portraits(){const w=cv.width,h=cv.height;cv.width=cv.height=384;ASP=1;const keep=S.me;G.ar=0;for(let i=0;i<CH.length;i++){const f=new Fi(i,0,null),g=new Fi(i,1,null);f.foe=g;g.foe=f;f.reset();f.p=[0,0,0];f.yaw=0;f.cur.set(PO[IDLE[f.d.id]]);f.cur.fill(0,3,12);f.cur[4]=.3;f.cur[10]=-.3;f.cur[16]=.5;f.cur[31]=1.5;f.fk();f.cloth(0);f.gk=1;G.f=[f];G.cbg=f.el;G.cbf=f;G.t=i*1.37+.4;const y=1.6*f.sc;CAM.e=[.28,y+.02,1.5];CAM.t=[.0,y-.02,0];CAM.fov=28;CAM.fix=1;CAM.roll=0;CAM.sx=CAM.sy=0;EF.length=0;render(384,384);const c=document.createElement('canvas');c.width=c.height=200;c.getContext('2d').drawImage(cv,0,0,200,200);PICS.push(c.toDataURL('image/jpeg',.86))}G.cbg=null;CAM.fix=0;cv.width=w;cv.height=h}
+const PICS=CH.map(c=>'img/'+c.id+'.webp');// pre-rendered by tools/portraits.py
 const H={};
 function hudInit(){G.f.forEach((f,i)=>{const e=$(i?'#h1':'#h0');e.style.setProperty('--el','#'+f.d.el.toString(16).padStart(6,'0'));e.querySelector('img').src=PICS[f.ci];e.querySelector('.nm').textContent=f.d.nm;H[i]={hp:e.querySelector('.hp i'),lg:e.querySelector('.hp u'),ck:e.querySelector('.ck i'),sb:[...e.querySelectorAll('.sb s')],e,v:{}}});$('#bcol').style.setProperty('--el','#'+G.f[0].d.el.toString(16).padStart(6,'0'));H.l={};const s=G.sup[0];$('#b-sp').style.backgroundImage=s?`url(${PICS[s.ci]})`:'';$('#b-sp').hidden=!s}
 const setS=(o,k,el,p,v)=>{if(o[k]!==v){o[k]=v;el.style[p]=v}};
@@ -184,13 +184,15 @@ for(const b of document.querySelectorAll('#btns button')){const k=b.dataset.b;b.
 const KM={KeyW:'u',ArrowUp:'u',KeyS:'d',ArrowDown:'d',KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r'},KB={KeyJ:'at',KeyK:'jp',Space:'jp',KeyL:'th',KeyU:'ck',KeyI:'ck',ShiftLeft:'gd',KeyO:'gd',KeyE:'sp',KeyH:'sp'};
 addEventListener('keydown',e=>{if(G.mode!=='fight')return;if(KM[e.code]){IN.k[KM[e.code]]=1;e.preventDefault()}if(KB[e.code]){e.preventDefault();if(!e.repeat){auInit();press(KB[e.code])}}if((e.code==='Escape'||e.code==='KeyP')&&!G.over&&!e.repeat){onBack()}});
 addEventListener('keyup',e=>{if(KM[e.code])IN.k[KM[e.code]]=0;if(KB[e.code])release(KB[e.code])});
-addEventListener('blur',()=>{IN.k={};IN.g=IN.ck=false});document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.mode==='fight'&&!G.over&&!G.paused)show('pause')});
+addEventListener('blur',()=>{IN.k={};IN.g=IN.ck=false});document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.mode==='fight'&&!G.over&&!G.paused)show('pause');auLife(!document.hidden)});
+function auLife(on){const c=AU.c;if(!c)return;if(on){if(!document.hidden)c.resume?.()}else c.suspend?.()}
+addEventListener('pagehide',()=>auLife(false));addEventListener('pageshow',()=>auLife(true));window.onAppPause=()=>{auLife(false);if(G.mode==='fight'&&!G.over&&!G.paused)show('pause')};window.onAppResume=()=>auLife(true);// the Android app calls these from onPause/onResume
 addEventListener('contextmenu',e=>e.preventDefault());
 $('#pad').addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 // ---------- loop ----------
-function resize(){const a=$('#app'),w=a.clientWidth,h=a.clientHeight,d=Math.min(devicePixelRatio||1,S.q===2?2.5:1.4)*RES;VW=Math.max(2,Math.round(w*d));VH=Math.max(2,Math.round(h*d));if(cv.width!==VW||cv.height!==VH){cv.width=VW;cv.height=VH}ASP=w/h;a.classList.toggle('land',ASP>=1);fitAll()}
+function resize(){const a=$('#app'),w=a.clientWidth,h=a.clientHeight,d=Math.min(devicePixelRatio||1,S.q===2?2.5:1.25)*RES;VW=Math.max(2,Math.round(w*d));VH=Math.max(2,Math.round(h*d));if(cv.width!==VW||cv.height!==VH){cv.width=VW;cv.height=VH}ASP=w/h;a.classList.toggle('land',ASP>=1);fitAll()}
 addEventListener('resize',()=>{resize();CAM.cut=1});
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();window.STOP=true;S.q=1;save();$('#gmsg').textContent=tx('heavy');$('#nogl').hidden=false});
 let last=0,slow=0,fast=0;
 function frame(ts){if(window.STOP)return;requestAnimationFrame(frame);const rt=Math.min(.05,(ts-last)/1000||.016),raw=ts-last;last=ts;pad();if(!G.paused)step(rt);if(raw<200){if(raw>(S.q===2?36:24))slow++;else slow=Math.max(0,slow-.5);if(slow>50&&RES>.46){RES=Math.max(.46,RES-.12);slow=0;resize()}}collectFx();render(VW,VH);hud(rt);music()}
-setLang(S.lang);portraits();resize();setUI();goMenu();$('#load').hidden=true;requestAnimationFrame(frame);
+setLang(S.lang);resize();setUI();goMenu();$('#load').hidden=true;requestAnimationFrame(frame);
