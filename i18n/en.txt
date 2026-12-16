@@ -1,0 +1,177 @@
+Twilight Duel
+Six fighters. Four arenas. One blow ends it.
+Setting up the arena…
+Your device doesn't support WebGL2. Update your browser or try another device.
+The graphics are too heavy for your device. Reopen the game and it will start on Light graphics.
+Quick fight
+Tournament
+Survival
+Training
+How to play
+Settings
+Music
+Sound effects
+Graphics
+Max
+Light
+Rotate screen
+Language
+Done
+Best {0}
+You
+Partner
+Opponent
+Random
+Back
+Fight
+Start tournament
+Start training
+Start challenge
+Easy
+Medium
+Hard
+Twilight
+Crescent
+Ice
+Moon
+hits
+{0} damage
+Attack
+Jutsu
+Ultimate
+Jump
+Dash
+Shuriken
+Chakra
+Guard
+Swap
+Assist
+Awaken!
+Paused
+Resume
+Main menu
+Fight again
+Next opponent
+New tournament
+Try again
+You win!
+Twilight champion!
+You lose
+Final blow!
+Time's up
+Fight!
+Longest combo
+seconds
+Your rank
+Ultimate attack
+Your shadow
+Tap fast: attack power
+Tap [a] fast!
+Not enough chakra
+The ultimate needs 75% chakra
+You broke their guard!
+Your guard broke!
+Awakening is over
+Ultimate blocked!
+You won the clash!
+You lost the clash
+Assist returns in {0}s
+No swaps left
+Hold [c] to awaken!
+Beaten: {0}. You recovered a little, and the next one is harder.
+{0} beat their own shadow and took the title.
+One left: your shadow.
+Opponents left before the title: {0}
+{0} beat {1}.
+You stopped at {0}. Your best is {1}.
+{0} got you this time. Try [s] as soon as the combo starts.
+Neutral combo: keep tapping [a] with no direction until the last hit lands
+Up combo: push the stick up with [a], then keep tapping [a] until the last hit
+Down combo: pull the stick down with [a] until it finishes
+Side combo: stick left or right with [a] until it finishes
+Tap [c] then [j] to dash, and press [a] while dashing
+Hold [c] until the blue bar is full
+Tap [c] then [a] for a jutsu, and hit them with it
+Let them hit you, then press [s] mid-hit
+Press the assist button and let your partner join in
+Tap [c] twice then [a] for the ultimate
+All done
+You've learned every move. Keep practicing or go for a real fight.
+{0}'s combos
+[a] with no direction
+Up + [a], then continue in the air
+Down + [a]
+Left or right + [a]
+Mixing combos
+Every combo runs to 30 hits and then a finisher. Change the stick direction midway to switch to another combo.
+Charge
+Hold [c].
+Tap [c] then [a]. Costs 28% chakra.
+Tap [c] then [j]. Press [a] during it for a special attack, or hold the stick sideways to dodge.
+Tap [c] twice then [a]. Needs 75%, and a guard blocks it.
+While you're being hit, [g] turns into [s] and puts you behind them. You have 4 and they refill over time.
+Recover
+If you get launched, press [j] in the air to regain balance.
+When your health drops below 42%, fill your chakra and keep holding. The world turns grey and you hit harder for 18 seconds.
+The portrait button calls your partner to extend the combo or throw a jutsu. Returns after 15 seconds.
+Clash
+If your jutsu meets theirs, tap [a] fast to push it back.
+Ultimate boost
+Tap [a] fast during the scene to add up to 32% power.
+Keyboard
+WASD move, J attack, K jump, L shuriken, I chakra, Shift guard, E assist. Gamepads work if the device allows it.
+Haitham
+Sand Falconer
+Sand Falcon
+Falcon Dive
+Balanced. His falcon chases the enemy and his ultimate drops from the sky.
+Jamra
+Flame Dancer
+Ember Barrage
+Fire Blossom
+The fastest. Light combos and three fireballs, but less health.
+Ghaith
+Ice Warden
+Ice Fangs
+Frost Tomb
+The heaviest. His hits break guards and his ice bursts from the ground.
+Layl
+Eclipse Blade
+Crescent Blade
+Eclipse
+Long sword reach and a fast crescent wave that is hard to dodge.
+Raad
+Thunder Striker
+Chain Lightning
+Sky's Verdict
+A long staff with wide reach. His lightning lands on the enemy wherever they are.
+Reem
+Storm Dancer
+Blade Cyclone
+Eye of the Storm
+Twin ring blades that never stop. Her cyclone traps the enemy and spins them.
+Falcon Talons
+Rising Falcon
+Dune Sweeper
+Sand Step
+Ember Dance
+Sky Spark
+Flame Whirl
+Fire Cyclone
+Ice Fist
+Frost Lift
+Bear Throw
+Storm Hammer
+Night Edge
+Rising Crescent
+Shadow Harvest
+Eclipse Passage
+Thunder Drums
+Rising Lightning
+Sky Quake
+Staff Whirl
+Blade Breeze
+Rising Cyclone
+Wind Breaker
+Dance of Two Rings
+© 2026 Ayed Alharthi. All rights reserved.

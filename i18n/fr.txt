@@ -1,0 +1,177 @@
+Duel du Crépuscule
+Six combattants. Quatre arènes. Un coup pour en finir.
+Préparation de l'arène…
+Ton appareil ne prend pas en charge WebGL2. Mets le navigateur à jour ou essaie un autre appareil.
+Les graphismes sont trop lourds pour ton appareil. Rouvre le jeu, il démarrera en mode léger.
+Combat rapide
+Tournoi
+Survie
+Exercice
+Comment jouer
+Réglages
+Musique
+Effets sonores
+Graphismes
+Max
+Légers
+Pivoter l'écran
+Langue
+OK
+Record {0}
+Toi
+Partenaire
+Adversaire
+Au hasard
+Retour
+Combattre
+Lancer le tournoi
+Lancer l'exercice
+Lancer le défi
+Facile
+Moyen
+Difficile
+Crépuscule
+Croissant
+Glace
+Lune
+coups
+{0} dégâts
+Frappe
+Jutsu
+Ultime
+Saut
+Ruée
+Shuriken
+Chakra
+Garde
+Permut.
+Soutien
+Éveil !
+Pause
+Reprendre
+Menu principal
+Rejouer
+Adversaire suivant
+Nouveau tournoi
+Réessayer
+Victoire !
+Champion du Crépuscule !
+Défaite
+Coup fatal !
+Temps écoulé
+Combattez !
+Plus long combo
+secondes
+Ton rang
+Attaque ultime
+Ton ombre
+Tape vite : puissance du coup
+Tape [a] vite !
+Pas assez de chakra
+L'ultime demande 75 % de chakra
+Tu as brisé sa garde !
+Ta garde est brisée !
+L'éveil est terminé
+Ultime bloqué !
+Tu as gagné le choc !
+Tu as perdu le choc
+Soutien de retour dans {0} s
+Plus de permutation
+Maintiens [c] pour l'éveil !
+Vaincus : {0}. Tu récupères un peu, mais le prochain est plus dur.
+{0} a vaincu son ombre et remporté le titre.
+Il en reste un : ton ombre.
+Adversaires avant le titre : {0}
+{0} a battu {1}.
+Tu t'es arrêté à {0}. Ton record est {1}.
+{0} t'a eu cette fois. Essaie [s] dès le début du combo.
+Combo neutre : enchaîne [a] sans direction jusqu'au dernier coup
+Combo haut : stick vers le haut avec [a], puis continue [a] jusqu'au dernier coup
+Combo bas : stick vers le bas avec [a] jusqu'à la fin
+Combo côté : stick à gauche ou à droite avec [a] jusqu'à la fin
+Touche [c] puis [j] pour la ruée, et appuie sur [a] pendant la ruée
+Maintiens [c] jusqu'à remplir la barre bleue
+Touche [c] puis [a] pour un jutsu, et touche-le avec
+Laisse-le te frapper, puis appuie sur [s] en plein coup
+Appuie sur le bouton de soutien et laisse ton partenaire entrer
+Touche [c] deux fois puis [a] pour l'ultime
+Bravo
+Tu connais tous les mouvements. Continue ici ou passe à un vrai combat.
+Combos de {0}
+[a] sans direction
+Haut + [a], puis continue en l'air
+Bas + [a]
+Gauche ou droite + [a]
+Mélanger les combos
+Chaque combo va jusqu'à 30 coups puis un final. Change de direction en cours de route pour passer à un autre combo.
+Charger
+Maintiens [c].
+Touche [c] puis [a]. Coûte 28 % de chakra.
+Touche [c] puis [j]. Appuie sur [a] pendant la ruée pour une attaque spéciale, ou stick de côté pour esquiver.
+Touche [c] deux fois puis [a]. Demande 75 %, et la garde le bloque.
+Quand tu te fais frapper, [g] devient [s] et te place derrière lui. Tu en as 4, qui reviennent avec le temps.
+Se rétablir
+Si tu es projeté, appuie sur [j] en l'air pour reprendre l'équilibre.
+Sous 42 % de vie, remplis ton chakra et continue de maintenir. Le monde devient gris et tu frappes plus fort pendant 18 secondes.
+Le bouton portrait appelle ton partenaire pour prolonger le combo ou lancer un jutsu. Retour après 15 secondes.
+Choc
+Si ton jutsu rencontre le sien, tape [a] vite pour le repousser.
+Renforcer l'ultime
+Tape [a] vite pendant la scène pour ajouter jusqu'à 32 % de puissance.
+Clavier
+WASD bouger, J frappe, K saut, L shuriken, I chakra, Shift garde, E soutien. Les manettes marchent si l'appareil le permet.
+Haitham
+Fauconnier des Sables
+Faucon des Sables
+Piqué du Faucon
+Équilibré. Son faucon poursuit l'adversaire et son ultime tombe du ciel.
+Jamra
+Danseuse des Flammes
+Pluie de Braises
+Fleur de Feu
+La plus rapide. Combos légers et trois boules de feu, mais moins de vie.
+Ghaith
+Gardien de Glace
+Crocs de Glace
+Tombeau de Givre
+Le plus lourd. Ses coups brisent la garde et sa glace jaillit du sol.
+Layl
+Lame de l'Éclipse
+Lame du Croissant
+Éclipse
+Grande allonge au sabre et une onde rapide difficile à éviter.
+Raad
+Frappeur de Foudre
+Foudre en Chaîne
+Verdict du Ciel
+Long bâton, grande portée. Sa foudre tombe sur l'adversaire où qu'il soit.
+Reem
+Danseuse de la Tempête
+Cyclone de Lames
+Œil de la Tempête
+Deux lames circulaires sans répit. Son cyclone piège l'adversaire et le fait tourner.
+Serres du Faucon
+Envol du Faucon
+Balayage des Dunes
+Pas de Sable
+Danse des Braises
+Étincelle Céleste
+Tourbillon de Flammes
+Cyclone de Feu
+Poing de Glace
+Levée de Givre
+Projection de l'Ours
+Marteau de Tempête
+Lame de Nuit
+Croissant Montant
+Moisson d'Ombre
+Passage de l'Éclipse
+Tambours du Tonnerre
+Éclair Montant
+Secousse du Ciel
+Moulinet du Bâton
+Brise de Lames
+Cyclone Montant
+Brise-Vent
+Danse des Deux Anneaux
+© 2026 Ayed Alharthi. Tous droits réservés.

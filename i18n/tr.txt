@@ -1,0 +1,177 @@
+Alacakaranlık Düellosu
+Altı dövüşçü. Dört arena. Tek darbe bitirir.
+Arena hazırlanıyor…
+Cihazın WebGL2 desteklemiyor. Tarayıcıyı güncelle ya da başka bir cihaz dene.
+Grafikler cihazın için çok ağır. Oyunu yeniden aç, hafif grafiklerle başlayacak.
+Hızlı dövüş
+Turnuva
+Hayatta kal
+Antrenman
+Nasıl oynanır
+Ayarlar
+Müzik
+Ses efektleri
+Grafik
+En yüksek
+Hafif
+Ekranı döndür
+Dil
+Tamam
+Rekor {0}
+Sen
+Yoldaşın
+Rakip
+Rastgele
+Geri
+Dövüş
+Turnuvayı başlat
+Antrenmanı başlat
+Mücadeleyi başlat
+Kolay
+Orta
+Zor
+Alacakaranlık
+Hilal
+Buz
+Ay
+vuruş
+{0} hasar
+Vur
+Jutsu
+Final
+Zıpla
+Atıl
+Şuriken
+Çakra
+Savun
+Değiş
+Destek
+Uyanış!
+Duraklatıldı
+Devam et
+Ana menü
+Tekrar dövüş
+Sıradaki rakip
+Yeni turnuva
+Tekrar dene
+Kazandın!
+Alacakaranlık şampiyonu!
+Kaybettin
+Son darbe!
+Süre bitti
+Dövüş!
+En uzun kombo
+saniye
+Derecen
+Nihai saldırı
+Gölgen
+Hızlı dokun: vuruş gücü
+Hızla [a] tuşuna bas!
+Çakra yetmiyor
+Nihai saldırı için %75 çakra gerekli
+Savunmasını kırdın!
+Savunman kırıldı!
+Uyanış bitti
+Nihai saldırı engellendi!
+Çarpışmayı kazandın!
+Çarpışmayı kaybettin
+Destek {0} sn sonra döner
+Değişim hakkın kalmadı
+Uyanış için [c] tuşunu basılı tut!
+Yenilen: {0}. Biraz toparlandın, sıradaki daha zor.
+{0} kendi gölgesini yendi ve kupayı aldı.
+Bir kişi kaldı: gölgen.
+Kupaya kalan rakip: {0}
+{0}, {1} karşısında kazandı.
+{0} rakipte kaldın. Rekorun {1}.
+{0} bu kez kazandı. Kombo başlar başlamaz [s] dene.
+Düz kombo: son vuruşa kadar yön vermeden [a] tuşuna art arda bas
+Yukarı kombo: çubuğu yukarı it ve [a], son vuruşa kadar [a] ile sürdür
+Aşağı kombo: çubuğu aşağı çek ve bitene kadar [a]
+Yan kombo: çubuk sağa ya da sola, bitene kadar [a]
+Atılmak için [c] sonra [j], atılırken [a] tuşuna bas
+Mavi çubuk dolana kadar [c] tuşunu basılı tut
+Jutsu için [c] sonra [a], ve isabet ettir
+Sana vurmasına izin ver, vuruş sırasında [s] tuşuna bas
+Destek tuşuna bas, yoldaşın dövüşe katılsın
+Nihai saldırı için iki kez [c] sonra [a]
+Tamam
+Tüm hareketleri öğrendin. Çalışmaya devam et ya da gerçek dövüşe geç.
+Kombolar: {0}
+Yön vermeden [a]
+Yukarı + [a], sonra havada sürdür
+Aşağı + [a]
+Sağ ya da sol + [a]
+Komboları karıştır
+Her kombo 30 vuruşa kadar sürer ve bitirişle kapanır. Başka komboya geçmek için ortada yönü değiştir.
+Şarj
+[c] tuşunu basılı tut.
+[c] sonra [a]. %28 çakra harcar.
+[c] sonra [j]. Atılırken [a] özel saldırı yapar, çubuk yana ise kaçarsın.
+İki kez [c] sonra [a]. %75 gerekir ve savunma engeller.
+Sana vurulurken [g] tuşu [s] olur ve seni rakibin arkasına geçirir. 4 hakkın var, zamanla dolar.
+Toparlan
+Havaya savrulursan dengeni bulmak için [j] tuşuna bas.
+Canın %42 altına inince çakrayı doldur ve basılı tut. Dünya grileşir ve 18 saniye daha sert vurursun.
+Portreli tuş yoldaşını çağırır; komboyu uzatır ya da jutsu atar. 15 saniye sonra döner.
+Çarpışma
+Jutsun rakibinkiyle çarpışırsa geri itmek için hızla [a] tuşuna bas.
+Finali güçlendir
+Sahne sırasında hızla [a] tuşuna basarak %32'ye kadar güç ekle.
+Klavye
+WASD hareket, J vur, K zıpla, L şuriken, I çakra, Shift savun, E destek. Cihaz izin verirse oyun kolu da çalışır.
+Haitham
+Kumların Şahincisi
+Kum Şahini
+Şahin Dalışı
+Dengeli. Şahini rakibi kovalar, nihai saldırısı gökten iner.
+Jamra
+Alev Dansçısı
+Kor Yağmuru
+Ateş Çiçeği
+En hızlısı. Hafif kombolar ve üç ateş topu, ama canı daha az.
+Ghaith
+Buz Muhafızı
+Buz Dişleri
+Ayaz Mezarı
+En ağırı. Vuruşları savunma kırar, buzu yerden fışkırır.
+Layl
+Tutulma Kılıcı
+Hilal Kılıcı
+Tutulma
+Uzun kılıç menzili ve kaçması zor hızlı bir hilal dalgası.
+Raad
+Yıldırım Vurucu
+Zincir Şimşek
+Göğün Hükmü
+Uzun asa, geniş menzil. Yıldırımları rakibi nerede olsa bulur.
+Reem
+Fırtına Dansçısı
+Bıçak Kasırgası
+Fırtınanın Gözü
+Hiç durmayan iki halka bıçak. Kasırgası rakibi yakalar ve döndürür.
+Şahin Pençesi
+Şahin Yükselişi
+Kumul Süpürmesi
+Kum Adımı
+Kor Dansı
+Gök Kıvılcımı
+Alev Girdabı
+Ateş Kasırgası
+Buz Yumruğu
+Ayaz Kaldırışı
+Ayı Fırlatışı
+Fırtına Çekici
+Gece Kılıcı
+Yükselen Hilal
+Gölge Hasadı
+Tutulma Geçişi
+Gök Gürültüsü Davulu
+Yükselen Yıldırım
+Gök Sarsıntısı
+Asa Dönüşü
+Bıçak Esintisi
+Yükselen Kasırga
+Rüzgar Kıran
+İki Halka Dansı
+© 2026 Ayed Alharthi. Tüm hakları saklıdır.

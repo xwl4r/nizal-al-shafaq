@@ -1,0 +1,177 @@
+Duello del Crepuscolo
+Sei lottatori. Quattro arene. Un colpo decide tutto.
+Preparo l'arena…
+Il tuo dispositivo non supporta WebGL2. Aggiorna il browser o prova un altro dispositivo.
+La grafica è troppo pesante per il tuo dispositivo. Riapri il gioco e partirà in modalità leggera.
+Lotta rapida
+Torneo
+Sopravvivi
+Pratica
+Come si gioca
+Impostazioni
+Musica
+Effetti sonori
+Grafica
+Massima
+Leggera
+Ruota schermo
+Lingua
+Fatto
+Record {0}
+Tu
+Compagno
+Avversario
+A caso
+Indietro
+Combatti
+Inizia il torneo
+Inizia la pratica
+Inizia la sfida
+Facile
+Medio
+Difficile
+Crepuscolo
+Falce
+Ghiaccio
+Luna
+colpi
+{0} danni
+Colpo
+Jutsu
+Finale
+Salto
+Scatto
+Shuriken
+Chakra
+Difesa
+Scambio
+Aiuto
+Risveglio!
+Pausa
+Riprendi
+Menu principale
+Rivincita
+Prossimo avversario
+Nuovo torneo
+Riprova
+Hai vinto!
+Campione del Crepuscolo!
+Hai perso
+Colpo finale!
+Tempo scaduto
+Combatti!
+Combo più lunga
+secondi
+Il tuo grado
+Attacco finale
+La tua ombra
+Tocca veloce: potenza del colpo
+Tocca [a] veloce!
+Chakra insufficiente
+L'attacco finale richiede 75% di chakra
+Hai rotto la sua difesa!
+La tua difesa è rotta!
+Il risveglio è finito
+Attacco finale parato!
+Hai vinto lo scontro!
+Hai perso lo scontro
+L'aiuto torna tra {0} s
+Nessuno scambio rimasto
+Tieni premuto [c] per il risveglio!
+Battuti: {0}. Hai recuperato un po', ma il prossimo è più forte.
+{0} ha battuto la propria ombra e vinto il titolo.
+Ne resta uno: la tua ombra.
+Avversari prima del titolo: {0}
+{0} ha battuto {1}.
+Ti sei fermato a {0}. Il tuo record è {1}.
+{0} ti ha battuto. Prova [s] appena inizia la combo.
+Combo neutra: premi [a] di seguito senza direzione fino all'ultimo colpo
+Combo in alto: levetta su con [a], poi continua [a] fino all'ultimo colpo
+Combo in basso: levetta giù con [a] fino alla fine
+Combo laterale: levetta a sinistra o destra con [a] fino alla fine
+Tocca [c] poi [j] per lo scatto, e premi [a] mentre scatti
+Tieni premuto [c] finché la barra blu è piena
+Tocca [c] poi [a] per un jutsu, e colpiscilo
+Lasciati colpire, poi premi [s] durante il colpo
+Premi il pulsante aiuto e fai entrare il compagno
+Tocca [c] due volte poi [a] per l'attacco finale
+Fatto
+Conosci tutte le mosse. Continua a esercitarti o vai a una lotta vera.
+Combo di {0}
+[a] senza direzione
+Su + [a], poi continua in aria
+Giù + [a]
+Sinistra o destra + [a]
+Mescolare le combo
+Ogni combo arriva a 30 colpi e si chiude con un finale. Cambia direzione a metà per passare a un'altra combo.
+Carica
+Tieni premuto [c].
+Tocca [c] poi [a]. Costa 28% di chakra.
+Tocca [c] poi [j]. Premi [a] durante lo scatto per un attacco speciale, o levetta di lato per schivare.
+Tocca [c] due volte poi [a]. Serve il 75%, e la difesa lo blocca.
+Mentre vieni colpito, [g] diventa [s] e ti porta alle sue spalle. Ne hai 4 e si ricaricano col tempo.
+Recupero
+Se vieni lanciato, premi [j] in aria per ritrovare l'equilibrio.
+Sotto il 42% di vita, riempi il chakra e tieni premuto. Il mondo diventa grigio e colpisci più forte per 18 secondi.
+Il pulsante col ritratto chiama il compagno per allungare la combo o lanciare un jutsu. Torna dopo 15 secondi.
+Scontro
+Se il tuo jutsu incontra il suo, tocca [a] veloce per respingerlo.
+Potenzia il finale
+Tocca [a] veloce durante la scena per aggiungere fino al 32% di potenza.
+Tastiera
+WASD movimento, J colpo, K salto, L shuriken, I chakra, Shift difesa, E aiuto. I controller funzionano se il dispositivo lo permette.
+Haitham
+Falconiere delle Sabbie
+Falco di Sabbia
+Picchiata del Falco
+Equilibrato. Il suo falco insegue l'avversario e l'attacco finale cade dal cielo.
+Jamra
+Danzatrice delle Fiamme
+Pioggia di Braci
+Fiore di Fuoco
+La più veloce. Combo leggere e tre palle di fuoco, ma meno vita.
+Ghaith
+Custode del Ghiaccio
+Zanne di Ghiaccio
+Tomba di Gelo
+Il più pesante. I suoi colpi rompono la difesa e il ghiaccio sorge dal suolo.
+Layl
+Lama dell'Eclissi
+Lama della Falce
+Eclissi
+Lunga portata con la spada e un'onda veloce difficile da schivare.
+Raad
+Araldo del Tuono
+Fulmini a Catena
+Verdetto del Cielo
+Bastone lungo e ampia portata. I suoi fulmini colpiscono l'avversario ovunque.
+Reem
+Danzatrice della Tempesta
+Ciclone di Lame
+Occhio del Ciclone
+Due lame ad anello senza sosta. Il suo ciclone intrappola l'avversario e lo fa girare.
+Artigli del Falco
+Ascesa del Falco
+Spazzata delle Dune
+Passo di Sabbia
+Danza delle Braci
+Scintilla del Cielo
+Vortice di Fiamme
+Ciclone di Fuoco
+Pugno di Ghiaccio
+Sollevamento Gelido
+Presa dell'Orso
+Martello di Tempesta
+Lama Notturna
+Falce Ascendente
+Raccolto d'Ombra
+Passaggio dell'Eclissi
+Tamburi del Tuono
+Fulmine Ascendente
+Scossa del Cielo
+Mulinello del Bastone
+Brezza di Lame
+Ciclone Ascendente
+Spezzavento
+Danza dei Due Anelli
+© 2026 Ayed Alharthi. Tutti i diritti riservati.

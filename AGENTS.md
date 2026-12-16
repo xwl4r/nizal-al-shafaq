@@ -1,0 +1,67 @@
+# نزال الشفق (Twilight Duel) – handoff
+
+3D anime arena fighter, played like the Ninja Storm games. Owner: عايض الحارثي (Ayed Alharthi). Vanilla JS + raw WebGL2, no libraries. Runs in the browser and as an Android APK (WebView).
+
+**Talk to the owner in Saudi-dialect Arabic, short and direct. He wants you to do the work end to end: do not hand him manual steps unless only he can do them (a login, a purchase, testing on his phone). Tell him plainly what you could not test.**
+
+## Goal
+He finds the fighters unconvincing: plain round heads, simple faces and hair, box-like fists, muscles lost in shadow. Bring them as close as possible to the *quality* of a Storm-style anime game. File size may grow a lot.
+
+Do it in this order, and show him one finished fighter before doing the rest:
+1. **Haitham only.** Replace the code-sculpted mesh with a real anime model (see Pipeline).
+2. Fix the lighting so faces and muscles read in every arena. Worst case is the moon lake (`AR[3]`), where the key light `L` sits behind the fighter. Consider a camera-side key light for fighters only.
+3. When he approves, do jamra, ghaith, layl, raad, reem.
+4. Replace hand-written poses with motion-capture clips where they look better. Keep hit timing.
+
+## Hard rules
+- Original characters only. Never use, rip, trace or imitate Naruto, Dragon Ball or any other franchise's characters, models, costumes, symbols or animations. Style and quality are the reference, not the content.
+- Only use assets whose licence allows use in a distributed, possibly commercial game (CC0 preferred). Open the licence page yourself, and record source, author and licence in `ASSETS.md`. If a licence is unclear, skip the asset.
+- The signing key is NOT in this package. He keeps it in a private backup. Never ask him to paste it in chat, never commit or upload it, never generate a new one for this package name: updates must be signed with the same key.
+- Keep the © line (`rights` string) on the title screen.
+- Keep gameplay as it is: 30-hit combos, 4 combo directions, jutsu, clash, awakening, swap, assist, all modes, 15 languages.
+- No sun glare, light shafts, film grain, chromatic aberration or radial blur. He asked for those to be removed.
+
+## Setup
+- Python 3 and Node. `python build.py` joins the parts into `index.html`. Open it through a local server: `python -m http.server`.
+- Use Git from the first minute and commit before each change.
+- Test scripts (`t.py`, `sim.py`, `flow.py`, `land.py`, `lang_t.py`) use Playwright and write to `/tmp`. On Windows use WSL, or change those paths first. Importing `t.py` writes a test page that exposes `window.T`.
+- `pack.py` has a hard-coded path to esbuild. Point it to a local install.
+
+## Files
+| File | Contents |
+| --- | --- |
+| `head.html` | page shell, CSS, menus, HUD, settings |
+| `0_i18n.js`, `i18n/*.txt`, `i18n/gen.py` | strings. One line per key, same order as `keys.txt`. `python i18n/gen.py` writes `lang.js` |
+| `1_engine.js` | WebGL helpers, shaders (`PM` characters and world, `PS` sky, `PG` ground, `PC` composite), mesh builder, particles |
+| `2_models.js` | roster `CH`, face textures `faceTex`, `rig()`, `buildFighter()` (heads and hair are built here), arenas `AR` |
+| `3_game.js` | poses `PO`, fighter class `Fi`, hits, projectiles, AI |
+| `3a_moves.js` | moves `MV`, combo lists `KIT` |
+| `3b_sys.js` | assist, jutsu clash, awakening |
+| `4a_render.js` | render targets, shadows, bloom, `world()`, `render()` |
+| `4_main.js` | audio, ultimate cutscenes, camera, match flow, input, UI |
+| `bodies.js` | generated body meshes, from `sculpt/` |
+| `pack.py` | minified, scrambled build locked to itch.io (`web`) or the APK (`apk`) |
+| `apk/` | hand-written APK builder, no Android SDK |
+
+## Skeleton and mesh format
+- Metres, y up, fighter faces +z, +x is the fighter's LEFT.
+- 18 bones: 0 hips, 1 chest, 2 head, 3/4/5 left upper arm, forearm, hand, 6/7/8 right, 9/10/11 left thigh, shin, foot, 12/13/14 right, 15/16/17 hair tail. Parents in `PAR`, rest positions in `BIND` and `rig()`.
+- Rest pose is an A-pose: arms 46° from vertical, legs 8°. Must match `ATH`/`APH` in `2_models.js`.
+- Vertex: 14 floats: pos3, normal3, colour3, (boneA, boneB, weightA), uv2. `uv.x`: >=0 face texture, -1 plain (then `uv.y` is baked occlusion), -2 emissive, -3 hair highlight.
+- Weapons and props are attached with `on(bone, ...)` in `buildFighter`.
+
+## Pipeline for real models
+1. Get a base anime humanoid as VRM or glTF with a suitable licence. He can also export his own from VRoid Studio, but do not depend on it.
+2. Script Blender headless (`blender -b -P script.py`) to restyle it as this game's character: outfit, colours, hair, build (see `CH` and the current look), fists closed, then pose it into the A-pose above.
+3. Write an offline converter: map the humanoid bones to the 18 bones (fold fingers into the hand, spine into the chest), keep the 2 strongest weights, pack textures into one atlas per fighter, export binary data.
+4. Extend the vertex format and `PM` shader with an albedo atlas and keep the cel ramp, outline pass and shadow pass. Bake the 4 face states (normal, hurt, shout, blink) from the model's expressions.
+5. Optional mocap: retarget clips offline to the 18 bones and sample them into pose keys.
+
+Budget: about 25k triangles and one 2048 atlas per fighter, 60 fps target on a mid-range phone, APK under about 60 MB. Keep the light graphics option working.
+
+## Before you say it is done
+- Look at renders yourself: every fighter, front, side and back, in idle, punch, kick, hurt, in all 4 arenas, plus the portraits and ultimate close-ups.
+- `sim.py` must report `bad 0` (60 AI matches). Run `flow.py` for all modes.
+- No console errors.
+- Android release: the owner puts `key.pem` in `apk/` himself, then `python pack.py apk`, `python apk/make.py 3` (3 = next versionCode, raise it every release), `python apk/check.py`. Remove the key afterwards. Package `com.nizal.shafaq`.
+- Google Play would additionally need targetSdk 36 and an AAB.

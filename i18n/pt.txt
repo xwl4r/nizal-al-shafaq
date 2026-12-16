@@ -1,0 +1,177 @@
+Duelo do Crepúsculo
+Seis lutadores. Quatro arenas. Um golpe decide tudo.
+Preparando a arena…
+Seu aparelho não suporta WebGL2. Atualize o navegador ou tente outro aparelho.
+Os gráficos são pesados demais para o seu aparelho. Abra o jogo de novo e ele começará no modo leve.
+Luta rápida
+Torneio
+Sobreviver
+Treino
+Como jogar
+Ajustes
+Música
+Efeitos sonoros
+Gráficos
+Máximo
+Leve
+Girar tela
+Idioma
+Pronto
+Recorde {0}
+Você
+Parceiro
+Rival
+Aleatório
+Voltar
+Lutar
+Começar torneio
+Começar treino
+Começar desafio
+Fácil
+Médio
+Difícil
+Crepúsculo
+Crescente
+Gelo
+Lua
+golpes
+{0} de dano
+Golpe
+Jutsu
+Final
+Pulo
+Avanço
+Shuriken
+Chakra
+Defesa
+Troca
+Apoio
+Despertar!
+Pausa
+Continuar
+Menu principal
+Lutar de novo
+Próximo rival
+Novo torneio
+Tentar de novo
+Você venceu!
+Campeão do Crepúsculo!
+Você perdeu
+Golpe final!
+Tempo esgotado
+Lutem!
+Maior combo
+segundos
+Seu nível
+Ataque supremo
+Sua sombra
+Toque rápido: força do golpe
+Toque [a] rápido!
+Chakra insuficiente
+O ataque final precisa de 75% de chakra
+Você quebrou a defesa!
+Sua defesa quebrou!
+O despertar acabou
+Ataque final bloqueado!
+Você venceu o choque!
+Você perdeu o choque
+Apoio volta em {0} s
+Sem trocas restantes
+Segure [c] para despertar!
+Vencidos: {0}. Você recuperou um pouco, e o próximo é mais forte.
+{0} venceu a própria sombra e levou o título.
+Falta um: sua sombra.
+Rivais até o título: {0}
+{0} venceu {1}.
+Você parou em {0}. Seu recorde é {1}.
+{0} venceu desta vez. Tente [s] assim que o combo começar.
+Combo neutro: aperte [a] em sequência, sem direção, até o último golpe
+Combo para cima: direcional para cima com [a] e continue [a] até o último golpe
+Combo para baixo: direcional para baixo com [a] até terminar
+Combo lateral: direcional para um lado com [a] até terminar
+Toque [c] e depois [j] para avançar, e aperte [a] durante o avanço
+Segure [c] até encher a barra azul
+Toque [c] e depois [a] para um jutsu, e acerte o rival
+Deixe ele bater e aperte [s] no meio do golpe
+Aperte o botão de apoio e deixe seu parceiro entrar
+Toque [c] duas vezes e depois [a] para o ataque final
+Pronto
+Você aprendeu todos os golpes. Continue treinando ou vá para uma luta de verdade.
+Combos de {0}
+[a] sem direção
+Cima + [a] e continue no ar
+Baixo + [a]
+Esquerda ou direita + [a]
+Misturar combos
+Cada combo vai até 30 golpes e termina com um arremate. Mude a direção no meio para trocar de combo.
+Carregar
+Segure [c].
+Toque [c] e depois [a]. Gasta 28% de chakra.
+Toque [c] e depois [j]. Aperte [a] durante o avanço para um ataque especial, ou direcional para o lado para esquivar.
+Toque [c] duas vezes e depois [a]. Precisa de 75%, e a defesa bloqueia.
+Enquanto apanha, [g] vira [s] e coloca você atrás do rival. São 4, e voltam com o tempo.
+Recuperar
+Se for lançado, aperte [j] no ar para recuperar o equilíbrio.
+Com menos de 42% de vida, encha o chakra e continue segurando. O mundo fica cinza e você bate mais forte por 18 segundos.
+O botão com retrato chama seu parceiro para estender o combo ou lançar um jutsu. Volta em 15 segundos.
+Choque
+Se o seu jutsu encontrar o do rival, toque [a] rápido para empurrar.
+Reforçar o final
+Toque [a] rápido durante a cena para somar até 32% de força.
+Teclado
+WASD mover, J golpe, K pulo, L shuriken, I chakra, Shift defesa, E apoio. Controles funcionam se o aparelho permitir.
+Haitham
+Falcoeiro das Areias
+Falcão de Areia
+Mergulho do Falcão
+Equilibrado. Seu falcão persegue o rival e o ataque final cai do céu.
+Jamra
+Dançarina das Chamas
+Chuva de Brasas
+Flor de Fogo
+A mais rápida. Combos leves e três bolas de fogo, mas menos vida.
+Ghaith
+Guardião do Gelo
+Presas de Gelo
+Túmulo de Gelo
+O mais pesado. Seus golpes quebram defesas e o gelo brota do chão.
+Layl
+Lâmina do Eclipse
+Lâmina Crescente
+Eclipse
+Longo alcance com a espada e uma onda rápida difícil de desviar.
+Raad
+Arauto do Trovão
+Raios em Cadeia
+Juízo do Céu
+Bastão longo e grande alcance. Seus raios caem no rival onde ele estiver.
+Reem
+Dançarina da Tempestade
+Ciclone de Lâminas
+Olho da Tempestade
+Dois anéis cortantes que nunca param. Seu ciclone prende o rival e o faz girar.
+Garras do Falcão
+Subida do Falcão
+Varredura das Dunas
+Passo de Areia
+Dança das Brasas
+Faísca do Céu
+Redemoinho de Chamas
+Ciclone de Fogo
+Punho de Gelo
+Elevação de Geada
+Arremesso do Urso
+Martelo da Tempestade
+Lâmina da Noite
+Crescente Ascendente
+Colheita das Sombras
+Passagem do Eclipse
+Tambores do Trovão
+Raio Ascendente
+Abalo do Céu
+Giro do Bastão
+Brisa de Lâminas
+Ciclone Ascendente
+Quebra-Vento
+Dança dos Dois Anéis
+© 2026 Ayed Alharthi. Todos os direitos reservados.
