@@ -1,13 +1,14 @@
+import pw
 import sys
 from playwright.sync_api import sync_playwright
 from PIL import Image
 langs=sys.argv[1].split(',');por=len(sys.argv)>2
 with sync_playwright() as p:
-    b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+    b=pw.launch(p)
     W,H=(390,800) if por else (800,370)
     rows=[]
     for l in langs:
-        pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=1,has_touch=True);pg.on('pageerror',lambda e:print(l,'ERR',str(e)[:600]));pg.on('console',lambda m:m.type=='error' and print(l,m.text[:300]));pg.add_init_script(f"window.STOP=true;localStorage.setItem('shafaq','{{\"lang\":\"{l}\"}}')");pg.goto(__import__('pathlib').Path('tmp/test.html').resolve().as_uri())
+        pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=1,has_touch=True);pg.on('pageerror',lambda e:print(l,'ERR',str(e)[:600]));pg.on('console',lambda m:m.type=='error' and print(l,m.text[:300]));pg.add_init_script(f"window.STOP=true;localStorage.setItem('shafaq','{{\"lang\":\"{l}\"}}')");pg.goto(pw.TEST)
         E=lambda j:pg.evaluate('()=>{'+j+'}');im=[]
         def S():
             E('T.R()');pg.screenshot(path='tmp/_.png');im.append(Image.open('tmp/_.png').convert('RGB').copy())

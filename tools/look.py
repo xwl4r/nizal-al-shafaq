@@ -1,4 +1,4 @@
-"""Renders one fighter for a visual check: python look.py [fighter index] [arena...] (default 0 = Haitham). Writes tmp/look_*_3d.png and a sheet per arena, tmp/sheet_a{n}.png
+"""Renders one fighter for a visual check: python tools/look.py [fighter index] [arena...] (default 0 = Haitham). Writes tmp/look_*_3d.png and a sheet per arena, tmp/sheet_a{n}.png
 Per arena: wide, face, front/side/back, punch, kick, hurt, portrait framing and the awakening close-up."""
 import sys,t
 from PIL import Image

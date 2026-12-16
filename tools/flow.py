@@ -1,9 +1,10 @@
+import pw
 from playwright.sync_api import sync_playwright
 from d2 import grid
 def shot(pg,n):pg.evaluate('()=>T.R()');pg.screenshot(path=f'tmp/{n}.png')
 with sync_playwright() as p:
-    b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
-    pg=b.new_page(viewport={'width':390,'height':760},device_scale_factor=1.3,has_touch=True);pg.on('pageerror',lambda e:print('ERR',str(e)[:900]));pg.add_init_script('window.STOP=true');pg.goto(__import__('pathlib').Path('tmp/test.html').resolve().as_uri())
+    b=pw.launch(p)
+    pg=b.new_page(viewport={'width':390,'height':760},device_scale_factor=1.3,has_touch=True);pg.on('pageerror',lambda e:print('ERR',str(e)[:900]));pg.add_init_script('window.STOP=true');pg.goto(pw.TEST)
     E=lambda j:pg.evaluate('()=>{'+j+'}')
     tk=lambda l:print(l,E("return [T.G.task,T.G.f[0].st,T.G.f[1].st,Math.round(T.G.f[0].ck),T.G.f[0].best].join()"))
     def tap(x):E(f"T.press('{x}');T.release('{x}')")

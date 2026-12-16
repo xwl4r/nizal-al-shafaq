@@ -1,0 +1,12 @@
+{
+  "name": "nizal-al-shafaq",
+  "private": true,
+  "description": "Twilight Duel (نزال الشفق). Dev tools only: the game itself has no npm dependencies.",
+  "scripts": {
+    "build": "python build.py dist",
+    "serve": "python -m http.server 8765"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

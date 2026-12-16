@@ -5,3 +5,10 @@ dist/
 __pycache__/
 tmp/
 models/src/
+node_modules/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.keystore
