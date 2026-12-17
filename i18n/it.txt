@@ -187,9 +187,7 @@ Font: Rakkas e Changa, SIL Open Font License 1.1.
 Privacy
 Questo gioco non raccoglie dati personali. Funziona completamente offline, senza account, pubblicità o statistiche. Le tue impostazioni e i tuoi record restano su questo dispositivo.
 Informativa sulla privacy completa
-Colori dell'ombra sbloccati! Sceglili nella schermata dei lottatori.
-Colori normali
-Colori dell'ombra
+Hai sbloccato Eclisse! Ora puoi usarlo, e i suoi colori valgono per tutti i lottatori.
 Round {0}
 Round finale
 Incontro
@@ -220,3 +218,58 @@ Tieni [g] e premi [a] da vicino per afferrare. Spezza la difesa.
 Contrattacco
 Colpiscilo mentre prepara un attacco, carica o lancia un jutsu: 20% di danno in più.
 N jutsu, M finale. Tieni Shift e premi J per afferrare.
+Novizio
+Adepto
+Attaccante
+Avanguardia
+Maestro
+Leggenda
+Liv. {0}
+EXP
++{0} EXP
+Schegge del crepuscolo
++{0} schegge del crepuscolo
+Livello su! Liv. {0}
+Profilo
+Missioni
+Missione compiuta! +{0} schegge del crepuscolo
+Vittorie {0}
+Fai {0} parate perfette
+Metti a segno {0} contrattacchi
+Spezza la difesa {0} volte
+Fai una combo da {0} colpi
+Vinci {0} incontri
+Chiudi un incontro con grado S o superiore
+Vinci un round con una Finale
+Vinci {0} scontri di jutsu
+Vinci un round con almeno il 90% di vita
+Vinci {0} incontri in Sopravvivi
+Colori
+Originale
+Brina
+Cremisi
+Oro
+Schegge insufficienti
+Si sblocca al Liv. {0}
+Vinci il torneo per sbloccarlo
+Ombra del Crepuscolo
+Falco d’Ombra
+Picchiata di Eclisse
+Il boss finale del torneo. Un gemello oscuro di Kael: più vita, colpi più duri e un falco d’ombra.
+Scegli un potenziamento
+Respiro Profondo
+Il chakra si carica il 25% più in fretta
+Sigilli Concentrati
++30% danni dei jutsu
+Secondo Fiato
+Recupera il 60% della vita
+Scambio Extra
++1 scambio massimo
+Filo Affilato
++15% attacco
+Incontro {0}
+Ricomincia l’incontro
+Fase 2
+L’ombra si rafforza
+Ripristino della grafica…
+Bilanciata

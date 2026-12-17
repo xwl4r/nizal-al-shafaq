@@ -77,15 +77,20 @@ const MV={
  slam:{d:.6,h:.2,c:.5,r:2,dm:66,ty:'slam',l:'rh',k:[[0,'wHam',28],[.14,'hammer',54]]},
  slamS:{d:.6,h:.2,c:.5,r:2.1,dm:66,ty:'slam',l:'sw',k:[[0,'slD0',28],[.14,'slD1',54]]},
  dive:{d:.7,h:.2,c:.5,r:1.6,dm:44,ty:'c',l:'rf',k:[[0,'jump',30],[.06,'dive',34]]}};
-const DIF=[{get nm(){return tx('easy')},re:.6,ag:.36,gu:.1,su:.008,cx:[3,8],rc:.25,ju:.3,ul:.3,pa:.04,gb:.08},{get nm(){return tx('mid')},re:.34,ag:.66,gu:.28,su:.024,cx:[5,15],rc:.55,ju:.6,ul:.7,pa:.12,gb:.18},{get nm(){return tx('hard')},re:.2,ag:.88,gu:.48,su:.05,cx:[8,40],rc:.85,ju:.85,ul:1,pa:.24,gb:.3}];
+const DIF=[{get nm(){return tx('easy')},re:.6,ag:.36,gu:.1,su:.008,cx:[3,8],rc:.25,ju:.3,ul:.3,pa:.04,gb:.08},{get nm(){return tx('mid')},re:.34,ag:.66,gu:.28,su:.024,cx:[5,15],rc:.55,ju:.6,ul:.7,pa:.12,gb:.18},{get nm(){return tx('hard')},re:.2,ag:.88,gu:.48,su:.05,cx:[8,40],rc:.85,ju:.85,ul:1,pa:.24,gb:.3}];DIF.forEach((d,i)=>d.lv=i);
+// fighter personalities on top of the difficulty: multipliers, and ps (style) read by think()
+const PERS={haitham:{},jamra:{ps:'rush',ag:1.15,gu:.75,re:.85},ghaith:{ps:'def',gu:1.4,gb:2,pa:1.6,ag:.9},layl:{ps:'flank',re:.9},raad:{ps:'range',ju:1.35,ag:.9},reem:{ag:1.05},eclipse:{ag:1.12,gu:1.15,pa:1.3,re:.85}};
+function pers(df,ci){const b=DIF[df],m=PERS[CH[ci].key||CH[ci].id]||{},o={lv:df,nm:b.nm,cx:b.cx,ps:m.ps};for(const k of['re','ag','gu','su','rc','ju','ul','pa','gb'])o[k]=k==='re'?b[k]*(m[k]||1):Math.min(.95,b[k]*(m[k]||1));return o}
 const RAD=16.2,G={f:[],sup:[],bolts:[],dec:[],rip:[],gray:0,inv:0,rad:0,flk:0,pr:[],fx:[],ar:0,mode:'menu',time:99,ts:1,shake:0,flash:[1,1,1,0],lines:0,dark:0,cine:null,t:0,ev(){}};
 // STR/STH: an auto string turns into its finisher after STR moves or STH hits (6-10 hits a string; dashes, jutsu and the partner chain strings up to 30).
 // PARRY: guard this soon before a hit for a perfect parry. CTR: counter-hit damage.
 const STR=8,STH=8,PARRY=.16,CTR=1.2;
+// per-fighter multipliers: chakra charge, jutsu damage, attack, max swaps. Survival upgrade cards and Eclipse's second phase change them.
+const BF0={ck:1,ju:1,at:1,sm:4};
 const EARLY=new Set(['idle','guard','charge']);const HURT=new Set(['hit','jug','blown','gbreak','held']);const GHOST=.2;
 class Fi{
- constructor(ci,side,ai){this.ci=ci;this.d=CH[ci];this.m=MODELS[ci];this.side=side;this.ai=ai;this.el=hex(this.d.el);this.W=BIND.map(()=>M.id());this.S=new Float32Array(NB*16);this.cur=PO[IDLE[this.d.id]].slice();this.sc=this.d.sc;this.tr=[];this.reset()}
- reset(){const s=this.side?1:-1;this.p=[0,0,3.2*s];this.v=[0,0,0];this.yaw=this.side?Math.PI:0;this.hp=this.d.hp;this.hpL=this.hp;this.ck=35;this.sub=4;this.subT=0;this.gd=100;this.st='idle';this.t=0;this.seq=null;this.hs=0;this.inv=0;this.hov=0;this.gnd=true;this.gk=1;this.cb=0;this.cbT=0;this.cbD=0;this.tk=0;this.aw=0;this.prime=0;this.primeT=0;this.buf=null;this.mx=0;this.mz=0;this.wG=false;this.wC=false;this.ph=0;this.flash=0;this.face=0;this.aura=0;this.dj=0;this.cool=0;this.mv=null;this.step=0;this.best=0;this.vis=1;this.aiT=.6;this.plan='';this.rb=null;this.tl=[0,0,0];this.hold=0;this.chg=0;this.gh=[];this.ght=0;this.kf=null;this.lift=0;this.skid=0;this.scd=3;this.lnd=0;this.ln=0;this.dk='n';this.br=0;this.hi=0;this.ns=0;this.pcd=0;this.pw=0;this.hl=[0,0];this.usedAw=false;this.tr.length=0;if(this.foe)this.yaw=this.angTo()}
+ constructor(ci,side,ai){this.ci=ci;this.d=CH[ci];this.m=MODELS[ci];this.side=side;this.ai=ai;this.el=hex(this.d.el);if(this.d.alt)this.alt=this.d.alt;this.W=BIND.map(()=>M.id());this.S=new Float32Array(NB*16);this.cur=PO[IDLE[this.d.id]].slice();this.sc=this.d.sc;this.tr=[];this.bf=BF0;this.reset()}
+ reset(){const s=this.side?1:-1;this.p=[0,0,3.2*s];this.v=[0,0,0];this.yaw=this.side?Math.PI:0;this.hp=this.d.hp;this.hpL=this.hp;this.ck=35;this.sub=this.bf.sm;this.subT=0;this.gd=100;this.st='idle';this.t=0;this.seq=null;this.hs=0;this.inv=0;this.hov=0;this.gnd=true;this.gk=1;this.cb=0;this.cbT=0;this.cbD=0;this.tk=0;this.aw=0;this.prime=0;this.primeT=0;this.buf=null;this.mx=0;this.mz=0;this.wG=false;this.wC=false;this.ph=0;this.flash=0;this.face=0;this.aura=0;this.dj=0;this.cool=0;this.mv=null;this.step=0;this.best=0;this.vis=1;this.aiT=.6;this.plan='';this.rb=null;this.tl=[0,0,0];this.hold=0;this.chg=0;this.gh=[];this.ght=0;this.kf=null;this.lift=0;this.skid=0;this.scd=3;this.lnd=0;this.ln=0;this.dk='n';this.br=0;this.hi=0;this.ns=0;this.pcd=0;this.pw=0;this.hl=[0,0];this.usedAw=false;this.tr.length=0;if(this.foe)this.yaw=this.angTo()}
  angTo(o=this.foe){return Math.atan2(o.p[0]-this.p[0],o.p[2]-this.p[2])}
  dist(o=this.foe){return Math.hypot(o.p[0]-this.p[0],o.p[2]-this.p[2])}
  fwd(y=this.yaw){return[Math.sin(y),0,Math.cos(y)]}
@@ -141,7 +146,7 @@ class Fi{
   if(A.cb>=38&&!h.end&&h.ty!=='blow'&&h.ty!=='slam'&&h.ty!=='hold')h=Object.assign({},h,{ty:'blow',kb:12});
   // counter hit: caught winding up an attack, charging chakra or casting
   const ctr=!G.train&&(o.st==='atk'&&o.mv&&o.t<(o.mv.hs||[o.mv.h])[0]||o.st==='charge'||o.st==='cast'&&!o.did);
-  const sc=h.end?Math.max(.85,1-.01*A.cb):Math.max(.38,1-.03*A.cb);let dm=h.dm*sc*this.d.pw*(this.aw>0?1.28:1)*(ctr?CTR:1);if(ctr){G.pop(tx('cnt'),A,'ct');A.nct=(A.nct||0)+1;tone('square',1400,2200,.09,.07)}if(G.train)dm*=.8;o.hp-=dm;A.cb++;A.cbT=1.5;A.cbD+=dm;A.best=Math.max(A.best,A.cb);A.ck=Math.min(100,A.ck+(h.jut?0:1.1));o.ck=Math.min(100,o.ck+.7);o.tk++;o.nh=(o.nh||0)+1;
+  const sc=h.end?Math.max(.85,1-.01*A.cb):Math.max(.38,1-.03*A.cb);let dm=h.dm*sc*this.d.pw*(this.aw>0?1.28:1)*(ctr?CTR:1)*this.bf.at*(h.jut?this.bf.ju:1);if(ctr){G.pop(tx('cnt'),A,'ct');A.nct=(A.nct||0)+1;tone('square',1400,2200,.09,.07)}if(G.train)dm*=.8;o.hp-=dm;A.cb++;A.cbT=1.5;A.cbD+=dm;A.best=Math.max(A.best,A.cb);A.ck=Math.min(100,A.ck+(h.jut?0:1.1));o.ck=Math.min(100,o.ck+.7);o.tk++;o.nh=(o.nh||0)+1;
   const big=h.ty==='blow'||h.ty==='slam'||h.ty==='launch'||h.ty==='bounce';const hs=big?(h.end?.17:.11):h.ty==='spike'?.08:h.fl?.02:.05;if(!h.pr)this.hs=hs;o.hs=hs;o.flash=big?.45:0;G.shake=Math.max(G.shake,big?.2:.07);
   if(h.jut||h.pr){pt(at,{t:T.star,s:big?.85:.42,g:-1.2,l:big?.16:.11,c:h.el||[1,.85,.4]});burst(at,big?14:6,()=>({t:T.spark,v:V.add(rdir(big?9:6),V.mul(dir,3)),s:big?.15:.11,st:.22,l:rnd(.18,.36),c:h.el||[1,.8,.35],dr:3}))}
   else{const q=h.tip?V.mix(h.tip,V.add(o.chest(),[0,h.ty==='c'?-.12:h.ty==='trip'?-.8:.28,0]),h.cut?.88:.4):at;{const ey=V.nrm(V.sub(CAM.e,q));q[0]+=ey[0]*.35-dir[0]*.18;q[1]+=ey[1]*.35;q[2]+=ey[2]*.35-dir[2]*.18}paint(q,dir,big?1.5:h.fl?.7:1,h.cut);burst([o.p[0],.08,o.p[2]],2,()=>({t:T.smoke,v:[dir[0]*1.5+rnd(-.6,.6),.3,dir[2]*1.5+rnd(-.6,.6)],s:rnd(.09,.16),g:.3,l:.35,c:V.mul(DUST(),.7),a:.6,dr:4}))}
@@ -170,7 +175,7 @@ class Fi{
  // ---- per-frame ----
  upd(dt){this.flash=Math.max(0,this.flash-dt*13);if(this.hs>0){this.hs-=dt;this.anim(0,dt);return}
   this.inv=Math.max(0,this.inv-dt);if(this.scd>0)this.scd-=dt;if(this.pcd>0)this.pcd-=dt;this.cool-=dt;if(this.cbT>0){this.cbT-=dt;if(this.cbT<=0||(!HURT.has(this.foe.st)&&this.cbT<1.05&&this.foe.st!=='ko')){this.cb=0;this.cbD=0;this.cbT=0}}
-  if(this.sub<4){this.subT+=dt;if(this.subT>8){this.subT=0;this.sub++}}if(this.st!=='guard')this.gd=Math.min(100,this.gd+dt*14);
+  if(this.sub<this.bf.sm){this.subT+=dt;if(this.subT>8){this.subT=0;this.sub++}}if(this.st!=='guard')this.gd=Math.min(100,this.gd+dt*14);
   if(this.primeT>0){this.primeT-=dt;if(this.primeT<=0)this.prime=0}
   if(this.aw>0){this.aw-=dt;if(this.aw<=0&&!this.ai)say(tx('awend'))}
   if(this.ai&&!G.over)this.think(dt);
@@ -178,7 +183,7 @@ class Fi{
   const hot=this.aw>0?1.18:1;this.t+=dt*(this.st==='atk'?hot:1);const o=this.foe,s=this.st,mm=Math.hypot(this.mx,this.mz);this.hov-=dt;let fr=10;this.face=0;
   if(EARLY.has(s)){
    if(this.wC&&this.ck<100||this.wC&&this.canAw()){if(s!=='charge'){this.set('charge',[[0,'charge',16],[.3,'chargeUp',6]]);this.chg=0}
-    this.ck=Math.min(100,this.ck+dt*30);this.chg+=dt;this.face=2;SFX.charge(dt);if(Math.random()<dt*40){const a=rnd(TAU);pt([this.p[0]+Math.cos(a)*.6,.05,this.p[2]+Math.sin(a)*.6],{t:T.glow,v:[0,rnd(2.5,5.5),0],s:rnd(.16,.34),g:-.3,l:.45,c:CHK})}if(!G.pool||G.pool.t>.12)pool(this.p,.8);
+    this.ck=Math.min(100,this.ck+dt*30*this.bf.ck);this.chg+=dt;this.face=2;SFX.charge(dt);if(Math.random()<dt*40){const a=rnd(TAU);pt([this.p[0]+Math.cos(a)*.6,.05,this.p[2]+Math.sin(a)*.6],{t:T.glow,v:[0,rnd(2.5,5.5),0],s:rnd(.16,.34),g:-.3,l:.45,c:CHK})}if(!G.pool||G.pool.t>.12)pool(this.p,.8);
     if(this.canAw()&&this.chg>.9){this.awaken();return}if(this.ck>=100)G.ev('full',this)}
    else if(this.wG){if(s!=='guard'){this.pw=this.pcd<=0&&(!this.ai||Math.random()<(this.ai.pa||0));this.set('guard',[[0,'guard',36]])}this.yaw+=angd(this.yaw,this.angTo())*Math.min(1,dt*14);if(mm>.3){this.v[0]=this.mx*1.8;this.v[2]=this.mz*1.8}}
    else{if(s!=='idle')this.set('idle');
@@ -276,10 +281,15 @@ class Fi{
    else if(d<2.6)this.plan=o.st==='guard'&&r<p.gb?'grab':o.st==='guard'&&r<.3+p.gb?'back':r<p.ag?'atk':r<p.ag+.15?'guard':r<.95?'strafe':'back';
    else if(d<7)this.plan=r<p.ag*.55?'go':r<p.ag*.55+.14?'dash':r<p.ag*.55+.26&&this.ck>40&&Math.random()<p.ju?'jutsu':r<.82?'throw':'strafe';
    else this.plan=this.ck<55&&r<.62?'charge':r<.72?'dash':r<.84&&this.ck>40?'jutsu':r<.92?'throw':'go';
+   const P=p.ps,r2=Math.random();if(P&&!['charge','ult','grab'].includes(this.plan)&&o.st!=='down'&&o.st!=='up'&&o.st!=='ko'){
+    if(P==='rush'){if(d>=2.6&&r2<.75)this.plan=d<5.5?'go':'dash';else if(this.plan==='back'||this.plan==='strafe')this.plan='go'}
+    else if(P==='range'){if(d<3.2&&r2<.5)this.plan=r2<.2?'jback':'back';else if(d>=3.2&&d<10&&r2<.6)this.plan=this.ck>40&&r2<.24?'jutsu':'throw'}
+    else if(P==='flank'){if(d>=2&&d<8&&r2<.6)this.plan='flank'}
+    else if(P==='def'&&d<2.8&&o.st!=='guard'&&(o.st==='atk'||r2<.3))this.plan='guard'}
    this.sd=Math.random()<.5?1:-1;if(this.plan==='charge')this.aiT=rnd(.7,1.5);if(this.plan==='go')this.aiT=rnd(.4,.9);this.once=0}
   const once=a=>{if(!this.once){this.once=1;this.buf={a,t:.25}}};
   switch(this.plan){case'atk':once('atk');break;case'go':mv(A);if(d<2.2)once('atk');break;case'guard':this.wG=true;break;case'strafe':mv(A+this.sd*1.4,.85);break;case'back':mv(A+Math.PI+this.sd*.5);break;
-   case'charge':if(d>2.8||HURT.has(o.st)||o.st==='down'){this.wC=true}else{this.plan='atk';this.once=0}break;case'dash':mv(A);once('dash');if(this.once&&d<2)this.buf={a:'atk',t:.2};break;case'jutsu':once('jutsu');break;case'throw':mv(A+this.sd*1.2,.8);once(this.ck>60&&Math.random()<.4?'cthrow':'throw');break;case'ult':once('ult');break;case'grab':mv(A);if(d<1.5)once('grab');break}}
+   case'charge':if(d>2.8||HURT.has(o.st)||o.st==='down'){this.wC=true}else{this.plan='atk';this.once=0}break;case'dash':mv(A);once('dash');if(this.once&&d<2)this.buf={a:'atk',t:.2};break;case'jutsu':once('jutsu');break;case'throw':mv(A+this.sd*1.2,.8);once(this.ck>60&&Math.random()<.4?'cthrow':'throw');break;case'ult':once('ult');break;case'grab':mv(A);if(d<1.5)once('grab');break;case'flank':mv(A+this.sd*(d>3.2?1.1:.55));if(d<2.3)once('atk');break;case'jback':mv(A+Math.PI);once('jump');break}}
  dummy(dt){this.hp=Math.min(this.d.hp,this.hp+dt*120);if(!G.need)return;if(!EARLY.has(this.st)){if(this.st==='atk'&&this.did&&this.t>=this.mv.c&&this.step<3&&(this.aiMax=4))this.buf={a:'atk',t:.1};return}this.aiT-=dt;const d=this.dist();if(d>2.4){const a=this.angTo();this.mx=Math.sin(a)*.8;this.mz=Math.cos(a)*.8}else if(this.aiT<=0){this.aiT=1.6;this.buf={a:'atk',t:.2}}}
 }
 // shortest-angle blend on every rotational channel (3..31; 0..2 are hip offsets)

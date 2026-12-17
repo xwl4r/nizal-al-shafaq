@@ -11,6 +11,11 @@ const CH=[
  {id:'reem',el:0x4dffb0,sc:.95,wd:.88,hp:1430,sp:11.4,pw:1.09,scarf:[[0,.32,-.11,1],9,.12,.055,0xeafff4]}
 ];
 CH.forEach((c,i)=>{for(const[k,s]of[['nm','n'],['ti','t'],['ju','j'],['ul','u'],['ds','d']])Object.defineProperty(c,k,{enumerable:true,get:()=>tx('f'+i+s)})});
+// Eclipse, the tournament's shadow boss, playable once the tournament is won (S.un). It is Kael underneath (id 'haitham': moves, poses, model and rig are shared
+// through the prototype), with its own name, stats, violet aura and the shadow palette (alt). key names its portrait; base marks it as not a separate model.
+{const E=Object.create(CH[0]);Object.assign(E,{key:'eclipse',base:0,el:0x8f55ff,hp:1500,sp:10.6,pw:1.12,alt:[1.15,.12,.2,.86]});
+ for(const[k,s]of[['nm','shadow'],['ti','f6t'],['ju','f6j'],['ul','f6u'],['ds','f6d']])Object.defineProperty(E,k,{enumerable:true,get:()=>tx(s)});CH.push(E)}
+const ROST=CH.map((c,i)=>i).filter(i=>CH[i].base==null),ECL=CH.length-1;// ROST: the six regular fighters (random picks, tournament, survival)
 // unit-0 texture of a fighter: real models never sample it (their UVs all point into the atlas); it carries the albedo atlas in .atl
 function blankTex(){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));return t}
 // rest skeleton per fighter: every model carries its own joints (R.J), in the A-pose, so every bone has an inverse bind matrix.

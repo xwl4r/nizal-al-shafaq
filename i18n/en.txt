@@ -187,9 +187,7 @@ Fonts: Rakkas and Changa, SIL Open Font License 1.1.
 Privacy
 This game collects no personal data. It plays fully offline, with no accounts, ads or analytics. Your settings and records stay on this device.
 Full privacy policy
-Shadow colours unlocked! Pick them on the fighter screen.
-Normal colours
-Shadow colours
+You unlocked Eclipse: playable now, plus its colours for every fighter!
 Round {0}
 Final round
 Match
@@ -220,3 +218,58 @@ Hold [g] and press [a] up close to grab. It shatters a guard.
 Counter hit
 Hit them while they wind up, charge or cast: 20% more damage.
 N jutsu, M ultimate. Hold Shift and press J to grab.
+Novice
+Adept
+Striker
+Vanguard
+Master
+Legend
+Lv {0}
+XP
++{0} XP
+Dusk Shards
++{0} Dusk Shards
+Level up! Lv {0}
+Profile
+Missions
+Mission complete! +{0} Dusk Shards
+Wins {0}
+Land {0} perfect parries
+Land {0} counter hits
+Break the guard {0} times
+Reach a {0}-hit combo
+Win {0} matches
+Finish a match with rank S or better
+Win a round with an ultimate
+Win {0} jutsu clashes
+Win a round with at least 90% health
+Win {0} Survival fights
+Colours
+Original
+Frost
+Crimson
+Gold
+Not enough Dusk Shards
+Unlocks at Lv {0}
+Win the tournament to unlock
+Shadow of the Dusk
+Shadow Falcon
+Eclipse Dive
+The tournament’s final boss. A dark twin of Kael: more health, harder hits and a falcon made of shadow.
+Choose an upgrade
+Deep Breath
+Chakra charges 25% faster
+Focused Seals
++30% jutsu damage
+Second Wind
+Restore 60% health
+Extra Swap
++1 max Swap
+Sharp Edge
++15% attack
+Fight {0}
+Restart match
+Phase 2
+The shadow grows stronger
+Restoring graphics…
+Balanced

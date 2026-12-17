@@ -187,9 +187,7 @@ Fontes: Rakkas e Changa, SIL Open Font License 1.1.
 Privacidade
 Este jogo não coleta dados pessoais. Funciona totalmente offline, sem contas, anúncios ou análises. Suas configurações e recordes ficam neste aparelho.
 Política de privacidade completa
-Cores da sombra desbloqueadas! Escolha-as na tela de lutadores.
-Cores normais
-Cores da sombra
+Você desbloqueou Eclipse! Já pode jogar com ele, e as cores dele valem para todos os lutadores.
 Rodada {0}
 Rodada final
 Partida
@@ -220,3 +218,58 @@ Segure [g] e aperte [a] de perto para agarrar. Quebra a defesa.
 Contra-ataque
 Acerte enquanto ele prepara um golpe, carrega ou lança um jutsu: 20% a mais de dano.
 N jutsu, M final. Segure Shift e aperte J para agarrar.
+Novato
+Adepto
+Atacante
+Vanguarda
+Mestre
+Lenda
+Nv {0}
+XP
++{0} XP
+Fragmentos do crepúsculo
++{0} fragmentos do crepúsculo
+Subiu de nível! Nv {0}
+Perfil
+Missões
+Missão cumprida! +{0} fragmentos do crepúsculo
+Vitórias {0}
+Faça {0} defesas perfeitas
+Acerte {0} contra-ataques
+Quebre a defesa {0} vezes
+Faça um combo de {0} golpes
+Vença {0} lutas
+Termine uma luta com nível S ou melhor
+Vença uma rodada com um golpe final
+Vença {0} choques de jutsu
+Vença uma rodada com pelo menos 90% de vida
+Vença {0} lutas no Sobreviver
+Cores
+Original
+Geada
+Carmesim
+Ouro
+Fragmentos insuficientes
+Desbloqueia no Nv {0}
+Vença o torneio para desbloquear
+Sombra do Crepúsculo
+Falcão de Sombra
+Mergulho de Eclipse
+O chefe final do torneio. Um gêmeo sombrio de Kael: mais vida, golpes mais fortes e um falcão de sombra.
+Escolha uma melhoria
+Respiração Profunda
+O chakra carrega 25% mais rápido
+Selos Focados
++30% de dano de jutsu
+Fôlego Renovado
+Recupera 60% da vida
+Troca Extra
++1 troca máxima
+Fio Afiado
++15% de ataque
+Luta {0}
+Reiniciar luta
+Fase 2
+A sombra fica mais forte
+Restaurando gráficos…
+Equilibrado

@@ -29,6 +29,8 @@ with sync_playwright() as p:
     win="T.G.intro=.001;T.run(.2);for(let k=0;k<3&&document.querySelector('#end').hidden;k++){T.G.f[1].hp=5;T.G.f[1].inv=0;T.G.f[1].set('idle');T.G.f[0].strike(T.G.f[1],{dm:99,ty:'blow'});T.run(7)}"
     pg.tap('#m-t');E('T.run(.4)');pg.tap('#pk .go')
     for i in range(4):
+        if i in(0,3):shot(pg,'w17' if i==0 else 'w18')
+        pg.tap('#brk [data-go=tgo]')
         E("T.run(.5)");print('tour',i,E("return T.G.f[1].d.nm+' ar'+T.G.ar+' boss'+T.G.boss"))
         if i==3:E("T.run(2.4);T.run(1.5)");shot(pg,'w9')
         E(win);print(E("return document.querySelector('#e-t').textContent+' '+document.querySelector('#e-s').textContent"))
@@ -37,8 +39,11 @@ with sync_playwright() as p:
     pg.tap('#end [data-go=menu]');pg.tap('#m-s');E('T.run(.3)');pg.tap('#pk .go')
     for i in range(3):
         E("T.run(.5)");E(win);print(E("return document.querySelector('#e-s').textContent"))
-        if i<2:pg.tap('#e-go')
-    shot(pg,'w11');pg.tap('#e-go');E("T.run(3);const[a,b]=T.G.f;T.G.sup.forEach(s=>s&&(s.on=false));a.set('idle');b.set('idle');a.p=[0,0,-5];b.p=[0,0,5];a.ck=b.ck=100;T.S.me;")
+        if i<2:
+            pg.tap('#e-go')
+            if i==0:shot(pg,'w19')
+            pg.tap('#cards .cd >> nth=0');print('card',E("return JSON.stringify(T.SURV.b)+' hp'+Math.round(T.SURV.hp)"))
+    shot(pg,'w11');pg.tap('#e-go');pg.tap('#cards .cd >> nth=0');E("T.run(3);const[a,b]=T.G.f;T.G.sup.forEach(s=>s&&(s.on=false));a.set('idle');b.set('idle');a.p=[0,0,-5];b.p=[0,0,5];a.ck=b.ck=100;T.S.me;")
     E("T.goMenu();T.S.me=0;T.S.op=1;T.S.kind='quick';T.startFight(1,3,1);T.run(2.6);const[a,b]=T.G.f;b.ai='dummy';a.ck=b.ck=100;a.p=[0,0,-5];b.p=[0,0,5];T.run(.2);a.act('jutsu');b.act('jutsu');T.run(1.5);T.press('at')");shot(pg,'w12');print('clash',E("return !!T.G.clash"))
     E("T.G.clash&&0;let n=0;while(T.G.clash&&n++<900)T.step(1/60);T.run(.5);T.startFight(0,2,1);T.run(2.6);T.G.f[0].hp=300;T.G.f[0].ck=100;T.G.f[1].ai='dummy';T.press('ck');T.run(2.2);T.release('ck');T.run(.6)");shot(pg,'w13')
     r=pg.evaluate("()=>{const r=document.querySelector('#b-at').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}");pg.touchscreen.tap(*r);E('T.run(.1)');print('pad',E("return T.G.f[0].st"))
@@ -47,4 +52,4 @@ with sync_playwright() as p:
     E("T.G.task=9;T.G.f[0].ck=100;T.G.f[0].set('idle');T.G.f[1].set('idle');T.G.f[0].p=[0,0,-2];T.G.f[1].p=[0,0,1];T.run(.2)");tap('ul');E('T.run(1.9)');shot(pg,'w14');E('T.run(5)');tk('simple ult')
     E("T.goMenu();T.S.kind='quick';T.startFight(3,1,1);T.run(2.4)");shot(pg,'w15');E('T.run(1.4)');shot(pg,'w16');E('T.S.ctl=1;T.applyCtl()')
     b.close()
-grid([f'w{i}' for i in range(17)],'tmp/g.png',6,390,760)
+grid([f'w{i}' for i in range(20)],'tmp/g.png',5,390,760)

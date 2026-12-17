@@ -187,9 +187,7 @@ Font: Rakkas dan Changa, SIL Open Font License 1.1.
 Privasi
 Game ini tidak mengumpulkan data pribadi. Game berjalan sepenuhnya offline, tanpa akun, iklan, atau analitik. Pengaturan dan rekormu tetap di perangkat ini.
 Kebijakan privasi lengkap
-Warna bayangan terbuka! Pilih di layar petarung.
-Warna normal
-Warna bayangan
+Gerhana terbuka! Sekarang bisa dimainkan, plus warnanya untuk semua petarung.
 Ronde {0}
 Ronde terakhir
 Laga
@@ -220,3 +218,58 @@ Tahan [g] lalu tekan [a] dari dekat untuk mencengkeram. Pertahanannya jebol.
 Serangan balik
 Pukul saat dia bersiap menyerang, mengisi cakra atau merapal jutsu: kerusakan 20% lebih besar.
 N jutsu, M pamungkas. Tahan Shift lalu tekan J untuk mencengkeram.
+Pemula
+Mahir
+Penyerang
+Garda Depan
+Master
+Legenda
+Lv {0}
+XP
++{0} XP
+Serpihan Senja
++{0} Serpihan Senja
+Naik level! Lv {0}
+Profil
+Misi
+Misi selesai! +{0} Serpihan Senja
+Menang {0}
+Lakukan {0} tangkisan sempurna
+Daratkan {0} serangan balik
+Jebol pertahanan {0} kali
+Capai kombo {0} pukulan
+Menangi {0} laga
+Raih peringkat S atau lebih di satu laga
+Menangi ronde dengan pamungkas
+Menangi {0} adu jutsu
+Menangi ronde dengan nyawa minimal 90%
+Menangi {0} laga Bertahan
+Warna
+Asli
+Embun Beku
+Merah Tua
+Emas
+Serpihan Senja kurang
+Terbuka di Lv {0}
+Menangi turnamen untuk membuka
+Bayangan Senja
+Elang Bayangan
+Terjangan Gerhana
+Bos terakhir turnamen. Kembaran gelap Kael: nyawa lebih banyak, pukulan lebih keras, dan elang dari bayangan.
+Pilih peningkatan
+Napas Dalam
+Cakra terisi 25% lebih cepat
+Segel Terfokus
++30% kerusakan jutsu
+Semangat Baru
+Pulihkan 60% nyawa
+Tukar Tambahan
++1 batas Tukar
+Mata Tajam
++15% serangan
+Laga {0}
+Ulangi laga
+Fase 2
+Bayangan makin kuat
+Memulihkan grafis…
+Seimbang

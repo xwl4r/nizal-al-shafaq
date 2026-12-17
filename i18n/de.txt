@@ -187,9 +187,7 @@ Schriften: Rakkas und Changa, SIL Open Font License 1.1.
 Datenschutz
 Dieses Spiel sammelt keine persönlichen Daten. Es läuft komplett offline, ohne Konten, Werbung oder Analysen. Deine Einstellungen und Rekorde bleiben auf diesem Gerät.
 Vollständige Datenschutzerklärung
-Schattenfarben freigeschaltet! Wähle sie im Kämpfer-Bildschirm.
-Normale Farben
-Schattenfarben
+Eclipse freigeschaltet: jetzt spielbar, dazu seine Farben für alle Kämpfer!
 Runde {0}
 Letzte Runde
 Match
@@ -220,3 +218,58 @@ Halte [g] und drücke [a] aus der Nähe zum Greifen. Das bricht den Block.
 Konter
 Triff ihn, während er ausholt, lädt oder ein Jutsu wirkt: 20 % mehr Schaden.
 N Jutsu, M Ultimativ. Shift halten und J drücken zum Greifen.
+Neuling
+Adept
+Stürmer
+Vorhut
+Meister
+Legende
+Stufe {0}
+EP
++{0} EP
+Dämmersplitter
++{0} Dämmersplitter
+Aufgestiegen! Stufe {0}
+Profil
+Missionen
+Mission erfüllt! +{0} Dämmersplitter
+Siege {0}
+Schaffe {0} perfekte Paraden
+Lande {0} Konter
+Brich den Block {0}-mal
+Schaffe eine Kombo mit {0} Treffern
+Gewinne {0} Kämpfe
+Beende einen Kampf mit Rang S oder besser
+Gewinne eine Runde mit einer Ultimativ
+Gewinne {0} Jutsu-Aufpralle
+Gewinne eine Runde mit mindestens 90 % Leben
+Gewinne {0} Überlebenskämpfe
+Farben
+Original
+Frost
+Karmesin
+Gold
+Nicht genug Dämmersplitter
+Ab Stufe {0}
+Gewinne das Turnier zum Freischalten
+Schatten der Dämmerung
+Schattenfalke
+Eclipse-Sturz
+Der Endgegner des Turniers. Ein dunkler Zwilling von Kael: mehr Leben, härtere Treffer und ein Falke aus Schatten.
+Wähle eine Verbesserung
+Tiefer Atem
+Chakra lädt 25 % schneller
+Gebündelte Siegel
++30 % Jutsu-Schaden
+Zweiter Atem
+Stellt 60 % Leben wieder her
+Extra-Tausch
++1 maximaler Tausch
+Scharfe Klinge
++15 % Angriff
+Kampf {0}
+Kampf neu starten
+Phase 2
+Der Schatten wird stärker
+Grafik wird wiederhergestellt…
+Ausgewogen

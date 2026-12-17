@@ -187,9 +187,7 @@ Polices : Rakkas et Changa, SIL Open Font License 1.1.
 Confidentialité
 Ce jeu ne collecte aucune donnée personnelle. Il fonctionne entièrement hors ligne, sans compte, publicité ni statistiques. Tes réglages et records restent sur cet appareil.
 Politique de confidentialité complète
-Couleurs de l'ombre débloquées ! Choisis-les sur l'écran des combattants.
-Couleurs normales
-Couleurs de l'ombre
+Tu as débloqué Éclipse ! Jouable dès maintenant, avec ses couleurs pour tous les combattants.
 Manche {0}
 Dernière manche
 Match
@@ -220,3 +218,58 @@ Maintiens [g] et appuie sur [a] au contact pour saisir. Ça brise la garde.
 Contre
 Frappe-le pendant qu'il prépare un coup, charge ou lance un jutsu : 20 % de dégâts en plus.
 N jutsu, M ultime. Maintiens Shift et appuie sur J pour saisir.
+Novice
+Adepte
+Frappeur
+Avant-garde
+Maître
+Légende
+Niv. {0}
+XP
++{0} XP
+Éclats du crépuscule
++{0} éclats du crépuscule
+Niveau supérieur ! Niv. {0}
+Profil
+Missions
+Mission accomplie ! +{0} éclats du crépuscule
+Victoires {0}
+Réussis {0} parades parfaites
+Place {0} contres
+Brise la garde {0} fois
+Fais un combo de {0} coups
+Gagne {0} combats
+Termine un combat avec le rang S ou mieux
+Gagne une manche avec une Ultime
+Gagne {0} chocs de jutsu
+Gagne une manche avec au moins 90 % de vie
+Gagne {0} combats de Survie
+Couleurs
+Original
+Givre
+Pourpre
+Or
+Pas assez d’éclats
+Débloqué au Niv. {0}
+Gagne le tournoi pour le débloquer
+Ombre du Crépuscule
+Faucon des Ombres
+Plongeon d’Éclipse
+Le boss final du tournoi. Un jumeau sombre de Kael : plus de vie, des coups plus durs et un faucon d’ombre.
+Choisis une amélioration
+Souffle Profond
+Le chakra charge 25 % plus vite
+Sceaux Concentrés
++30 % de dégâts de jutsu
+Second Souffle
+Rend 60 % de vie
+Permutation Bonus
++1 permutation max
+Tranchant
++15 % d’attaque
+Combat {0}
+Recommencer le combat
+Phase 2
+L’ombre se renforce
+Restauration des graphismes…
+Équilibré
