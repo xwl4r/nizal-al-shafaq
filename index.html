@@ -1302,7 +1302,7 @@ let banT;function banner(t,f,sub=tx('ults'),d=1.6){const e=$('#ban');e.style.set
 G.pop=(t,f,k)=>{const e=$(f.side?'#q1':'#q0');e.textContent=t;e.dataset.k=k;e.hidden=false;e.classList.remove('in');void e.offsetWidth;e.classList.add('in');clearTimeout(e.tm);e.tm=setTimeout(()=>e.hidden=true,950)};
 G.name=(t,f,d)=>{const e=$(f.side?'#j1':'#j0');e.textContent=t;e.style.setProperty('--el','#'+f.d.el.toString(16).padStart(6,'0'));e.hidden=false;e.classList.remove('in');void e.offsetWidth;e.classList.add('in');clearTimeout(e.tm);e.tm=setTimeout(()=>e.hidden=true,d*1000)};
 const SUBS=['how','set','lang','about','prof'];let CUR=null;const NAV=[];
-function show(id){for(const s of document.querySelectorAll('.scr'))s.hidden=s.id!==id;CUR=id;if(!SUBS.includes(id))NAV.length=0;G.paused=G.mode==='fight'&&!G.over&&(id==='pause'||SUBS.includes(id));if(APK)document.title=id==='title'?'ShafaqHome':'ShafaqGame';fitAll()}
+function show(id){for(const s of document.querySelectorAll('.scr'))s.hidden=s.id!==id;CUR=id;if(!SUBS.includes(id))NAV.length=0;G.paused=G.mode==='fight'&&!G.over&&(id==='pause'||SUBS.includes(id));if(APK)document.title=id==='title'?'DuskHome':'DuskGame';fitAll()}
 function open_(id){const c=CUR;const n=[...NAV,c];show(id);NAV.length=0;NAV.push(...n)}
 function goBack(){const n=NAV.slice(0,-1),r=NAV[NAV.length-1];show(r??null);NAV.length=0;NAV.push(...n)}
 const MC2=document.createElement('canvas').getContext('2d');

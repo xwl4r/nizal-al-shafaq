@@ -9,6 +9,8 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
+import android.view.ViewGroup
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -34,12 +36,14 @@ class MainActivity : ComponentActivity() {
     private val host = "appassets.androidplatform.net"
     private val start = "https://$host/assets/index.html#apk"
     private var insetJs = ""
+    private var gone = false // the WebView's render process died: never touch that WebView again
 
     // Back goes to the game (window.onBack: closes a menu, pauses a fight) except on the title screen,
-    // where the page sets document.title to "ShafaqHome". There the callback is off, so the system
+    // where the page sets document.title to "DuskHome". There the callback is off, so the system
     // plays the predictive back-to-home animation and closes the app.
     private val back = object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() {
+            if (gone) return
             web.evaluateJavascript("typeof window.onBack==='function'?(window.onBack(),1):0") { r ->
                 if (r == "0") finish() // page not ready yet
             }
@@ -105,10 +109,20 @@ class MainActivity : ComponentActivity() {
                 override fun onPageFinished(view: WebView, url: String) {
                     if (insetJs.isNotEmpty()) view.evaluateJavascript(insetJs, null)
                 }
+
+                // The page's process died (usually out of memory on a heavy GPU load). Drop this WebView and start
+                // the activity again with a fresh one instead of crashing; settings and progress are in localStorage.
+                override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                    gone = true
+                    (view.parent as? ViewGroup)?.removeView(view)
+                    view.destroy()
+                    recreate()
+                    return true
+                }
             }
             webChromeClient = object : WebChromeClient() {
                 override fun onReceivedTitle(view: WebView, title: String?) {
-                    back.isEnabled = title != "ShafaqHome"
+                    back.isEnabled = title != "DuskHome"
                 }
             }
         }
@@ -143,19 +157,22 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onPause() {
-        web.evaluateJavascript("window.onAppPause&&window.onAppPause()", null) // pause the fight, suspend audio
-        web.onPause()
+        if (!gone) {
+            web.evaluateJavascript("window.onAppPause&&window.onAppPause()", null) // pause the fight, suspend audio
+            web.onPause()
+        }
         super.onPause()
     }
 
     override fun onResume() {
         super.onResume()
+        if (gone) return
         web.onResume()
         web.evaluateJavascript("window.onAppResume&&window.onAppResume()", null)
     }
 
     override fun onDestroy() {
-        web.destroy()
+        if (!gone) web.destroy()
         super.onDestroy()
     }
 }

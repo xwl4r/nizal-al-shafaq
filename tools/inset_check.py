@@ -1,7 +1,7 @@
 """Checks the Android layout and back handling in a desktop browser: python tools/inset_check.py
 Opens the page as the app does (#apk), sets the inset variables MainActivity writes (a 48 px notch on the
 left, a 20 px gesture bar at the bottom), screenshots title, settings, pick, fight, pause and the result
-screen, and walks the back button: document.title must be ShafaqHome only on the title screen.
+screen, and walks the back button: document.title must be DuskHome only on the title screen.
 Writes tmp/ins_*.png."""
 import pw
 from playwright.sync_api import sync_playwright
@@ -25,5 +25,5 @@ with sync_playwright() as p:
     E("T.G.intro=.001;T.run(.2);for(let k=0;k<3&&document.querySelector('#end').hidden;k++){T.G.f[1].hp=5;T.G.f[1].inv=0;T.G.f[1].set('idle');T.G.f[0].strike(T.G.f[1],{dm:99,ty:'blow'});T.run(7)}");shot('end');bk('end>back')
     b.close()
 print('back:',back);print('errors',errs)
-ok=all((t=='ShafaqHome')==(n in('title','set>back','pick>back','end>back')) for n,t in back)
+ok=all((t=='DuskHome')==(n in('title','set>back','pick>back','end>back')) for n,t in back)
 print('back OK' if ok else 'back WRONG')

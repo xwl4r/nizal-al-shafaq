@@ -1,4 +1,6 @@
-# نزال الشفق (Twilight Duel) – handoff
+# Duskbreaker (كاسر الشفق) – handoff
+
+Formerly نزال الشفق / Twilight Duel. Package `com.duskbreaker.game`. Display names: Kael, Kaya, Torin, Vane, Zane, Mira and the boss Eclipse (الكسوف); the code keeps the internal ids haitham, jamra, ghaith, layl, raad, reem, eclipse.
 
 3D anime arena fighter, played like the Ninja Storm games. Owner: عايض الحارثي (Ayed Alharthi). Vanilla JS + raw WebGL2, no libraries. Runs in the browser and as an Android APK (WebView).
 
@@ -18,13 +20,13 @@ Do it in this order, and show him one finished fighter before doing the rest:
 - Only use assets whose licence allows use in a distributed, possibly commercial game (CC0 preferred). Open the licence page yourself, and record source, author and licence in `ASSETS.md`. If a licence is unclear, skip the asset.
 - The signing key is NOT in this package. He keeps it in a private backup. Never ask him to paste it in chat, never commit or upload it, never generate a new one for this package name: updates must be signed with the same key.
 - Keep the © line (`rights` string) on the title screen.
-- Keep gameplay as it is: 30-hit combos, 4 combo directions, jutsu, clash, awakening, swap, assist, all modes, 15 languages.
+- Keep gameplay as it is: 4 combo directions, jutsu, clash, awakening, swap, assist, parry, grab, all modes, 15 languages. Each combo string is 6 to 10 hits; long combos (30+) come from chaining strings, assists and jutsu (`tools/sim.py` reports the longest).
 - No sun glare, light shafts, film grain, chromatic aberration or radial blur. He asked for those to be removed.
 
 ## Setup
 - Python 3 and Node. `python build.py` joins the parts into `index.html`. Open it through a local server: `python -m http.server`.
 - Use Git from the first minute and commit before each change.
-- `npm install` once (esbuild), then `python build.py dist` writes the shipped bundle to `dist/`: `index.html`, minified `game.js`, `lang.js`, `bodies.js`, `fonts/`, `img/`. Nothing else goes in: never `tools/`, `models/`, `*.md` or `.claude/`.
+- `npm install` once (esbuild), then `python build.py dist` writes the shipped bundle to `dist/`: `index.html`, minified `game.js`, `lang.js`, `bodies.js`, `fonts/`, `img/`, `audio/`. Nothing else goes in: never `tools/`, `models/`, `*.md` or `.claude/`.
 - Test and helper scripts live in `tools/` and run from anywhere (`python tools/sim.py`). They use Playwright; `tools/pw.py` writes `tmp/test.html` (the page plus a `window.T` hook) and finds Chromium (set `CHROMIUM` if it can't). Output goes to `tmp/`.
 - The game runs offline: fonts are self-hosted in `fonts/`, portraits are pre-rendered in `img/` (`python tools/portraits.py` after a model change).
 
@@ -39,12 +41,21 @@ Do it in this order, and show him one finished fighter before doing the rest:
 | `3a_moves.js` | moves `MV`, combo lists `KIT` |
 | `3b_sys.js` | assist, jutsu clash, awakening |
 | `4a_render.js` | render targets, shadows, bloom, `world()`, `render()` |
-| `4_main.js` | audio, ultimate cutscenes, camera, match flow, input, UI |
+| `4_main.js` | audio (SFX, music manager `BGM` with the synth `music()` as fallback), ultimate cutscenes, camera, match flow, input, UI, lost-context recovery |
+| `4b_meta.js` | progression (XP, rank, Dusk Shards), palettes, missions, profile, survival upgrade cards, tournament bracket, Eclipse phase 2, first-time hints; ends with the start-up line |
 | `bodies.js` | real model meshes and texture atlases, written by `models/conv.py` |
 | `build.py` | joins the parts into `index.html`; `python build.py dist` also writes the release bundle `dist/` |
-| `fonts/`, `img/` | Rakkas and Changa (woff2, OFL), pre-rendered portraits |
+| `fonts/`, `img/` | Rakkas and Changa (woff2, OFL), pre-rendered portraits, `emblem.svg` |
+| `audio/` | music loops `menu`, `battle1`, `battle2`, `boss` (mp3), rendered by `tools/music.py` |
 | `android/` | Android app: Kotlin WebView, Gradle, AAB for Google Play |
-| `tools/` | tests and helpers: `sim`, `flow`, `land`, `lang_t`, `look`, `t`, `d2`, `p4_check`, `inset_check`, `dist_check`, `portraits`, `icon` |
+| `tools/` | tests and helpers: `sim`, `flow`, `land`, `lang_t`, `look`, `t`, `d2`, `p4_check`, `inset_check`, `dist_check`, `portraits`, `emblem` (icons), `music` (needs numpy, scipy, ffmpeg) |
+
+## Systems to keep working
+- Graphics tiers `S.q`: 2 Max (DPR 2.5, MSAA 4x, HDR targets, half-res lake reflection, full grass, 7 ghosts), 1 Balanced, the phone default (DPR 1.5, no MSAA or HDR, quarter-res reflection, half grass, 2 ghosts), 0 Low (DPR 1.2, flat reflection colour, no grass, no ghosts).
+- `render()` makes no typed arrays per frame: use the scratch matrices in `4a_render.js`.
+- Lost WebGL context: the page pauses, shows `rgfx`, and on `webglcontextrestored` runs every function in `GLR` to re-create GPU objects in place. Create programs with `prog()` and meshes with `MB.build()`, which register themselves; anything else made with `gl.create*` at load time needs its own `GLR.push(rebuild)`.
+- Music: `BGM` plays `audio/*.mp3` through Web Audio (exact loops, 1.2 s crossfades, ducking under ultimates, clashes, KO and pause). From `file://`, or when a file fails, it uses the synth `music()`.
+- Saves stay in localStorage `shafaq` (kept from the first release so old progress loads).
 
 ## Skeleton and mesh format
 - Metres, y up, fighter faces +z, +x is the fighter's LEFT.
@@ -60,10 +71,10 @@ Do it in this order, and show him one finished fighter before doing the rest:
 4. Extend the vertex format and `PM` shader with an albedo atlas and keep the cel ramp, outline pass and shadow pass. Bake the 4 face states (normal, hurt, shout, blink) from the model's expressions.
 5. Optional mocap: retarget clips offline to the 18 bones and sample them into pose keys.
 
-Budget: about 25k triangles and one 2048 atlas per fighter, 60 fps target on a mid-range phone, APK under about 60 MB. Keep the light graphics option working.
+Budget: about 25k triangles and one 2048 atlas per fighter, 60 fps target on a mid-range phone, APK under about 60 MB. Keep the Low and Balanced graphics tiers working.
 
 ## Before you say it is done
 - Look at renders yourself: every fighter, front, side and back, in idle, punch, kick, hurt, in all 4 arenas, plus the portraits and ultimate close-ups.
 - `tools/sim.py` must report `bad 0` (60 AI matches). Run `tools/flow.py` for all modes, `tools/p4_check.py`, and `tools/dist_check.py` (offline bundle).
 - No console errors.
-- Android release (Google Play): `cd android && ./gradlew bundleRelease` (needs JDK 17+ and the Android SDK; it runs `python build.py dist` first) writes `android/app/build/outputs/bundle/release/app-release.aab`. Signing comes from `android/keystore.properties` (gitignored), which only the owner creates from his own key. Without it the bundle is unsigned. Raise `versionCode` in `android/app/build.gradle.kts` every release. Package `com.nizal.shafaq`, compileSdk/targetSdk 36, minSdk 24, no INTERNET permission. `tools/inset_check.py` checks the notch layout and the back button.
+- Android release (Google Play): `cd android && ./gradlew bundleRelease` (needs JDK 17+ and the Android SDK; it runs `python build.py dist` first) writes `android/app/build/outputs/bundle/release/app-release.aab`. Signing comes only from environment variables `SIGNING_STORE_FILE`, `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASSWORD`, or the same values as `signing.storeFile` etc. in `android/local.properties` (gitignored), which only the owner sets on his machine. Without them the bundle is unsigned. Raise `versionCode` in `android/app/build.gradle.kts` every release. Package `com.duskbreaker.game`, compileSdk/targetSdk 36, minSdk 24, no INTERNET permission; assets are served by `WebViewAssetLoader` on https://appassets.androidplatform.net, file access is off, WebView debugging only in the debug (`.test`) build. `./gradlew assembleDebug` makes the side-by-side test app. `tools/inset_check.py` checks the notch layout and the back button.
