@@ -273,3 +273,13 @@ Gölge güçleniyor
 Grafikler geri yükleniyor…
 Dengeli
 Müzik: bu oyun için yapılmış özgün parçalar.
+Vampir Sülük
+Verdiğin hasarın %5’i kadar can kazan
+Hızlı Destek
+Destek bekleme süresi -%35
+Demir Savuşturma
+Kusursuz savuşturma +%30 çakra ve +100 can verir
+Hayalet Atılış
+Atılmak çakra harcamaz
+Çılgın Savaşçı
++%30 saldırı, -%15 en yüksek can

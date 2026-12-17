@@ -15,8 +15,8 @@ def page():
     open('index.html','w',encoding='utf8',newline='\n').write(s);print(len(s.encode()),'index.html');return s
 
 def esbuild():
-    for c in [os.environ.get('ESBUILD'),shutil.which('esbuild'),*glob.glob('node_modules/.bin/esbuild*')]:
-        if c and os.path.exists(c):return[c]
+    for c in [os.environ.get('ESBUILD'),shutil.which('esbuild'),*glob.glob('node_modules/.bin/esbuild'+('.cmd' if os.name=='nt' else ''))]:# Windows can't run the extension-less shell script
+        if c and os.path.exists(c):return[os.path.abspath(c)]# cmd.exe misreads a relative path with forward slashes
     return None
 
 def minify(js,eb,banner=''):

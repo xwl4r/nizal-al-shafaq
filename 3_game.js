@@ -112,7 +112,7 @@ class Fi{
   if(a==='throw'||a==='cthrow'){if(!(free||s==='air'||conf)||this.cool>0)return false;if(a==='cthrow'&&!this.spend(10)){if(!this.ai)say(tx('nock'));return true}const air=!this.gnd;this.set('throw',[[0,'thr0',45],[.09,'thr1',50]]);this.kun=a==='cthrow';this.cool=.42;this.yaw=this.angTo();if(air){this.hov=.3;this.v[1]=1}return true}
   if(a==='jutsu'){if(!(free||conf||s==='air'))return false;if(!this.spend(28)){if(!this.ai)say(tx('nock'));return true}
    const ice=this.d.id==='ghaith',sw=this.d.id==='layl',rd=this.d.id==='raad';this.set('cast',[[0,'seal1',70],[.07,'seal2',70],[.14,'seal3',70],[.21,'seal',70],[.3,ice?'stomp':rd?'slD1':sw?'slR1':this.d.id==='haitham'?'jabL':'thrust',48]]);this.yaw=this.angTo();if(!this.gnd){this.hov=.6;this.v=[0,0,0]}SFX.seal();pool(this.p);G.name(this.d.ju,this,.9);G.ev('jutsu0',this);return true}
-  if(a==='dash'){if(!(free||conf||s==='air'||s==='throw'))return false;if(!this.spend(8)){if(!this.ai)say(tx('nock'));return true}
+  if(a==='dash'){if(!(free||conf||s==='air'||s==='throw'))return false;if(!this.bf.pd&&!this.spend(8)){if(!this.ai)say(tx('nock'));return true}
    this.set('dash',[[0,'dash',40]]);const m=Math.hypot(this.mx,this.mz),t=this.angTo();this.dh=m<.3||Math.abs(angd(t,Math.atan2(this.mx,this.mz)))<1.1;this.dy=this.dh?t:Math.atan2(this.mx,this.mz);this.yaw=this.dy;this.inv=Math.max(this.inv,this.dh?.06:.2);this.hov=.9;G.ev('dash',this);SFX.dash();pool(this.p);burst(this.chest(),10,()=>({t:T.glow,v:rdir(2.5,1),s:rnd(.2,.4),g:-.7,l:rnd(.2,.4),c:CHK}));dust(this.p,8);return true}
   if(a==='ult'){if(!(free||conf))return false;if(!this.spend(75)){if(!this.ai)say(tx('ned'));return true}
    this.set('rush',[[0,'seal',40],[.34,'dash',40]]);G.name(this.d.ul,this,1.2);SFX.ult();this.hs=0;G.ts=.35;G.tsT=.3;G.flash=[...this.el,.5];burst(this.chest(),26,()=>({t:T.spark,v:rdir(7),s:.18,st:.22,l:.4,c:this.el}));return true}
@@ -138,15 +138,16 @@ class Fi{
   const gb=h.gb&&o.st==='guard';
   if(o.st==='guard'&&V.dot(o.fwd(),dir)<.35&&!h.un&&!h.gb){
    // perfect parry: guard went up just before the hit
-   if(o.pw&&o.t<PARRY){o.pw=0;o.gd=100;o.ck=Math.min(100,o.ck+15);o.hs=.09;this.hs=h.pr?0:.09;o.v[0]=dir[0]*2;o.v[2]=dir[2]*2;SFX.parry();G.shake=Math.max(G.shake,.16);G.flash=[1,.85,.35,.28];const g=[1,.82,.3];pt(at,{t:T.star,s:1.15,g:-2,l:.18,c:[1,.95,.6]});pt(at,{t:T.ring,s:.25,g:9,l:.3,c:g});burst(at,26,()=>({t:T.spark,v:rdir(11),s:.14,st:.24,l:rnd(.25,.5),c:pick([g,[1,.95,.7]]),dr:2}));
+   if(o.pw&&o.t<PARRY){o.pw=0;o.gd=100;o.ck=Math.min(100,o.ck+15+30*(o.bf.ip|0));if(o.bf.ip)o.hp=Math.min(o.d.hp,o.hp+100*o.bf.ip);o.hs=.09;this.hs=h.pr?0:.09;o.v[0]=dir[0]*2;o.v[2]=dir[2]*2;SFX.parry();G.shake=Math.max(G.shake,.16);G.flash=[1,.85,.35,.28];G.ts=.3;G.tsT=.14;G.punch=.45;const g=[1,.82,.3];pt(at,{t:T.star,s:1.15,g:-2,l:.18,c:[1,.95,.6]});pt(at,{t:T.ring,s:.25,g:9,l:.3,c:g});burst(at,26,()=>({t:T.spark,v:rdir(11),s:.14,st:.24,l:rnd(.25,.5),c:pick([g,[1,.95,.7]]),dr:2}));
     if(!h.pr&&!this.own&&this.dist(o)<3.4){this.buf=null;this.mv=null;this.v=[-dir[0]*5,0,-dir[2]*5];this.kf=null;if(this.gnd){this.set('hit',[[0,'hunch',18],[.25,IDLE[this.d.id],8]]);this.dur=.4}else{this.set('jug',[[0,'jug',30]]);this.v[1]=3;this.hov=.2}}
     G.pop(tx('parry'),o,'pa');if(!o.ai||!this.ai)buzz(30);G.ev('parry',o);o.npa=(o.npa||0)+1;return 2}
-   o.gd-=h.dm*(this.d.id==='ghaith'?.62:.4);o.hs=.05;this.hs=h.pr?0:.05;o.v[0]=dir[0]*4;o.v[2]=dir[2]*4;SFX.guard();G.shake=Math.max(G.shake,.06);burst(at,7,()=>({t:T.spark,v:rdir(6),s:.1,st:.25,l:.22,c:[.7,.9,1]}));pt(at,{t:T.ring,s:.15,g:3.5,l:.2,c:[.8,.95,1]});G.ev('block',o);
+   // blocked jutsu chips 10% (never the last point of health); a blocked ultimate (gdm, gkb) crushes the guard and shoves hard
+   o.gd-=h.gdm||h.dm*(this.d.id==='ghaith'?.62:.4);if(h.jut)o.hp=Math.max(Math.min(o.hp,1),o.hp-h.dm*.1*this.d.pw*this.bf.ju);const gk=h.gkb||4;o.hs=h.gkb?.12:.05;this.hs=h.pr?0:.05;o.v[0]=dir[0]*gk;o.v[2]=dir[2]*gk;SFX.guard();if(h.gkb)SFX.heavy();G.shake=Math.max(G.shake,h.gkb?.3:.06);burst(at,7,()=>({t:T.spark,v:rdir(6),s:.1,st:.25,l:.22,c:[.7,.9,1]}));pt(at,{t:T.ring,s:.15,g:3.5,l:.2,c:[.8,.95,1]});G.ev('block',o);
    if(o.gd<=0){o.gd=60;o.set('gbreak',[[0,'gbrk',24]]);SFX.brk();say(tx(o.ai?'brko':'brky'));burst(at,14,()=>({t:T.shard,v:rdir(6),s:.13,l:.5,gr:9,c:[.6,.85,1],vr:9}))}return 2}
   if(A.cb>=38&&!h.end&&h.ty!=='blow'&&h.ty!=='slam'&&h.ty!=='hold')h=Object.assign({},h,{ty:'blow',kb:12});
   // counter hit: caught winding up an attack, charging chakra or casting
   const ctr=!G.train&&(o.st==='atk'&&o.mv&&o.t<(o.mv.hs||[o.mv.h])[0]||o.st==='charge'||o.st==='cast'&&!o.did);
-  const sc=h.end?Math.max(.85,1-.01*A.cb):Math.max(.38,1-.03*A.cb);let dm=h.dm*sc*this.d.pw*(this.aw>0?1.28:1)*(ctr?CTR:1)*this.bf.at*(h.jut?this.bf.ju:1);if(ctr){G.pop(tx('cnt'),A,'ct');A.nct=(A.nct||0)+1;tone('square',1400,2200,.09,.07)}if(G.train)dm*=.8;o.hp-=dm;A.cb++;A.cbT=1.5;A.cbD+=dm;A.best=Math.max(A.best,A.cb);A.ck=Math.min(100,A.ck+(h.jut?0:1.1));o.ck=Math.min(100,o.ck+.7);o.tk++;o.nh=(o.nh||0)+1;
+  const sc=h.end?Math.max(.85,1-.01*A.cb):Math.max(.38,1-.03*A.cb);let dm=h.dm*sc*this.d.pw*(this.aw>0?1.28:1)*(ctr?CTR:1)*this.bf.at*(h.jut?this.bf.ju:1);if(ctr){G.pop(tx('cnt'),A,'ct');A.nct=(A.nct||0)+1;tone('square',1400,2200,.09,.07)}if(G.train)dm*=.8;o.hp-=dm;if(A.bf.ls)A.hp=Math.min(A.d.hp,A.hp+dm*A.bf.ls);A.cb++;A.cbT=1.5;A.cbD+=dm;A.best=Math.max(A.best,A.cb);A.ck=Math.min(100,A.ck+(h.jut?0:1.1));o.ck=Math.min(100,o.ck+.7);o.tk++;o.nh=(o.nh||0)+1;
   const big=h.ty==='blow'||h.ty==='slam'||h.ty==='launch'||h.ty==='bounce';const hs=big?(h.end?.17:.11):h.ty==='spike'?.08:h.fl?.02:.05;if(!h.pr)this.hs=hs;o.hs=hs;o.flash=big?.45:0;G.shake=Math.max(G.shake,big?.2:.07);
   if(h.jut||h.pr){pt(at,{t:T.star,s:big?.85:.42,g:-1.2,l:big?.16:.11,c:h.el||[1,.85,.4]});burst(at,big?14:6,()=>({t:T.spark,v:V.add(rdir(big?9:6),V.mul(dir,3)),s:big?.15:.11,st:.22,l:rnd(.18,.36),c:h.el||[1,.8,.35],dr:3}))}
   else{const q=h.tip?V.mix(h.tip,V.add(o.chest(),[0,h.ty==='c'?-.12:h.ty==='trip'?-.8:.28,0]),h.cut?.88:.4):at;{const ey=V.nrm(V.sub(CAM.e,q));q[0]+=ey[0]*.35-dir[0]*.18;q[1]+=ey[1]*.35;q[2]+=ey[2]*.35-dir[2]*.18}paint(q,dir,big?1.5:h.fl?.7:1,h.cut);burst([o.p[0],.08,o.p[2]],2,()=>({t:T.smoke,v:[dir[0]*1.5+rnd(-.6,.6),.3,dir[2]*1.5+rnd(-.6,.6)],s:rnd(.09,.16),g:.3,l:.35,c:V.mul(DUST(),.7),a:.6,dr:4}))}
@@ -208,7 +209,7 @@ class Fi{
    if(this.dh&&this.dist()<1.35&&Math.abs(o.p[1]-this.p[1])<1.2){if(o.st==='dash'&&o.dh){clash(this,o)}else{this.v=[0,0,0];if(o.st!=='guard'&&this.strike(o,{dm:14,ty:o.gnd?'a':'air',kb:1,stun:.5}))G.ev('dash',this);this.gnd=this.p[1]<.05;this.gnd?this.set('idle'):this.set('air');this.step=0}}
    else if(this.t>(this.dh?.6:.2)){this.v=V.mul(this.v,.3);this.gnd=this.p[1]<.05;this.gnd?this.set('idle'):this.set('air')}}
   else if(s==='rush'){this.face=2;if(this.t<.34){this.v=[0,0,0];this.yaw=this.angTo();this.inv=.1}else{fr=0;this.yaw+=clamp(angd(this.yaw,this.angTo()),-4.5*dt,4.5*dt);const a=this.yaw,sp=28;this.v=[Math.sin(a)*sp,0,Math.cos(a)*sp];pt(V.add(this.chest(),rdir(.3)),{t:T.glow,s:.5,g:-1,l:.32,c:this.el});G.lines=Math.max(G.lines,.5);
-    if(this.dist()<1.25&&o.p[1]<1.6&&this.st==='rush'){if(o.inv>0||o.st==='down'||o.st==='up'){}else if(o.st==='guard'){this.strike(o,{dm:130,ty:'a'});this.set('idle');this.v=V.mul(this.v,-.4);say(tx('blku'))}else{startCine(this,o);return}}
+    if(this.dist()<1.25&&o.p[1]<1.6&&this.st==='rush'){if(o.inv>0||o.st==='down'||o.st==='up'){}else if(o.st==='guard'){this.strike(o,{dm:130,ty:'a',gdm:80,gkb:15});this.set('idle');this.v=V.mul(this.v,-.4);say(tx('blku'))}else{startCine(this,o);return}}
     if(this.t>1.35)this.set('idle')}}
   else if(s==='hit'){fr=7;this.face=1;if(this.t>this.dur)this.set('idle')}
   else if(s==='gbreak'){fr=7;this.face=1;if(this.t>1.25)this.set('idle')}
@@ -310,6 +311,9 @@ function jutsu(f){const o=f.foe,y=f.yaw,F=f.fwd(),c=V.add(f.chest(),V.mul(F,.6))
  burst(c,14,()=>({t:T.spark,v:V.add(rdir(5),V.mul(F,4)),s:.15,st:.25,l:.35,c:f.el}));
  const A=f.aw>0,n=A?3:1;
  if(f.d.id==='haitham')for(let i=0;i<n;i++){const z=y+(n>1?(i-1)*.7:0);G.pr.push({k:'falcon',ow:f,p:c.slice(),v:[Math.sin(z)*16.5,n>1?1.5:0,Math.cos(z)*16.5],l:1.8,t:-i*.12,w:n>1&&i<2})}
+ // Eclipse (Kael underneath): two fast shadow crescents close in from the flanks; phase 2 or a real awakening (not the boss's permanent aura) adds a sky strike
+ if(f.ci===ECL){const t=o.chest();for(const s of[-1,1]){const p=V.add(c,[F[2]*s*1.1,0,-F[0]*s*1.1]),d=V.nrm([t[0]-p[0],0,t[2]-p[2]]);G.pr.push({k:'cres',ow:f,p,v:V.mul(d,32),l:.55,t:0,y:Math.atan2(d[0],d[2]),w:1})}
+  if(G.p2&&G.f[1]===f||f.aw>0&&f.aw<99)G.pr.push({k:'sky',ow:f,p:o.p.slice(),v:[0,0,0],l:.9,t:0,n:0,m:1})}
  if(f.d.id==='jamra')for(let i=0;i<(A?6:3);i++)G.pr.push({k:'fire',ow:f,p:c.slice(),v:[Math.sin(y+(i%3-1)*.5)*16.5,1.2,Math.cos(y+(i%3-1)*.5)*16.5],l:1.8,t:-i*.11,i:A?(i===5?2:0):i});
  if(f.d.id==='ghaith')for(let i=0;i<n;i++){const z=y+(n>1?(i-1)*.4:0),D=[Math.sin(z),0,Math.cos(z)];G.pr.push({k:'ice',ow:f,p:[f.p[0]+D[0],0,f.p[2]+D[2]],v:V.mul(D,19),l:.9,t:0,n:0})}
  if(f.d.id==='layl')for(let i=0;i<(A?3:1);i++)G.pr.push({k:'cres',ow:f,p:c.slice(),v:V.mul(F,27),l:.72,t:-i*.17,y,w:A&&i<2});

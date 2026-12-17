@@ -273,3 +273,13 @@ The shadow grows stronger
 Restoring graphics…
 Balanced
 Music: original tracks made for this game.
+Vampiric Leech
+Heal 5% of the damage you deal
+Quick Assist
+Assist cooldown -35%
+Iron Parry
+Perfect parries give +30% chakra and +100 health
+Phantom Dash
+Dashing costs no chakra
+Berserker
++30% attack, -15% max health

@@ -273,3 +273,13 @@ L’ombra si rafforza
 Ripristino della grafica…
 Bilanciata
 Musica: brani originali creati per questo gioco.
+Sanguisuga Vampirica
+Recupera il 5% dei danni inflitti
+Aiuto Rapido
+Ricarica dell’aiuto -35%
+Parata di Ferro
+Le parate perfette danno +30% di chakra e +100 di vita
+Scatto Fantasma
+Lo scatto non costa chakra
+Berserker
++30% attacco, -15% vita massima

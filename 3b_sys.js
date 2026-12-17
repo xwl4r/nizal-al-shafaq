@@ -2,7 +2,7 @@
 // SUPT: seconds the partner stays in (and is invincible); SUPCD: cooldown before the next call
 const SUPT=2.5,SUPCD=15;
 function callSup(f){const s=G.sup[f.side];if(!s||s.on||f.scd>0||HURT.has(f.st)||['down','up','ko','cine','rush'].includes(f.st)||G.over||G.cine||G.clash)return false;
- const A=f.angTo(),k=f.side?1:-1;f.scd=SUPCD;s.foe=f.foe;s.own=f;s.reset();s.on=true;s.vis=1;s.p=[f.p[0]+Math.cos(A)*1.15*k,0,f.p[2]-Math.sin(A)*1.15*k];const r=Math.hypot(s.p[0],s.p[2]);if(r>RAD-.4)s.p=[s.p[0]*(RAD-.4)/r,0,s.p[2]*(RAD-.4)/r];
+ const A=f.angTo(),k=f.side?1:-1;f.scd=SUPCD*(f.bf.qa||1);s.foe=f.foe;s.own=f;s.reset();s.on=true;s.vis=1;s.p=[f.p[0]+Math.cos(A)*1.15*k,0,f.p[2]-Math.sin(A)*1.15*k];const r=Math.hypot(s.p[0],s.p[2]);if(r>RAD-.4)s.p=[s.p[0]*(RAD-.4)/r,0,s.p[2]*(RAD-.4)/r];
  s.yaw=A;s.sT=0;s.ph2=0;s.pt2=0;s.n=0;s.kind=f.dist()>5||Math.random()<.35?'j':'a';s.ck=100;poof(s.p);SFX.sub();G.name(s.d.nm,f,1);if(!f.ai)G.ev('sup',f);return true}
 Fi.prototype.leave=function(){if(this.on){poof(this.p);SFX.sub();this.on=false;this.tr.length=0;this.gh.length=0}};
 Fi.prototype.supThink=function(dt){const o=this.foe,K=this.kit;this.sT+=dt;this.inv=9;this.ck=100;this.wG=this.wC=false;this.mx=this.mz=0;if(this.sT>SUPT||G.over||G.cine){this.leave();return}

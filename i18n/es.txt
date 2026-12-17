@@ -273,3 +273,13 @@ La sombra se hace más fuerte
 Restaurando gráficos…
 Equilibrado
 Música: temas originales creados para este juego.
+Sanguijuela Vampírica
+Recupera el 5% del daño que causas
+Apoyo Rápido
+-35% de espera del apoyo
+Bloqueo de Hierro
+Los bloqueos perfectos dan +30% de chakra y +100 de vida
+Impulso Fantasma
+El impulso no gasta chakra
+Berserker
++30% de ataque, -15% de vida máxima

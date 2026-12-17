@@ -273,3 +273,13 @@ A sombra fica mais forte
 Restaurando gráficos…
 Equilibrado
 Música: faixas originais criadas para este jogo.
+Sanguessuga Vampírica
+Recupera 5% do dano que causa
+Apoio Rápido
+-35% de espera do apoio
+Defesa de Ferro
+Defesas perfeitas dão +30% de chakra e +100 de vida
+Avanço Fantasma
+O avanço não gasta chakra
+Berserker
++30% de ataque, -15% de vida máxima

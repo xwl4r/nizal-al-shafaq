@@ -3,3 +3,4 @@ f0n f0t f0j f0u f0d f1n f1t f1j f1u f1d f2n f2t f2j f2u f2d f3n f3t f3j f3u f3d 
 c0n c0u c0d c0s c1n c1u c1d c1s c2n c2u c2d c2s c3n c3u c3d c3s c4n c4u c4d c4s c5n c5u c5d c5s rights tsz tsS tsN tsL about crd cr1 cr2 cr3 prv prvd prvl unl
 rnd rfin fmt bo3 r1q ctl csim cpro qte off on parry cnt gbk rk1 rk2 rk3 st4 st6 st9 sh_jud sh_dsd sh_uld h_pa h_pad h_gb h_gbd h_ct h_ctd kb2
 nr0 nr1 nr2 nr3 nr4 nr5 lv xpn gxp sdn gsd lvup prof mis mdone wins m0 m1 m2 m3 m4 m5 m6 m7 m8 m9 sk sk0 sk1 sk2 sk3 nosd lkl lkt f6t f6j f6u f6d pk1 cd0 cd0d cd1 cd1d cd2 cd2d cd3 cd3d cd4 cd4d bt rst ph2 ph2d rgfx gmid cr4
+cd5 cd5d cd6 cd6d cd7 cd7d cd8 cd8d cd9 cd9d

@@ -273,3 +273,13 @@ L’ombre se renforce
 Restauration des graphismes…
 Équilibré
 Musique : morceaux originaux créés pour ce jeu.
+Sangsue Vampirique
+Soigne 5 % des dégâts infligés
+Soutien Rapide
+Recharge du soutien -35 %
+Parade de Fer
+Les parades parfaites donnent +30 % de chakra et +100 de vie
+Ruée Fantôme
+La ruée ne coûte pas de chakra
+Berserker
++30 % d’attaque, -15 % de vie max

@@ -273,3 +273,13 @@ Der Schatten wird stärker
 Grafik wird wiederhergestellt…
 Ausgewogen
 Musik: eigens für dieses Spiel gemachte Originalstücke.
+Vampirischer Egel
+Heilt 5 % des verursachten Schadens
+Schnelle Hilfe
+Hilfe-Abklingzeit -35 %
+Eiserne Parade
+Perfekte Paraden geben +30 % Chakra und +100 Leben
+Phantomsprint
+Sprinten kostet kein Chakra
+Berserker
++30 % Angriff, -15 % maximales Leben

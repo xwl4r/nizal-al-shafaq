@@ -273,3 +273,13 @@ Bayangan makin kuat
 Memulihkan grafis…
 Seimbang
 Musik: lagu orisinal yang dibuat khusus untuk game ini.
+Lintah Vampir
+Pulihkan 5% dari kerusakan yang kamu berikan
+Bantuan Cepat
+Jeda bantuan -35%
+Tangkisan Besi
+Tangkisan sempurna memberi +30% cakra dan +100 nyawa
+Melesat Bayangan
+Melesat tanpa biaya cakra
+Berserker
++30% serangan, -15% nyawa maksimal
