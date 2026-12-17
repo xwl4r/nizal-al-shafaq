@@ -2,14 +2,13 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
 }
 
 // The game is the static bundle in ../../dist (python build.py dist). It is rebuilt before every Android build
 // unless -PskipWeb is given; -Ppython=<path> picks the Python interpreter.
 val gameRoot = rootDir.parentFile
 val dist = File(gameRoot, "dist")
-val buildWeb by tasks.registering(Exec::class) {
+val buildWeb = tasks.register<Exec>("buildWeb") {
     val py = (findProperty("python") as String?)
         ?: if (System.getProperty("os.name").lowercase().contains("windows")) "python" else "python3"
     workingDir = gameRoot
@@ -55,7 +54,7 @@ android {
         }
     }
 
-    sourceSets["main"].assets.srcDir(dist)
+    sourceSets.getByName("main").assets.directories.add(dist.path)
 
     androidResources {
         // fonts and images are already compressed; the 5.5 MB bodies.js compresses well, so keep it compressed
@@ -65,9 +64,6 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-    kotlinOptions {
-        jvmTarget = "17"
     }
     buildFeatures {
         buildConfig = false
