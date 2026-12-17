@@ -2,7 +2,6 @@ Duskbreaker
 Enam petarung. Empat arena. Satu pukulan penentu.
 Menyiapkan arena…
 Perangkatmu tidak mendukung WebGL2. Perbarui browser atau coba perangkat lain.
-Grafik terlalu berat untuk perangkatmu. Buka lagi gamenya, nanti mulai dengan grafik ringan.
 Tarung cepat
 Turnamen
 Bertahan
@@ -13,7 +12,7 @@ Musik
 Efek suara
 Grafik
 Maksimal
-Ringan
+Rendah
 Putar layar
 Bahasa
 Selesai

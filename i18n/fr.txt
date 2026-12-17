@@ -2,7 +2,6 @@ Duskbreaker
 Six combattants. Quatre arènes. Un coup pour en finir.
 Préparation de l'arène…
 Ton appareil ne prend pas en charge WebGL2. Mets le navigateur à jour ou essaie un autre appareil.
-Les graphismes sont trop lourds pour ton appareil. Rouvre le jeu, il démarrera en mode léger.
 Combat rapide
 Tournoi
 Survie
@@ -13,7 +12,7 @@ Musique
 Effets sonores
 Graphismes
 Max
-Légers
+Basse
 Pivoter l'écran
 Langue
 OK

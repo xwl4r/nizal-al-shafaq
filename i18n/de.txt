@@ -2,7 +2,6 @@ Duskbreaker
 Sechs Kämpfer. Vier Arenen. Ein Schlag entscheidet.
 Arena wird vorbereitet…
 Dein Gerät unterstützt kein WebGL2. Aktualisiere den Browser oder probiere ein anderes Gerät.
-Die Grafik ist zu schwer für dein Gerät. Öffne das Spiel neu, dann startet es mit leichter Grafik.
 Schneller Kampf
 Turnier
 Überleben
@@ -13,7 +12,7 @@ Musik
 Soundeffekte
 Grafik
 Maximal
-Leicht
+Niedrig
 Bildschirm drehen
 Sprache
 Fertig

@@ -2,7 +2,6 @@ Duskbreaker
 Seis lutadores. Quatro arenas. Um golpe decide tudo.
 Preparando a arena…
 Seu aparelho não suporta WebGL2. Atualize o navegador ou tente outro aparelho.
-Os gráficos são pesados demais para o seu aparelho. Abra o jogo de novo e ele começará no modo leve.
 Luta rápida
 Torneio
 Sobreviver
@@ -13,7 +12,7 @@ Música
 Efeitos sonoros
 Gráficos
 Máximo
-Leve
+Baixa
 Girar tela
 Idioma
 Pronto

@@ -2,7 +2,6 @@ Duskbreaker
 Altı dövüşçü. Dört arena. Tek darbe bitirir.
 Arena hazırlanıyor…
 Cihazın WebGL2 desteklemiyor. Tarayıcıyı güncelle ya da başka bir cihaz dene.
-Grafikler cihazın için çok ağır. Oyunu yeniden aç, hafif grafiklerle başlayacak.
 Hızlı dövüş
 Turnuva
 Hayatta kal
@@ -13,7 +12,7 @@ Müzik
 Ses efektleri
 Grafik
 En yüksek
-Hafif
+Düşük
 Ekranı döndür
 Dil
 Tamam

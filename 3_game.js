@@ -87,7 +87,7 @@ const RAD=16.2,G={f:[],sup:[],bolts:[],dec:[],rip:[],gray:0,inv:0,rad:0,flk:0,pr
 const STR=8,STH=8,PARRY=.16,CTR=1.2;
 // per-fighter multipliers: chakra charge, jutsu damage, attack, max swaps. Survival upgrade cards and Eclipse's second phase change them.
 const BF0={ck:1,ju:1,at:1,sm:4};
-const EARLY=new Set(['idle','guard','charge']);const HURT=new Set(['hit','jug','blown','gbreak','held']);const GHOST=.2;
+const EARLY=new Set(['idle','guard','charge']);const HURT=new Set(['hit','jug','blown','gbreak','held']);const GHOST=.2,GHP=[];// ghost trail: Max 7, Balanced 2, Low none; matrices reused from GHP
 class Fi{
  constructor(ci,side,ai){this.ci=ci;this.d=CH[ci];this.m=MODELS[ci];this.side=side;this.ai=ai;this.el=hex(this.d.el);if(this.d.alt)this.alt=this.d.alt;this.W=BIND.map(()=>M.id());this.S=new Float32Array(NB*16);this.cur=PO[IDLE[this.d.id]].slice();this.sc=this.d.sc;this.tr=[];this.bf=BF0;this.reset()}
  reset(){const s=this.side?1:-1;this.p=[0,0,3.2*s];this.v=[0,0,0];this.yaw=this.side?Math.PI:0;this.hp=this.d.hp;this.hpL=this.hp;this.ck=35;this.sub=this.bf.sm;this.subT=0;this.gd=100;this.st='idle';this.t=0;this.seq=null;this.hs=0;this.inv=0;this.hov=0;this.gnd=true;this.gk=1;this.cb=0;this.cbT=0;this.cbD=0;this.tk=0;this.aw=0;this.prime=0;this.primeT=0;this.buf=null;this.mx=0;this.mz=0;this.wG=false;this.wC=false;this.ph=0;this.flash=0;this.face=0;this.aura=0;this.dj=0;this.cool=0;this.mv=null;this.step=0;this.best=0;this.vis=1;this.aiT=.6;this.plan='';this.rb=null;this.tl=[0,0,0];this.hold=0;this.chg=0;this.gh=[];this.ght=0;this.kf=null;this.lift=0;this.skid=0;this.scd=3;this.lnd=0;this.ln=0;this.dk='n';this.br=0;this.hi=0;this.ns=0;this.pcd=0;this.pw=0;this.hl=[0,0];this.usedAw=false;this.tr.length=0;if(this.foe)this.yaw=this.angTo()}
@@ -240,7 +240,7 @@ class Fi{
    else{this.kf=null;const[t,k]=this.tgt(),q=1-Math.exp(-k*dt);wrap(c,t);for(let i=0;i<32;i++)c[i]+=(t[i]-c[i])*q}}
   this.look(rt);
   this.gk=lerp(this.gk,this.gnd?1:0,Math.min(1,rt*22));this.fk(this.hs>0&&this.flash>0?Math.sin(G.t*90)*.045:0);this.cloth(rt);this.trail(rt);
-  for(const h of this.gh)h.k-=rt;while(this.gh.length&&this.gh[0].k<=0)this.gh.shift();this.ght-=rt;const vv=Math.hypot(this.v[0],this.v[2]);if(this.hs<=0&&this.ght<=0&&(this.st==='dash'||this.st==='rush'&&this.t>.34||this.st==='atk'&&(vv>11||this.mv&&this.mv.fl)||this.aw>0&&vv>6||this.cm)){this.ght=.03;if(this.gh.length<7)this.gh.push({S:this.S.slice(),k:GHOST})}}
+  for(const h of this.gh)h.k-=rt;while(this.gh.length&&this.gh[0].k<=0)GHP.push(this.gh.shift());this.ght-=rt;const vv=Math.hypot(this.v[0],this.v[2]);if(this.hs<=0&&this.ght<=0&&(this.st==='dash'||this.st==='rush'&&this.t>.34||this.st==='atk'&&(vv>11||this.mv&&this.mv.fl)||this.aw>0&&vv>6||this.cm)){this.ght=.03;if(this.gh.length<[0,2,7][S.q]){const g=GHP.pop()||{S:new Float32Array(this.S.length),k:0};g.S.set(this.S);g.k=GHOST;this.gh.push(g)}}}
  // head turns toward the foe while standing, guarding or strafing (yaw up to 25°, pitch up to 18°)
  look(rt){const o=this.foe,c=this.cur,h=this.hl,on=G.mode==='fight'&&!this.own&&o&&o.vis!==0&&(this.st==='idle'||this.st==='guard');let y=0,x=0;
   if(on){const run=Math.hypot(this.v[0],this.v[2])>1.5&&!this.str,w=run?.4:1,f=M.dir(this.W[2],[0,0,1]);y=clamp(h[1]+angd(Math.atan2(f[0],f[2]),this.angTo()),-.436,.436)*w;x=clamp(-Math.atan2(o.p[1]+1.5*o.sc-this.p[1]-1.5*this.sc,Math.max(.5,this.dist())),-.314,.314)*w}

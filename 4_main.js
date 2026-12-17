@@ -232,8 +232,11 @@ addEventListener('pagehide',()=>auLife(false));addEventListener('pageshow',()=>a
 addEventListener('contextmenu',e=>e.preventDefault());
 $('#pad').addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 // ---------- loop ----------
-function resize(){const a=$('#app'),w=a.clientWidth,h=a.clientHeight,d=Math.min(devicePixelRatio||1,S.q===2?2.5:1.25)*RES;VW=Math.max(2,Math.round(w*d));VH=Math.max(2,Math.round(h*d));if(cv.width!==VW||cv.height!==VH){cv.width=VW;cv.height=VH}ASP=w/h;a.classList.toggle('land',ASP>=1);fitAll()}
+function resize(){const a=$('#app'),w=a.clientWidth,h=a.clientHeight,d=Math.min(devicePixelRatio||1,[1.2,1.5,2.5][S.q])*RES;VW=Math.max(2,Math.round(w*d));VH=Math.max(2,Math.round(h*d));if(cv.width!==VW||cv.height!==VH){cv.width=VW;cv.height=VH}ASP=w/h;a.classList.toggle('land',ASP>=1);fitAll()}
 addEventListener('resize',()=>{resize();CAM.cut=1});
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();window.STOP=true;S.q=1;save();$('#gmsg').textContent=tx('heavy');$('#nogl').hidden=false});
+// lost GPU context: keep the game, show a notice, and re-create every GPU object when the browser gives the context back
+let GLL=0,GLT=0;cv.addEventListener('webglcontextlost',e=>{e.preventDefault();GLL=document.hidden?1:2;if(G.mode==='fight'&&!G.over&&!G.paused)show('pause');$('#gmsg').textContent=tx('rgfx');$('#nogl').hidden=false;GLT=setTimeout(()=>location.reload(),15000)});
+cv.addEventListener('webglcontextrestored',glRestore);
+function glRestore(){clearTimeout(GLT);gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float');for(const f of GLR)f();rtReset();if(GLL===2&&S.q>0){S.q--;save();setUI()}GLL=0;RES=1;resize();$('#nogl').hidden=true}// lost while on screen: one tier lower
 let last=0,slow=0,fast=0;
-function frame(ts){if(window.STOP)return;requestAnimationFrame(frame);const rt=Math.min(.05,(ts-last)/1000||.016),raw=ts-last;last=ts;pad();if(!G.paused)step(rt);if(raw<200){if(raw>(S.q===2?36:24))slow++;else slow=Math.max(0,slow-.5);if(slow>50&&RES>.46){RES=Math.max(.46,RES-.12);slow=0;resize()}}collectFx();render(VW,VH);hud(rt);bgm()}
+function frame(ts){if(window.STOP)return;requestAnimationFrame(frame);if(GLL){last=ts;return}const rt=Math.min(.05,(ts-last)/1000||.016),raw=ts-last;last=ts;pad();if(!G.paused)step(rt);if(raw<200){if(raw>(S.q===2?36:24))slow++;else slow=Math.max(0,slow-.5);if(slow>50&&RES>.46){RES=Math.max(.46,RES-.12);slow=0;resize()}}collectFx();render(VW,VH);hud(rt);bgm()}

@@ -3,7 +3,7 @@
 Set CHROMIUM to a browser binary if Playwright's own one is not installed."""
 import os,glob,pathlib
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));os.chdir(ROOT);os.makedirs('tmp',exist_ok=True)
-HOOK=("window.T={AU,setVol,VOL,SFX,music,auInit,get BGM(){return BGM},bgm,PO,MV,KIT,clr,G,callSup,startCut,RT,AR,get RES(){return RES},set RES(v){RES=v},S,CAM,step,render,collectFx,hud,press,release,IN,"
+HOOK=("window.T={AU,setVol,VOL,SFX,music,auInit,get BGM(){return BGM},bgm,gl,GLR,glRestore,grass,get F16(){return F16},get GLL(){return GLL},PO,MV,KIT,clr,G,callSup,startCut,RT,AR,get RES(){return RES},set RES(v){RES=v},S,CAM,step,render,collectFx,hud,press,release,IN,"
       "startFight,goMenu,goPick,Fi,DIF,CH,show,IDLE,EF,cv,save,setUI,resize,applyCtl,nextRound,get ASP(){return ASP},set ASP(v){ASP=v},"
       "get SURV(){return SURV},get TOUR(){return TOUR},launch,tourGo,ROST,ECL,lvOf,PERS,pers,SKN,BF0,"
       "R(){collectFx();render(VW,VH);hud(.1)},run(t,f){for(let i=0;i<t*60;i++){step(1/60);f&&f(i)}}};\n}\n</script>")

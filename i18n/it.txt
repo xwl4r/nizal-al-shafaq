@@ -2,7 +2,6 @@ Duskbreaker
 Sei lottatori. Quattro arene. Un colpo decide tutto.
 Preparo l'arena…
 Il tuo dispositivo non supporta WebGL2. Aggiorna il browser o prova un altro dispositivo.
-La grafica è troppo pesante per il tuo dispositivo. Riapri il gioco e partirà in modalità leggera.
 Lotta rapida
 Torneo
 Sopravvivi
@@ -13,7 +12,7 @@ Musica
 Effetti sonori
 Grafica
 Massima
-Leggera
+Bassa
 Ruota schermo
 Lingua
 Fatto

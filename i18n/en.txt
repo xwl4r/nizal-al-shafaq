@@ -2,7 +2,6 @@ Duskbreaker
 Six fighters. Four arenas. One blow ends it.
 Setting up the arena…
 Your device doesn't support WebGL2. Update your browser or try another device.
-The graphics are too heavy for your device. Reopen the game and it will start on Light graphics.
 Quick fight
 Tournament
 Survival
@@ -13,7 +12,7 @@ Music
 Sound effects
 Graphics
 Max
-Light
+Low
 Rotate screen
 Language
 Done

@@ -17,20 +17,22 @@ const M={
   o[8]=sy*cx*S[2];o[9]=-sx*S[2];o[10]=cy*cx*S[2];o[11]=0;o[12]=x;o[13]=y;o[14]=z;o[15]=1;return o},
  pt:(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]],
  dir:(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2],m[1]*p[0]+m[5]*p[1]+m[9]*p[2],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]],
- persp(f,asp,n,r,sx,sy){const o=new Float32Array(16),k=1/Math.tan(f/2);o[0]=k/asp;o[5]=k;o[8]=-sx;o[9]=-sy;o[10]=(r+n)/(n-r);o[11]=-1;o[14]=2*r*n/(n-r);return o},
- look(e,t,roll=0){const z=V.nrm(V.sub(e,t));let x=V.nrm(V.cross([Math.sin(roll),Math.cos(roll),0],z)),y=V.cross(z,x);
-  return{v:new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-V.dot(x,e),-V.dot(y,e),-V.dot(z,e),1]),x,y,z}}
+ persp(f,asp,n,r,sx,sy,o=new Float32Array(16)){o.fill(0);const k=1/Math.tan(f/2);o[0]=k/asp;o[5]=k;o[8]=-sx;o[9]=-sy;o[10]=(r+n)/(n-r);o[11]=-1;o[14]=2*r*n/(n-r);return o},
+ look(e,t,roll=0,v=new Float32Array(16)){const z=V.nrm(V.sub(e,t));let x=V.nrm(V.cross([Math.sin(roll),Math.cos(roll),0],z)),y=V.cross(z,x);
+  v.set([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-V.dot(x,e),-V.dot(y,e),-V.dot(z,e),1]);return{v,x,y,z}}
 };
 // ---------- GL ----------
 const cv=$('#gl'),gl=cv.getContext('webgl2',{antialias:false,stencil:false,depth:false,alpha:false,powerPreference:'high-performance'});
 if(!gl){$('#nogl').hidden=false;throw new Error('WebGL2 unavailable')}
 const HDR=!!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'));
-function prog(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,'#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2DShadow;\n#define HD '+(HDR?'1.4':'1.0')+'\n'+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h),s);gl.attachShader(p,h)}
+const GLR=[];// re-creates every GPU object in place after a lost WebGL context (glRestore in 4_main.js)
+function prog0(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,'#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2DShadow;\n#define HD '+(HDR?'1.4':'1.0')+'\n'+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h),s);gl.attachShader(p,h)}
  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(p));const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i),k=a.name.replace('[0]','');u[k]=gl.getUniformLocation(p,a.name)}gl.useProgram(p);for(const[k,v]of[['uN',1],['uS1',2],['uS2',3],['uRf',4],['uSc',5],['uBl',6],['uAtl',7]])if(u[k])gl.uniform1i(u[k],v);return{p,u}}
+function prog(vs,fs){const o=prog0(vs,fs);GLR.push(()=>{const n=prog0(vs,fs);o.p=n.p;Object.assign(o.u,n.u)});return o}
 const NB=18;
 // tiling value noise, baked once (cheap on phones)
-{const N=256,C=64,L=new Float32Array(C*C).map(()=>Math.random()),d=new Uint8Array(N*N),s=x=>x*x*(3-2*x);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=x/4,v=y/4,i=u|0,j=v|0,f=s(u-i),q=s(v-j),i2=(i+1)%C,j2=(j+1)%C;d[y*N+x]=255*((L[j*C+i]*(1-f)+L[j*C+i2]*f)*(1-q)+(L[j2*C+i]*(1-f)+L[j2*C+i2]*f)*q)}
- gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,N,N,0,gl.RED,gl.UNSIGNED_BYTE,d);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.activeTexture(gl.TEXTURE0)}
+function noiseTex(){const N=256,C=64,L=new Float32Array(C*C).map(()=>Math.random()),d=new Uint8Array(N*N),s=x=>x*x*(3-2*x);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=x/4,v=y/4,i=u|0,j=v|0,f=s(u-i),q=s(v-j),i2=(i+1)%C,j2=(j+1)%C;d[y*N+x]=255*((L[j*C+i]*(1-f)+L[j*C+i2]*f)*(1-q)+(L[j2*C+i]*(1-f)+L[j2*C+i2]*f)*q)}
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,N,N,0,gl.RED,gl.UNSIGNED_BYTE,d);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.activeTexture(gl.TEXTURE0)}noiseTex();GLR.push(noiseTex);
 const NOISE=`float h1(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
 uniform sampler2D uN;
 float vn(vec2 p){return texture(uN,p/64.).r;}
@@ -180,14 +182,14 @@ class MB{
   return this}
  at(x,y,z,ry,s,f,rx=0,rz=0){const o=this.X,m=M.trs(x,y,z,rx,ry,rz,s);this.X=o?M.mul(o,m):m;f(this);this.X=o;return this}
  spike(a,b,bend,r,col,seg=6,fl=.6){const m=V.add(V.mix(a,b,.5),bend),P=[],R=[];for(let i=0;i<=5;i++){const t=i/5,p=V.add(V.add(V.mul(a,(1-t)*(1-t)),V.mul(m,2*t*(1-t))),V.mul(b,t*t));P.push(p);const k=r*(1-Math.pow(t,1.7))*(.82+.5*t*(1-t)*2)+.0015;R.push([k,k*fl])}return this.tube(P,R,seg,col)}
- build(){const a=gl.createVertexArray();gl.bindVertexArray(a);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(this.v),gl.STATIC_DRAW);
+ build(){const V=new Float32Array(this.v),I=new Uint32Array(this.i),m={c:I.length},up=()=>{const a=gl.createVertexArray();gl.bindVertexArray(a);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,V,gl.STATIC_DRAW);
   let o=0;[3,3,3,3,2].forEach((s,i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,s,gl.FLOAT,false,56,o);o+=s*4});
-  const e=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(this.i),gl.STATIC_DRAW);gl.bindVertexArray(null);return{a,c:this.i.length,b}}
+  const e=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I,gl.STATIC_DRAW);gl.bindVertexArray(null);m.a=a;m.b=b;if(m.mor)m.mor.cur=0};up();GLR.push(up);return m}// keeps V and I to re-upload after a context loss
 }
 // ---------- particles ----------
 const PMAX=2400,parts=[];const pbuf=new Float32Array(PMAX*12);
-const pvao=gl.createVertexArray(),pvb=gl.createBuffer();gl.bindVertexArray(pvao);{const q=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
- gl.bindBuffer(gl.ARRAY_BUFFER,pvb);gl.bufferData(gl.ARRAY_BUFFER,pbuf.byteLength,gl.DYNAMIC_DRAW);for(let i=0;i<3;i++){gl.enableVertexAttribArray(i+1);gl.vertexAttribPointer(i+1,4,gl.FLOAT,false,48,i*16);gl.vertexAttribDivisor(i+1,1)}}gl.bindVertexArray(null);
+let pvao,pvb;function pInit(){pvao=gl.createVertexArray();pvb=gl.createBuffer();gl.bindVertexArray(pvao);{const q=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ gl.bindBuffer(gl.ARRAY_BUFFER,pvb);gl.bufferData(gl.ARRAY_BUFFER,pbuf.byteLength,gl.DYNAMIC_DRAW);for(let i=0;i<3;i++){gl.enableVertexAttribArray(i+1);gl.vertexAttribPointer(i+1,4,gl.FLOAT,false,48,i*16);gl.vertexAttribDivisor(i+1,1)}}gl.bindVertexArray(null)}pInit();GLR.push(pInit);
 const T={glow:0,smoke:1,spark:2,ring:3,star:4,leaf:5,gring:6,shard:7,paint:8,flare:9};
 // o: t type, l life, s size, g grow, v vel, c color, a alpha, gr gravity, dr drag, r rot, vr rotvel, st stretch
 function pt(p,o){if(parts.length>=PMAX)parts.shift();parts.push(Object.assign({p:p.slice(),v:[0,0,0],t:0,l:.5,s:.2,g:0,c:[1,1,1],a:1,gr:0,dr:0,r:rnd(TAU),vr:0,st:1,k:0,sd:Math.random()},o))}
@@ -195,6 +197,6 @@ function burst(p,n,f){for(let i=0;i<n;i++)pt(p,f(i))}
 const rdir=(s,u=0)=>{const a=rnd(TAU),z=rnd(-1,1),r=Math.sqrt(1-z*z);return[Math.cos(a)*r*s,z*s+u,Math.sin(a)*r*s]};
 function updParts(dt){for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.k+=dt;if(q.k>=q.l){parts.splice(i,1);continue}q.v[1]-=q.gr*dt;if(q.dr){const k=Math.exp(-q.dr*dt);q.v[0]*=k;q.v[1]*=k;q.v[2]*=k}for(let j=0;j<3;j++)q.p[j]+=q.v[j]*dt;if(q.gr>0&&q.p[1]<.04){q.p[1]=.04;q.v[1]*=-.35;q.v[0]*=.6;q.v[2]*=.6}q.r+=q.vr*dt;q.s+=q.g*dt}}
 // ---------- dynamic triangles (scarves + trails) ----------
-const DMAX=24000,dbuf=new Float32Array(DMAX*7),dvao=gl.createVertexArray(),dvb=gl.createBuffer();gl.bindVertexArray(dvao);gl.bindBuffer(gl.ARRAY_BUFFER,dvb);gl.bufferData(gl.ARRAY_BUFFER,dbuf.byteLength,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,28,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.FLOAT,false,28,12);gl.bindVertexArray(null);
-const gvao=gl.createVertexArray();gl.bindVertexArray(gvao);{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);const q=[];const N=10,S=160;for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x=-S+i*2*S/N,z=-S+j*2*S/N,w=2*S/N;q.push(x,z,x,z+w,x+w,z,x+w,z,x,z+w,x+w,z+w)}gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(q),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gvao.n=q.length/2}gl.bindVertexArray(null);
-const nvao=gl.createVertexArray();
+const DMAX=24000,dbuf=new Float32Array(DMAX*7);let dvao,dvb,gvao,nvao;function vInit(){dvao=gl.createVertexArray();dvb=gl.createBuffer();gl.bindVertexArray(dvao);gl.bindBuffer(gl.ARRAY_BUFFER,dvb);gl.bufferData(gl.ARRAY_BUFFER,dbuf.byteLength,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,28,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.FLOAT,false,28,12);gl.bindVertexArray(null);
+gvao=gl.createVertexArray();gl.bindVertexArray(gvao);{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);const q=[];const N=10,S=160;for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x=-S+i*2*S/N,z=-S+j*2*S/N,w=2*S/N;q.push(x,z,x,z+w,x+w,z,x+w,z,x,z+w,x+w,z+w)}gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(q),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gvao.n=q.length/2}gl.bindVertexArray(null);
+nvao=gl.createVertexArray()}vInit();GLR.push(vInit);

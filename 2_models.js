@@ -57,9 +57,9 @@ function buildFighter(d){const R=rig(d),m=new MB(1.6);
   on(8,.018,-.02,0);const bx=-.185;m.tube([[bx,.82,-.86],[bx,.82,-.3],[bx,.82,.3],[bx,.82,.94]],[.017,.018,.018,.017],9,0x5b2434);for(const z of[-.86,-.74,.8,.94])m.tube([[bx,.82,z-.035],[bx,.82,z+.035]],[.028,.028],10,0xe0b04a);m.em=1;m.ell([bx,.82,.99],[.032,.032,.05],0xff8fc0,{seg:8,rings:6});m.ell([bx,.82,-.92],[.032,.032,.05],0xff8fc0,{seg:8,rings:6});m.em=0}
  if(d.id==='reem'){// two ring blades
   for(const s of[1,-1]){on(s>0?5:8,-s*.018,-.02,0);const cx=s*.185,P=[];for(let i=0;i<=22;i++){const a=i/22*TAU;P.push([cx,.82+Math.sin(a)*.17,.17-Math.cos(a)*.17])}m.tube(P,P.map(()=>[.007,.022]),6,0xdfe9ea,{ref:[1,0,0]});for(let i=0;i<4;i++){const a=i/4*TAU+.8;m.spike([cx,.82+Math.sin(a)*.17,.17-Math.cos(a)*.17],[cx,.82+Math.sin(a+.35)*.25,.17-Math.cos(a+.35)*.25],[0,0,0],.026,0x9fe8cf,4,.35)}}}
- const tex=blankTex(),mesh=m.build();tex.atl=atlTex(R.atl);
+ const mesh=m.build(),o={mesh},mk=()=>{o.tex=blankTex();o.tex.atl=atlTex(R.atl)};mk();GLR.push(mk);
  if(R.md){const n=R.mn,v=new Float32Array(m.v.slice(R.ml*14,(R.ml+n)*14)),b=new Float32Array(n*3);for(let i=0;i<n;i++)b.set(v.subarray(i*14,i*14+3),i*3);mesh.mor={lo:R.ml,n,v,b,D:b64(R.md,Int16Array),cur:0}}
- return{mesh,tex}}
+ return o}
 // old head space (centre y 1.655, radius .132) onto the measured face: centre behind the face front by its half width; k widens it (hood over hair)
 function jTail(R){const h=R.ha,y=h[1]+.5*h[4];return[h[0],y,h[2]-h[5]*Math.sqrt(.75)-.012]}// ponytail root on the back of the real hair
 function hmap(b,k){const r=b[3],c=[0,b[1],b[2]+b[5]-r];return M.mul(M.trs(c[0],c[1],c[2],0,0,0,r/.132*k),M.trs(0,-1.655,0))}
