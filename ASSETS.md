@@ -12,3 +12,11 @@
 | UI fonts (woff2 subsets: arabic, latin-ext, latin) | Rakkas (`fonts/rakkas-*.woff2`), Changa (`fonts/changa-*.woff2`) | Rakkas: Zeynep Akay; Changa: The Changa Project Authors | https://fonts.google.com/specimen/Rakkas , https://fonts.google.com/specimen/Changa (files from fonts.gstatic.com) | SIL Open Font License 1.1, shipped with the game as `fonts/OFL-rakkas.txt` and `fonts/OFL-changa.txt` | https://raw.githubusercontent.com/google/fonts/main/ofl/rakkas/OFL.txt , https://raw.githubusercontent.com/google/fonts/main/ofl/changa/OFL.txt |
 
 Source files live in `models/src/` (mocap in `models/src/mocap/`, read by `models/mocap.py`) (not committed). `python models/conv.py <fighter id>` rebuilds that fighter's entry in bodies.js (needs Blender 5.2 for the hair reduction).
+
+## Made for this project (no outside material)
+| Used for | Made by | How to rebuild |
+| --- | --- | --- |
+| Music: `audio/menu.mp3`, `audio/battle1.mp3`, `audio/battle2.mp3`, `audio/boss.mp3` (exact loops) | Synthesised from sine and saw waves and noise by `tools/music.py` (numpy, scipy, ffmpeg with libmp3lame). Melodies and arrangements are original, written for this game. | `python tools/music.py` |
+| Sound effects and the fallback music (when a track can't load) | Synthesised at run time with Web Audio in `4_main.js` (`SFX`, `music()`) | none: generated in code |
+| Emblem, app icon, adaptive icon layers | `img/emblem.svg`, drawn for this game; `tools/emblem.py` renders the icon PNGs from it | `python tools/emblem.py` |
+| Fighter portraits `img/*.webp` (Eclipse included) | Rendered from the game's own fighter models | `python tools/portraits.py` |
