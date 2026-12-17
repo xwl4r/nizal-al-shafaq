@@ -3,6 +3,7 @@
 - Eclipse's jutsu adds two flanking shadow crescents, and a sky strike in phase 2
 - the ten Survival cards: leech, quick assist, iron parry, phantom dash, berserker
 - best of 3: the end screen counts every round's seconds; dynamic resolution climbs back after smooth frames
+- menus: Low graphics drops the blur, entrance stagger, shards badge, pick info, palette purchase, end feats and XP bar, training lab
 Exits non-zero on any failure."""
 import sys
 import pw
@@ -72,6 +73,33 @@ with sync_playwright() as p:
     # dynamic resolution climbs back
     r=E("window.STOP=false;T.goMenu();T.RES=.5;let t=1000;for(let i=0;i<125;i++){T.frame(t);t+=16}window.STOP=true;return T.RES")
     ok(abs(r-.58)<.001,f'resolution recovers after 120 smooth frames ({r})')
+    # Phase 3: menu look, sounds, shards badge, pick info, end feats, training lab
+    r=E("T.S.q=0;T.resize();const a=document.getElementById('app').classList.contains('lq'),f=getComputedStyle(document.querySelector('#end .sheet')).backdropFilter;T.S.q=1;T.resize();return [a,f,getComputedStyle(document.querySelector('#end .sheet')).backdropFilter]")
+    ok(r==[True,'none','blur(10px)'],f'Low graphics drops the menu blur {r}')
+    r=E("T.show(null);T.show('title');return document.getElementById('title').classList.contains('enter')")
+    ok(r,'a screen gets the entrance class when it appears')
+    pg.wait_for_timeout(900);ok(not E("return document.getElementById('title').classList.contains('enter')"),'and loses it after the stagger')
+    ok(E("return ['uiBack','uiFight','uiErr','uiBuy'].every(k=>typeof T.SFX[k]==='function')"),'menu sounds back/fight/error/buy exist')
+    r=E("T.S.sd=150;T.S.own=[];T.rkbUI();const m=document.querySelector('#rkb em'),a=[m.textContent,m.classList.contains('af')];T.S.sd=50;T.rkbUI();return a.concat([m.classList.contains('af')])")
+    ok(r==['150',True,False],f'title shows Dusk Shards with a dot only when a palette is affordable {r}')
+    r=E("T.S.kind='quick';T.S.me=2;T.S.slot='me';T.goPick('quick');T.S.me=2;T.pickUI();const q=s=>[...document.querySelectorAll(s)];return [q('#pk .stt s u').length,q('#pk .sty')[0].textContent,q('#pk .jul span')[0].textContent,q('#pk .jul span')[1].textContent,document.getElementById('pki').innerHTML===document.querySelector('#pk .inf').innerHTML,q('#pk [data-ar] .sgi').length,q('#pk [data-df] .sgi').length]")
+    want=E("return [LANGS.d[T.S.lang][LANGS.k.indexOf('sy2')],LANGS.d[T.S.lang][LANGS.k.indexOf('ju')]+T.CH[2].ju,LANGS.d[T.S.lang][LANGS.k.indexOf('ul')]+T.CH[2].ul]")
+    ok(r[0]==3 and r[1:4]==want and r[4] and r[5]==4 and r[6]==3,f'pick shows 3 stat bars, style, jutsu and ultimate, and arena/difficulty icons {r}')
+    r=E("const i=T.S.sd;T.S.sd=500;T.S.own=[];T.S.me=0;T.skinTap(1);const a=[T.S.sd,T.S.own.includes('0:1')];T.S.sd=0;T.S.own=[];T.skinTap(2);return a.concat([T.S.own.length])")
+    ok(r==[380,True,0],f'buying a palette spends shards, a short purse buys nothing {r}')
+    r=E("T.S.kind='quick';T.SURV=null;T.startFight(1,0,1);T.G.intro=.001;T.run(.2);const A=T.G.f[0];A.npa=2;A.nct=0;A.ngb=1;A.ncl=0;T.G.flw=1;T.G.ulko=0;T.G.over={w:A,t:3,r:'ko',rd:0};T.endScreen();const x=document.querySelector('#e-g .xb i');return [document.querySelectorAll('#e-g .ft span').length,x.style.width,x.dataset.to]")
+    pg.wait_for_timeout(150);w=E("return document.querySelector('#e-g .xb i').style.width")
+    ok(r[0]==3 and r[1]!=r[2] and w==r[2],f'end screen: 3 feat badges, XP bar moves from the old value to the new {r} -> {w}')
+    r=E("T.S.kind='train';T.G.lab=undefined;T.G.dm=0;T.startFight(2,0,1);T.run(.2);const v=()=>[document.getElementById('tlab').hidden,document.getElementById('tlt').hidden];const a=v();T.G.task=T.TASK.length;T.task();return a.concat(v())")
+    ok(r==[True,False,False,False],f'training: lab bar hidden during the tutorial, shown once it is done {r}')
+    r=E("document.querySelector('[data-dm=\"1\"]').click();const B=T.G.f[1];T.run(.3);return [T.G.dm,B.wG,B.st,document.querySelector('[data-dm=\"1\"]').classList.contains('sel')]")
+    ok(r==[1,True,'guard',True],f'Auto-guard dummy holds guard {r}')
+    r=E("document.querySelector('[data-dm=\"3\"]').click();const[A,B]=T.G.f;A.p=[0,0,-1];B.p=[0,0,1];let hit=0,mx=0;T.run(4,()=>{if(B.st==='atk'){hit=1;mx=Math.max(mx,B.step)}});return [T.G.dm,hit,mx]")
+    ok(r[0]==3 and r[1] and r[2]>=3,f'Swap drill dummy attacks with long strings {r}')
+    r=E("const[A,B]=T.G.f;A.p=[2,0,0];B.p=[-2,0,0];A.ck=60;document.querySelector('#tlab [data-go=\"rpos\"]').click();return [A.p[2],B.p[2],A.ck]")
+    ok(r==[-3.2,3.2,60],f'Reset puts both fighters back, keeps chakra {r}')
+    r=E("document.getElementById('tlt').click();const a=document.getElementById('tlab').hidden;T.S.kind='quick';T.startFight(1,0,1);return [a,document.getElementById('tlab').hidden,document.getElementById('tlt').hidden]")
+    ok(r==[True,True,True],f'sliders button closes the lab; a normal fight hides both {r}')
     b.close()
 ok(not errs,f'console errors {errs[:3]}')
 print('FAILED' if fail else 'ALL OK',len(fail));sys.exit(1 if fail else 0)

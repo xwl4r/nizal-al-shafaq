@@ -5,3 +5,4 @@ rnd rfin fmt bo3 r1q ctl csim cpro qte off on parry cnt gbk rk1 rk2 rk3 st4 st6 
 nr0 nr1 nr2 nr3 nr4 nr5 lv xpn gxp sdn gsd lvup prof mis mdone wins m0 m1 m2 m3 m4 m5 m6 m7 m8 m9 sk sk0 sk1 sk2 sk3 nosd lkl lkt f6t f6j f6u f6d pk1 cd0 cd0d cd1 cd1d cd2 cd2d cd3 cd3d cd4 cd4d bt rst ph2 ph2d rgfx gmid cr4
 cd5 cd5d cd6 cd6d cd7 cd7d cd8 cd8d cd9 cd9d
 grb rcv
+shp ssp spw sy0 sy1 sy2 sy3 sy4 flw ulko dmy dm0 dm1 dm2 dm3 rpos

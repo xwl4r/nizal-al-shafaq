@@ -285,3 +285,19 @@ Berserker
 +30 % d’attaque, -15 % de vie max
 Saisir
 Rétablir
+Santé
+Vitesse
+Puissance
+Équilibré
+Assaut
+Défense
+Flanc
+Distance
+Sans faute
+Fin ultime
+Mannequin
+Immobile
+Garde auto
+Attaque
+Exercice permut.
+Replacer

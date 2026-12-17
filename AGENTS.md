@@ -48,7 +48,7 @@ Do it in this order, and show him one finished fighter before doing the rest:
 | `fonts/`, `img/` | Rakkas and Changa (woff2, OFL), pre-rendered portraits, `emblem.svg` |
 | `audio/` | music loops `menu`, `battle1`, `battle2`, `boss` (mp3), rendered by `tools/music.py` |
 | `android/` | Android app: Kotlin WebView, Gradle, AAB for Google Play |
-| `tools/` | tests and helpers: `sim`, `flow`, `land`, `lang_t`, `look`, `t`, `d2`, `p4_check`, `inset_check`, `dist_check`, `portraits`, `emblem` (icons), `music` (needs numpy, scipy, ffmpeg) |
+| `tools/` | tests and helpers: `sim`, `flow`, `land`, `lang_t`, `look`, `t`, `d2`, `p4_check`, `inset_check`, `dist_check`, `feel_check` (game feel, HUD, menus, training lab), `ui_shots` (menu and HUD screenshots, `UI_LANG=ar` for another language), `portraits`, `emblem` (icons), `music` (needs numpy, scipy, ffmpeg) |
 
 ## Systems to keep working
 - Graphics tiers `S.q`: 2 Max (DPR 2.5, MSAA 4x, HDR targets, half-res lake reflection, full grass, 7 ghosts), 1 Balanced, the phone default (DPR 1.5, no MSAA or HDR, quarter-res reflection, half grass, 2 ghosts), 0 Low (DPR 1.2, flat reflection colour, no grass, no ghosts).

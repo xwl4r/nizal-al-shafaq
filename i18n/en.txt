@@ -285,3 +285,19 @@ Berserker
 +30% attack, -15% max health
 Grab
 Recover
+Health
+Speed
+Power
+Balanced
+Rush
+Defense
+Flank
+Range
+Flawless
+Ultimate finish
+Dummy
+Stand
+Auto-guard
+Attack
+Swap drill
+Reset

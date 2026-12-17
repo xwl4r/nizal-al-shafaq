@@ -285,3 +285,19 @@ Berserker
 +30% de ataque, -15% de vida máxima
 Agarrar
 Recuperar
+Vida
+Velocidad
+Poder
+Equilibrado
+Asalto
+Defensa
+Flanco
+Distancia
+Impecable
+Remate final
+Muñeco
+Quieto
+Bloqueo auto
+Ataque
+Práctica de cambio
+Reiniciar

@@ -285,3 +285,19 @@ Berserker
 +30 % Angriff, -15 % maximales Leben
 Greifen
 Fangen
+Leben
+Tempo
+Kraft
+Ausgewogen
+Ansturm
+Verteidigung
+Flanke
+Fernkampf
+Makellos
+Ultimativ-Finish
+Puppe
+Stehen
+Auto-Block
+Angriff
+Tausch-Übung
+Zurücksetzen

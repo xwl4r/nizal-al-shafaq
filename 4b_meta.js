@@ -6,7 +6,7 @@ const LOCK='<svg class="lki" viewBox="0 0 24 24" fill="none" stroke="#fff1da" st
 const lvNeed=L=>80+40*(L-1),RM={B:1,A:1.25,S:1.5,SS:2};
 function lvOf(xp){let L=1;while(xp>=lvNeed(L)){xp-=lvNeed(L);L++}return[L,xp,lvNeed(L)]}
 const title=L=>tx('nr'+Math.min(5,(L-1)>>2));
-function rkbUI(){const[L,x,n]=lvOf(S.xp||0),e=$('#rkb');e.querySelector('b').textContent=title(L);e.querySelector('small').textContent=tx('lv',L);e.querySelector('u').style.width=(x/n*100).toFixed(1)+'%'}
+function rkbUI(){const[L,x,n]=lvOf(S.xp||0),e=$('#rkb');e.querySelector('b').textContent=title(L);e.querySelector('small').textContent=tx('lv',L);e.querySelector('u').style.width=(x/n*100).toFixed(1)+'%';const m=e.querySelector('em');m.innerHTML=SDI+S.sd;m.classList.toggle('af',ROST.some(i=>SKN.some((s,k)=>s.p&&!skOwn(i,k)&&S.sd>=s.p)))}
 // palettes: a = shader tint (f.alt, see PM), e = aura colour. p = price in shards, l = level needed, t = tournament win (S.un)
 const SKN=[{},{a:[.5,.8,1.35,.62],e:0x7fd0ff,p:120},{a:[1.3,.35,.3,.7],e:0xff5a3c,p:200},{a:[1.4,1.05,.4,.7],e:0xffc94a,l:8},{a:[1.15,.12,.2,.86],e:0x8f55ff,t:1}];
 const skOwn=(i,k)=>!k||(SKN[k].t?!!S.un:SKN[k].l?lvOf(S.xp)[0]>=SKN[k].l:S.own.includes(i+':'+k)),skOf=i=>CH[i].base!=null?0:S.sk[i]|0;
@@ -14,15 +14,15 @@ function skinOn(f,i){const k=skOf(i);if(k&&skOwn(i,k)){f.alt=SKN[k].a;f.el=hex(S
 function mirror(A,B){B.alt=A.alt===SKN[1].a?SKN[2].a:SKN[1].a}// a mirror match never shows two identical fighters
 function skRow(){const i=S.me,cur=skOf(i);return`<div class="skr"><b>${tx('sk')}</b><span class="sdc">${SDI}${S.sd}</span></div><div class="sks">${SKN.map((s,k)=>{const own=skOwn(i,k),sel=own&&k===cur;
  return`<button data-sk="${k}" class="${sel?'sel':''}${own?'':' no'}" aria-pressed="${sel}"><s style="background:${k?'#'+s.e.toString(16).padStart(6,'0'):hx(i)}"></s><span>${k===4?tx('shadow'):tx('sk'+k)}</span>${own?'':`<small>${s.p?SDI+s.p:s.l?tx('lv',s.l):LOCK}</small>`}</button>`}).join('')}</div>`}
-function skinTap(k){const i=S.me,s=SKN[k];if(!skOwn(i,k)){if(s.t){say(tx('lkt'));return}if(s.l){say(tx('lkl',s.l));return}if(S.sd<s.p){say(tx('nosd'));return}S.sd-=s.p;S.own.push(i+':'+k);SFX.rank(2)}S.sk[i]=k;save();pickFi();pickUI()}
+function skinTap(k){const i=S.me,s=SKN[k];if(!skOwn(i,k)){if(s.t){SFX.uiErr();say(tx('lkt'));return}if(s.l){SFX.uiErr();say(tx('lkl',s.l));return}if(S.sd<s.p){SFX.uiErr();say(tx('nosd'));return}S.sd-=s.p;S.own.push(i+':'+k);SFX.uiBuy()}else SFX.ui();S.sk[i]=k;save();pickFi();pickUI()}
 // missions: [stat, goal, reward]; best:1 keeps the best single match instead of adding up
 const MS=[['pa',3,40],['ct',5,40],['gb',3,40],['cb',20,50,1],['win',3,50],['rk',1,45],['ul',1,40],['cl',2,45],['fl',1,50],['sv',3,50]];
 function misInit(){S.ms=(Array.isArray(S.ms)?S.ms:[]).filter(m=>Array.isArray(m)&&MS[m[0]]).slice(0,3);while(S.ms.length<3){const have=S.ms.map(m=>m[0]);S.ms.push([pick(MS.map((_,i)=>i).filter(i=>!have.includes(i))),0])}}
 function misStep(st){misInit();const done=[];S.ms=S.ms.map(m=>{const[s,n,r,b]=MS[m[0]];m[1]=b?Math.max(m[1],Math.min(n,st[s])):Math.min(n,m[1]+st[s]);if(m[1]>=n){done.push(r);S.sd+=r;return null}return m}).filter(Boolean);misInit();return done}
 // rewards after every match (not training): rank multiplier and longest combo
-function award(me,rk,last){const p=G.f[0],rm=RM[rk]||1,b=Math.min(40,p.best),xp=Math.round((me?60:20)*rm+b*1.5),sd=Math.round((me?12:4)*rm+b/4)+(last?60:0),L0=lvOf(S.xp)[0];
+function award(me,rk,last){const p=G.f[0],rm=RM[rk]||1,b=Math.min(40,p.best),xp=Math.round((me?60:20)*rm+b*1.5),sd=Math.round((me?12:4)*rm+b/4)+(last?60:0),[L0,x0,n0]=lvOf(S.xp);
  S.xp+=xp;S.sd+=sd;if(me)S.wins++;const L1=lvOf(S.xp)[0],done=misStep({pa:p.npa||0,ct:p.nct||0,gb:p.ngb||0,cb:p.best,win:me?1:0,rk:me&&rk[0]==='S'?1:0,ul:G.ulko?1:0,cl:p.ncl||0,fl:G.flw?1:0,sv:SURV&&me?1:0});save();
- const[,x,n]=lvOf(S.xp);if(L1>L0)SFX.rank(3);return`<div class="gn"><b>${tx('gxp',xp)}</b><b>${SDI}${tx('gsd',sd)}</b></div><div class="xb"><i style="width:${(x/n*100).toFixed(1)}%"></i></div>${L1>L0?`<div class="up">${tx('lvup',L1)}${(L1-1)>>2!==(L0-1)>>2?' · '+title(L1):''}</div>`:''}${done.map(r=>`<div class="md">${tx('mdone',r)}</div>`).join('')}`}
+ const[,x,n]=lvOf(S.xp);if(L1>L0)SFX.rank(3);return`<div class="gn"><b>${tx('gxp',xp)}</b><b>${SDI}${tx('gsd',sd)}</b></div><div class="xb"><i style="width:${L1>L0?0:(x0/n0*100).toFixed(1)}%" data-to="${(x/n*100).toFixed(1)}%"></i></div>${L1>L0?`<div class="up">${tx('lvup',L1)}${(L1-1)>>2!==(L0-1)>>2?' · '+title(L1):''}</div>`:''}${done.map(r=>`<div class="md">${tx('mdone',r)}</div>`).join('')}`}
 function profUI(){const[L,x,n]=lvOf(S.xp);misInit();$('#pfx').innerHTML=`<div class="pr"><b>${title(L)}</b><span>${tx('lv',L)}</span></div><div class="xb"><i style="width:${(x/n*100).toFixed(1)}%"></i></div><p class="xn">${x} / ${n} ${tx('xpn')}</p>
  <div class="pst"><div><b>${SDI}${S.sd}</b><span>${tx('sdn')}</span></div><div><b>${S.wins}</b><span>${tx('wins','').replace(/[\s:：]+$/,'').trim()}</span></div><div><b>${S.best}</b><span>${tx('surv')}</span></div></div><h3>${tx('mis')}</h3>
  ${S.ms.map(([id,pr])=>{const[,n2,r]=MS[id];return`<div class="ms"><span>${tx('m'+id,n2)}</span><b>${pr}/${n2}</b><em>${SDI}${r}</em></div>`}).join('')}`;save()}

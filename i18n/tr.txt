@@ -285,3 +285,19 @@ Atılmak çakra harcamaz
 +%30 saldırı, -%15 en yüksek can
 Tut
 Toparlan
+Can
+Hız
+Güç
+Dengeli
+Hücum
+Savunma
+Kanat
+Menzil
+Kusursuz
+Final bitiriş
+Kukla
+Dur
+Oto savunma
+Saldır
+Değiş alıştırması
+Sıfırla

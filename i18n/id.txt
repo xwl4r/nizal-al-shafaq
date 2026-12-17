@@ -285,3 +285,19 @@ Berserker
 +30% serangan, -15% nyawa maksimal
 Cengkram
 Seimbang
+Darah
+Kecepatan
+Kekuatan
+Seimbang
+Serbu
+Bertahan
+Sayap
+Jarak jauh
+Sempurna
+Akhir pamungkas
+Boneka
+Diam
+Tahan otomatis
+Serang
+Latihan tukar
+Atur ulang

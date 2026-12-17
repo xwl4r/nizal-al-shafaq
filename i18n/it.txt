@@ -285,3 +285,19 @@ Berserker
 +30% attacco, -15% vita massima
 Presa
 Recupera
+Salute
+Velocità
+Potenza
+Equilibrato
+Assalto
+Difesa
+Fianco
+Distanza
+Impeccabile
+Finale decisivo
+Manichino
+Fermo
+Difesa auto
+Attacco
+Prova scambio
+Riposiziona
