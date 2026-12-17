@@ -28,6 +28,8 @@ button{font:700 17px/1.2 var(--fb);color:inherit;border:0;background:none;paddin
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 h1,h2,.big{font-family:var(--fd);font-weight:var(--fw);margin:0;line-height:1.05}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Android notch: right-hand panels run under a right-side cutout, and the pause dimmer covers the whole screen */
+.land .sheet,.land #pk{margin-right:calc(-1*var(--sr))}.land .sheet{padding-right:calc(20px + var(--sr))}.land #pk{padding-right:calc(18px + var(--sr))}.land #how .sheet{left:0;width:auto;margin-left:calc(-1*var(--sl));padding-left:calc(44px + var(--sl))}#pause{background:none}#pause::before{content:'';position:absolute;top:calc(-1*var(--st));right:calc(-1*var(--sr));bottom:calc(-1*var(--sb));left:calc(-1*var(--sl));background:rgba(28,10,18,.72);z-index:-1}
 </style>
 </head>
 <body>

@@ -5,7 +5,10 @@ screen, and walks the back button: document.title must be ShafaqHome only on the
 Writes tmp/ins_*.png."""
 import pw
 from playwright.sync_api import sync_playwright
-INS="(s=>{s.setProperty('--al','48px');s.setProperty('--ab','20px')})(document.documentElement.style)"
+INS="(s=>{s.setProperty(SIDE,'48px')})(document.documentElement.style)"
+import sys
+SIDE=sys.argv[1] if len(sys.argv)>1 else '--al'
+INS=INS.replace('SIDE',repr(SIDE))
 with sync_playwright() as p:
     b=pw.launch(p);pg=b.new_page(viewport={'width':844,'height':390},device_scale_factor=1,has_touch=True)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:300]));pg.on('console',lambda m:m.type=='error' and errs.append(m.text[:300]))
