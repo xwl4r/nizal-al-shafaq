@@ -55,7 +55,7 @@ Next opponent
 New tournament
 Try again
 You win!
-Twilight champion!
+Champion of the Dusk!
 You lose
 Final blow!
 Time's up
@@ -103,7 +103,7 @@ Up + [a], then continue in the air
 Down + [a]
 Left or right + [a]
 Mixing combos
-Every combo runs to 30 hits and then a finisher. Change the stick direction midway to switch to another combo.
+Each combo string ends in a finisher after a few moves. Change the stick direction midway to switch combos, and link dashes, jutsu and your partner to reach 30 hits.
 Charge
 Hold [c].
 Tap [c] then [a]. Costs 28% chakra.
@@ -117,7 +117,7 @@ The portrait button calls your partner to extend the combo or throw a jutsu. Ret
 Clash
 If your jutsu meets theirs, tap [a] fast to push it back.
 Ultimate boost
-Tap [a] fast during the scene to add up to 32% power.
+If tapping is on in Settings, tap [a] fast during the scene to add up to 32% power.
 Keyboard
 WASD move, J attack, K jump, L shuriken, I chakra, Shift guard, E assist. Gamepads work if the device allows it.
 Kael
@@ -136,9 +136,9 @@ Ice Fangs
 Frost Tomb
 The heaviest. His hits break guards and his ice bursts from the ground.
 Vane
-Eclipse Blade
+Black Moon Blade
 Crescent Blade
-Eclipse
+Black Moon
 Long sword reach and a fast crescent wave that is hard to dodge.
 Zane
 Thunder Striker
@@ -165,7 +165,7 @@ Storm Hammer
 Night Edge
 Rising Crescent
 Shadow Harvest
-Eclipse Passage
+Moonless Passage
 Thunder Drums
 Rising Lightning
 Sky Quake
@@ -190,3 +190,33 @@ Full privacy policy
 Shadow colours unlocked! Pick them on the fighter screen.
 Normal colours
 Shadow colours
+Round {0}
+Final round
+Match
+Best of 3
+Single round
+Controls
+Simple
+Pro
+Ultimate tapping
+Off
+On
+Perfect parry!
+Counter!
+Guard break!
+Great!
+Savage!
+Duskbreaker!
+Press [d] to dash, and press [a] while dashing
+Press [u] for a jutsu, and hit them with it
+Press [x] for the ultimate
+Press [u]. Costs 28% chakra.
+Press [d]. Press [a] during it for a special attack, or hold the stick sideways to dodge.
+Press [x]. Needs 75%, and a guard blocks it.
+Perfect parry
+Press [g] just before a hit lands: they stagger and you gain 15% chakra.
+Guard break
+Hold [g] and press [a] up close to grab. It shatters a guard.
+Counter hit
+Hit them while they wind up, charge or cast: 20% more damage.
+N jutsu, M ultimate. Hold Shift and press J to grab.

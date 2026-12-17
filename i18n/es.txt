@@ -103,7 +103,7 @@ Arriba + [a] y sigue en el aire
 Abajo + [a]
 Izquierda o derecha + [a]
 Mezclar combos
-Cada combo llega a 30 golpes y termina con un remate. Cambia la dirección a mitad para pasar a otro combo.
+Cada cadena termina con un remate tras unos movimientos. Cambia la dirección a mitad para pasar a otro combo, y enlaza impulsos, jutsu y tu apoyo para llegar a 30 golpes.
 Cargar
 Mantén [c].
 Toca [c] y luego [a]. Gasta 28% de chakra.
@@ -117,7 +117,7 @@ El botón con retrato llama a tu compañero para alargar el combo o lanzar un ju
 Choque
 Si tu jutsu choca con el del rival, toca [a] rápido para empujarlo.
 Potenciar el final
-Toca [a] rápido durante la escena para sumar hasta 32% de potencia.
+Si los toques están activos en Ajustes, toca [a] rápido durante la escena para sumar hasta 32% de potencia.
 Teclado
 WASD mover, J golpe, K salto, L shuriken, I chakra, Shift defensa, E apoyo. Los mandos funcionan si el dispositivo lo permite.
 Kael
@@ -136,9 +136,9 @@ Colmillos de Hielo
 Tumba Helada
 El más pesado. Sus golpes rompen defensas y su hielo brota del suelo.
 Vane
-Filo del Eclipse
+Filo de la Luna Negra
 Filo Creciente
-Eclipse
+Luna Negra
 Gran alcance con la espada y una onda veloz difícil de esquivar.
 Zane
 Heraldo del Trueno
@@ -165,7 +165,7 @@ Martillo de Tormenta
 Filo Nocturno
 Creciente Ascendente
 Cosecha de Sombras
-Paso del Eclipse
+Paso sin Luna
 Tambores del Trueno
 Rayo Ascendente
 Temblor del Cielo
@@ -190,3 +190,33 @@ Política de privacidad completa
 ¡Colores de sombra desbloqueados! Elígelos en la pantalla de luchadores.
 Colores normales
 Colores de sombra
+Ronda {0}
+Ronda final
+Combate
+Al mejor de 3
+Una ronda
+Controles
+Simple
+Pro
+Toques en el Final
+No
+Sí
+¡Bloqueo perfecto!
+¡Contraataque!
+¡Defensa rota!
+¡Genial!
+¡Salvaje!
+¡Duskbreaker!
+Pulsa [d] para impulsarte, y pulsa [a] en el impulso
+Pulsa [u] para lanzar un jutsu, y acierta
+Pulsa [x] para el ataque final
+Pulsa [u]. Gasta 28% de chakra.
+Pulsa [d]. Pulsa [a] durante el impulso para un ataque especial, o palanca al lado para esquivar.
+Pulsa [x]. Necesita 75% y la defensa lo bloquea.
+Bloqueo perfecto
+Pulsa [g] justo antes del golpe: el rival se tambalea y ganas 15% de chakra.
+Romper defensa
+Mantén [g] y pulsa [a] de cerca para agarrar. Rompe la defensa.
+Contraataque
+Golpéalo mientras prepara un ataque, carga o lanza un jutsu: 20% más de daño.
+N jutsu, M final. Mantén Shift y pulsa J para agarrar.

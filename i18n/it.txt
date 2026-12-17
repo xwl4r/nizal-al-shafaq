@@ -103,7 +103,7 @@ Su + [a], poi continua in aria
 Giù + [a]
 Sinistra o destra + [a]
 Mescolare le combo
-Ogni combo arriva a 30 colpi e si chiude con un finale. Cambia direzione a metà per passare a un'altra combo.
+Ogni catena si chiude con un finale dopo qualche mossa. Cambia direzione a metà per passare a un'altra combo, e collega scatti, jutsu e aiuto per arrivare a 30 colpi.
 Carica
 Tieni premuto [c].
 Tocca [c] poi [a]. Costa 28% di chakra.
@@ -117,7 +117,7 @@ Il pulsante col ritratto chiama il compagno per allungare la combo o lanciare un
 Scontro
 Se il tuo jutsu incontra il suo, tocca [a] veloce per respingerlo.
 Potenzia il finale
-Tocca [a] veloce durante la scena per aggiungere fino al 32% di potenza.
+Se i tocchi sono attivi in Impostazioni, tocca [a] veloce durante la scena per aggiungere fino al 32% di potenza.
 Tastiera
 WASD movimento, J colpo, K salto, L shuriken, I chakra, Shift difesa, E aiuto. I controller funzionano se il dispositivo lo permette.
 Kael
@@ -136,9 +136,9 @@ Zanne di Ghiaccio
 Tomba di Gelo
 Il più pesante. I suoi colpi rompono la difesa e il ghiaccio sorge dal suolo.
 Vane
-Lama dell'Eclissi
+Lama della Luna Nera
 Lama della Falce
-Eclissi
+Luna Nera
 Lunga portata con la spada e un'onda veloce difficile da schivare.
 Zane
 Araldo del Tuono
@@ -165,7 +165,7 @@ Martello di Tempesta
 Lama Notturna
 Falce Ascendente
 Raccolto d'Ombra
-Passaggio dell'Eclissi
+Passaggio senza Luna
 Tamburi del Tuono
 Fulmine Ascendente
 Scossa del Cielo
@@ -190,3 +190,33 @@ Informativa sulla privacy completa
 Colori dell'ombra sbloccati! Sceglili nella schermata dei lottatori.
 Colori normali
 Colori dell'ombra
+Round {0}
+Round finale
+Incontro
+Al meglio di 3
+Un solo round
+Comandi
+Semplici
+Pro
+Tocchi nel finale
+No
+Sì
+Parata perfetta!
+Contrattacco!
+Difesa spezzata!
+Grande!
+Feroce!
+Duskbreaker!
+Premi [d] per lo scatto, e premi [a] mentre scatti
+Premi [u] per un jutsu, e colpiscilo
+Premi [x] per l'attacco finale
+Premi [u]. Costa 28% di chakra.
+Premi [d]. Premi [a] durante lo scatto per un attacco speciale, o levetta di lato per schivare.
+Premi [x]. Serve il 75%, e la difesa lo blocca.
+Parata perfetta
+Premi [g] subito prima del colpo: l'avversario barcolla e guadagni il 15% di chakra.
+Spezza-difesa
+Tieni [g] e premi [a] da vicino per afferrare. Spezza la difesa.
+Contrattacco
+Colpiscilo mentre prepara un attacco, carica o lancia un jutsu: 20% di danno in più.
+N jutsu, M finale. Tieni Shift e premi J per afferrare.

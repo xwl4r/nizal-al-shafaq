@@ -103,7 +103,7 @@ Atas + [a], lalu lanjut di udara
 Bawah + [a]
 Kiri atau kanan + [a]
 Campur kombo
-Tiap kombo sampai 30 pukulan lalu penutup. Ubah arah stik di tengah untuk pindah ke kombo lain.
+Tiap rangkaian ditutup penutup setelah beberapa gerakan. Ubah arah stik di tengah untuk pindah kombo, dan sambung lesatan, jutsu, dan bantuan sampai 30 pukulan.
 Isi cakra
 Tahan [c].
 Ketuk [c] lalu [a]. Memakai 28% cakra.
@@ -117,7 +117,7 @@ Tombol potret memanggil rekan untuk meneruskan kombo atau melempar jutsu. Kembal
 Adu jutsu
 Kalau jutsumu bertemu jutsu lawan, ketuk [a] cepat untuk mendorongnya.
 Perkuat pamungkas
-Ketuk [a] cepat saat adegan untuk tambahan tenaga sampai 32%.
+Kalau ketukan dinyalakan di Pengaturan, ketuk [a] cepat saat adegan untuk tambahan tenaga sampai 32%.
 Keyboard
 WASD gerak, J serang, K lompat, L shuriken, I cakra, Shift tahan, E bantuan. Gamepad bisa dipakai kalau perangkat mengizinkan.
 Kael
@@ -136,9 +136,9 @@ Taring Es
 Makam Beku
 Paling berat. Pukulannya menjebol pertahanan dan esnya muncul dari tanah.
 Vane
-Bilah Gerhana
+Bilah Bulan Hitam
 Bilah Sabit
-Gerhana
+Bulan Hitam
 Jangkauan pedang jauh dan gelombang sabit cepat yang sulit dihindari.
 Zane
 Penabuh Petir
@@ -165,7 +165,7 @@ Palu Badai
 Bilah Malam
 Sabit Menanjak
 Panen Bayangan
-Lintasan Gerhana
+Lintasan Tanpa Bulan
 Genderang Guntur
 Petir Menanjak
 Guncangan Langit
@@ -190,3 +190,33 @@ Kebijakan privasi lengkap
 Warna bayangan terbuka! Pilih di layar petarung.
 Warna normal
 Warna bayangan
+Ronde {0}
+Ronde terakhir
+Laga
+Terbaik dari 3
+Satu ronde
+Kontrol
+Sederhana
+Pro
+Ketuk saat pamungkas
+Mati
+Nyala
+Tangkisan sempurna!
+Serangan balik!
+Pertahanan jebol!
+Hebat!
+Buas!
+Duskbreaker!
+Tekan [d] untuk melesat, dan tekan [a] saat melesat
+Tekan [u] untuk jutsu, dan kenai lawan
+Tekan [x] untuk pamungkas
+Tekan [u]. Memakai 28% cakra.
+Tekan [d]. Tekan [a] saat melesat untuk serangan khusus, atau stik ke samping untuk menghindar.
+Tekan [x]. Butuh 75%, dan bisa ditahan.
+Tangkisan sempurna
+Tekan [g] tepat sebelum kena: lawan terhuyung dan kamu dapat 15% cakra.
+Jebol pertahanan
+Tahan [g] lalu tekan [a] dari dekat untuk mencengkeram. Pertahanannya jebol.
+Serangan balik
+Pukul saat dia bersiap menyerang, mengisi cakra atau merapal jutsu: kerusakan 20% lebih besar.
+N jutsu, M pamungkas. Tahan Shift lalu tekan J untuk mencengkeram.

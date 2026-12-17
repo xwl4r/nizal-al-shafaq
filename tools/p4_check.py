@@ -12,7 +12,7 @@ fail=[]
 def ok(c,m):
     print(('ok   ' if c else 'FAIL ')+m)
     if not c:fail.append(m)
-WIN="T.G.intro=.001;T.run(.2);T.G.f[1].hp=5;T.G.f[1].inv=0;T.G.f[1].set('idle');T.G.f[0].strike(T.G.f[1],{dm:99,ty:'blow'});T.run(7)"
+WIN="T.G.intro=.001;T.run(.2);for(let k=0;k<3&&document.querySelector('#end').hidden;k++){T.G.f[1].hp=5;T.G.f[1].inv=0;T.G.f[1].set('idle');T.G.f[0].strike(T.G.f[1],{dm:99,ty:'blow'});T.run(7)}"
 with sync_playwright() as p:
     b=pw.launch(p);pg=b.new_page(viewport={'width':844,'height':390},device_scale_factor=1,has_touch=True)
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:300]));pg.on('console',lambda m:m.type=='error' and errs.append(m.text[:300]))

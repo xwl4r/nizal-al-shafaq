@@ -103,7 +103,7 @@ Oben + [a], dann in der Luft weiter
 Unten + [a]
 Links oder rechts + [a]
 Combos mischen
-Jede Combo geht bis 30 Treffer und endet mit einem Finisher. Ändere mittendrin die Richtung, um die Combo zu wechseln.
+Jede Kette endet nach ein paar Moves mit einem Finisher. Ändere mittendrin die Richtung, um die Combo zu wechseln, und verbinde Sprints, Jutsu und Hilfe bis 30 Treffer.
 Aufladen
 [c] halten.
 [c] tippen, dann [a]. Kostet 28 % Chakra.
@@ -117,7 +117,7 @@ Die Porträt-Taste ruft deinen Partner, der die Combo verlängert oder ein Jutsu
 Aufprall
 Trifft dein Jutsu auf das des Gegners, tippe schnell [a], um es zurückzudrücken.
 Mehr Kraft
-Tippe während der Szene schnell [a] für bis zu 32 % mehr Kraft.
+Wenn Tippen in Einstellungen an ist, tippe während der Szene schnell [a] für bis zu 32 % mehr Kraft.
 Tastatur
 WASD bewegen, J Schlag, K Sprung, L Shuriken, I Chakra, Shift Block, E Hilfe. Gamepads gehen, wenn das Gerät es erlaubt.
 Kael
@@ -190,3 +190,33 @@ Vollständige Datenschutzerklärung
 Schattenfarben freigeschaltet! Wähle sie im Kämpfer-Bildschirm.
 Normale Farben
 Schattenfarben
+Runde {0}
+Letzte Runde
+Match
+Best of 3
+Eine Runde
+Steuerung
+Einfach
+Profi
+Tippen beim Ultimativen
+Aus
+An
+Perfekte Parade!
+Konter!
+Block gebrochen!
+Stark!
+Brutal!
+Duskbreaker!
+[d] drücken zum Sprinten, dabei [a] drücken
+[u] drücken für ein Jutsu, und treffen
+[x] drücken für den ultimativen Angriff
+[u] drücken. Kostet 28 % Chakra.
+[d] drücken. Dabei [a] für einen Spezialangriff, oder Stick zur Seite zum Ausweichen.
+[x] drücken. Braucht 75 %, und ein Block stoppt ihn.
+Perfekte Parade
+Drücke [g] kurz vor dem Treffer: Der Gegner taumelt und du bekommst 15 % Chakra.
+Blockbrecher
+Halte [g] und drücke [a] aus der Nähe zum Greifen. Das bricht den Block.
+Konter
+Triff ihn, während er ausholt, lädt oder ein Jutsu wirkt: 20 % mehr Schaden.
+N Jutsu, M Ultimativ. Shift halten und J drücken zum Greifen.

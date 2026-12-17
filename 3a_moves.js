@@ -80,6 +80,8 @@ Object.assign(MV,{
  dK:mk('dash','dashK',{h:.1,r:1.7,dm:24,ty:'c',l:'rf',hop:.45,c:.22,d:.44}),dT:mk('dash','tackleR',{h:.1,r:1.5,dm:28,ty:'b',c:.22}),dS:mk('wThru','stab',{h:.1,r:2.2,dm:24,ty:'c',l:'sw',c:.2}),
 });
 MV.eGrab.hs=[MV.eGrab.h];MV.eGrab.c=9;
+// guard + attack: a short grab that shatters a guard (gb), or throws an open foe
+MV.grab=mk('wThr','thrust',{h:.16,r:1.5,dm:30,ty:'blow',l:'both',gb:1,c:.6,d:.62,kw:30,ks:60});
 MV.lp=mk('tuck','sweepR',{h:.24,hop:.85,hl:.29,r:1.7,dm:22,ty:'trip',l:'rf',c:.34,d:.5,kw:22});MV.lpL=mk('tuck','sweepL',{h:.24,hop:.85,hl:.29,r:1.7,dm:22,ty:'trip',l:'lf',c:.34,d:.5,kw:22});MV.lpX=mk('tuck','lowSl',{h:.24,hop:.9,hl:.29,r:2,dm:22,ty:'trip',l:'sw',c:.34,d:.5,kw:22});
 // n neutral, u stick up (launcher + air string), d stick down, s stick sideways
 const KIT={

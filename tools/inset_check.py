@@ -22,7 +22,7 @@ with sync_playwright() as p:
     pg.tap('#title [data-go=set]');shot('set');bk('set>back')
     pg.tap('#m-q');E('T.run(.4)');shot('pick');back.append(('pick',E('return document.title')));bk('pick>back')
     pg.tap('#m-q');E('T.run(.3)');pg.tap('#pk .go');E('T.run(4)');shot('fight');bk('fight>back');shot('pause');bk('pause>back')
-    E("T.G.intro=.001;T.run(.2);T.G.f[1].hp=5;T.G.f[1].inv=0;T.G.f[1].set('idle');T.G.f[0].strike(T.G.f[1],{dm:99,ty:'blow'});T.run(7)");shot('end');bk('end>back')
+    E("T.G.intro=.001;T.run(.2);for(let k=0;k<3&&document.querySelector('#end').hidden;k++){T.G.f[1].hp=5;T.G.f[1].inv=0;T.G.f[1].set('idle');T.G.f[0].strike(T.G.f[1],{dm:99,ty:'blow'});T.run(7)}");shot('end');bk('end>back')
     b.close()
 print('back:',back);print('errors',errs)
 ok=all((t=='ShafaqHome')==(n in('title','set>back','pick>back','end>back')) for n,t in back)

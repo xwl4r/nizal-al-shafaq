@@ -1,5 +1,5 @@
 const LX={g:'en',t:{},q:['“','”']};
-const tx=(k,...a)=>(LX.t[k]??k).replace(/\[([acjgst])\]/g,(_,b)=>LX.q[0]+LX.t[{a:'at',c:'ck',j:'jp',g:'gd',s:'sw',t:'th'}[b]]+LX.q[1]).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const tx=(k,...a)=>(LX.t[k]??k).replace(/\[([acjgstdux])\]/g,(_,b)=>LX.q[0]+LX.t[{a:'at',c:'ck',j:'jp',g:'gd',s:'sw',t:'th',d:'ds',u:'ju',x:'ul'}[b]]+LX.q[1]).replace(/\{(\d)\}/g,(_,i)=>a[i]);
 const bare=s=>s.replace(/[!！¡]/g,'').trim();
 function setLang(g){const W=window.LANGS;if(!W.d[g])g='en';LX.g=g;LX.t=Object.fromEntries(W.k.map((k,i)=>[k,W.d[g][i]]));LX.q={ar:['«','»'],ru:['«','»'],fr:['« ',' »'],de:['„','“'],ja:['「','」'],ko:['‘','’']}[g]||['“','”'];
  const r=g==='ar'||g==='ur',h=document.documentElement;h.lang=g==='zh'?'zh-Hans':g;h.dir=r?'rtl':'ltr';h.style.setProperty('--dir',h.dir);h.classList.toggle('sys',['ru','hi','ja','ko','zh','ur'].includes(g));

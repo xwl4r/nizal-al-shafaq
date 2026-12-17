@@ -103,7 +103,7 @@ Yukarı + [a], sonra havada sürdür
 Aşağı + [a]
 Sağ ya da sol + [a]
 Komboları karıştır
-Her kombo 30 vuruşa kadar sürer ve bitirişle kapanır. Başka komboya geçmek için ortada yönü değiştir.
+Her seri birkaç hareketten sonra bitirişle kapanır. Başka komboya geçmek için ortada yönü değiştir; atılış, jutsu ve desteği bağlayıp 30 vuruşa ulaş.
 Şarj
 [c] tuşunu basılı tut.
 [c] sonra [a]. %28 çakra harcar.
@@ -117,7 +117,7 @@ Portreli tuş yoldaşını çağırır; komboyu uzatır ya da jutsu atar. 15 san
 Çarpışma
 Jutsun rakibinkiyle çarpışırsa geri itmek için hızla [a] tuşuna bas.
 Finali güçlendir
-Sahne sırasında hızla [a] tuşuna basarak %32'ye kadar güç ekle.
+Ayarlar içinde dokunuş açıksa, sahne sırasında hızla [a] tuşuna basarak %32'ye kadar güç ekle.
 Klavye
 WASD hareket, J vur, K zıpla, L şuriken, I çakra, Shift savun, E destek. Cihaz izin verirse oyun kolu da çalışır.
 Kael
@@ -136,9 +136,9 @@ Buz Dişleri
 Ayaz Mezarı
 En ağırı. Vuruşları savunma kırar, buzu yerden fışkırır.
 Vane
-Tutulma Kılıcı
+Kara Ay Kılıcı
 Hilal Kılıcı
-Tutulma
+Kara Ay
 Uzun kılıç menzili ve kaçması zor hızlı bir hilal dalgası.
 Zane
 Yıldırım Vurucu
@@ -165,7 +165,7 @@ Fırtına Çekici
 Gece Kılıcı
 Yükselen Hilal
 Gölge Hasadı
-Tutulma Geçişi
+Aysız Geçit
 Gök Gürültüsü Davulu
 Yükselen Yıldırım
 Gök Sarsıntısı
@@ -190,3 +190,33 @@ Gizlilik politikasının tamamı
 Gölge renkleri açıldı! Dövüşçü ekranından seçebilirsin.
 Normal renkler
 Gölge renkleri
+Raunt {0}
+Son raunt
+Maç
+3 raunt
+Tek raunt
+Kontroller
+Basit
+Usta
+Final dokunuşu
+Kapalı
+Açık
+Kusursuz savuşturma!
+Kontra!
+Savunma kırıldı!
+Harika!
+Vahşi!
+Duskbreaker!
+Atılmak için [d], atılırken [a] tuşuna bas
+Jutsu için [u], ve isabet ettir
+Nihai saldırı için [x]
+[u] tuşuna bas. %28 çakra harcar.
+[d] tuşuna bas. Atılırken [a] özel saldırı yapar, çubuk yana ise kaçarsın.
+[x] tuşuna bas. %75 gerekir ve savunma engeller.
+Kusursuz savuşturma
+Vuruştan hemen önce [g] tuşuna bas: rakip sendeler, sen %15 çakra kazanırsın.
+Savunma kırma
+[g] basılıyken yakından [a] ile tut. Savunmayı kırar.
+Kontra vuruş
+Saldırı hazırlarken, şarj ederken ya da jutsu yaparken vur: %20 fazla hasar.
+N jutsu, M final. Tutmak için Shift basılıyken J.

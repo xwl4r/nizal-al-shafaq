@@ -103,7 +103,7 @@ Cima + [a] e continue no ar
 Baixo + [a]
 Esquerda ou direita + [a]
 Misturar combos
-Cada combo vai até 30 golpes e termina com um arremate. Mude a direção no meio para trocar de combo.
+Cada sequência termina com um arremate depois de alguns golpes. Mude a direção no meio para trocar de combo, e ligue avanços, jutsu e seu apoio para chegar a 30 golpes.
 Carregar
 Segure [c].
 Toque [c] e depois [a]. Gasta 28% de chakra.
@@ -117,7 +117,7 @@ O botão com retrato chama seu parceiro para estender o combo ou lançar um juts
 Choque
 Se o seu jutsu encontrar o do rival, toque [a] rápido para empurrar.
 Reforçar o final
-Toque [a] rápido durante a cena para somar até 32% de força.
+Se os toques estiverem ligados em Ajustes, toque [a] rápido durante a cena para somar até 32% de força.
 Teclado
 WASD mover, J golpe, K pulo, L shuriken, I chakra, Shift defesa, E apoio. Controles funcionam se o aparelho permitir.
 Kael
@@ -136,9 +136,9 @@ Presas de Gelo
 Túmulo de Gelo
 O mais pesado. Seus golpes quebram defesas e o gelo brota do chão.
 Vane
-Lâmina do Eclipse
+Lâmina da Lua Negra
 Lâmina Crescente
-Eclipse
+Lua Negra
 Longo alcance com a espada e uma onda rápida difícil de desviar.
 Zane
 Arauto do Trovão
@@ -165,7 +165,7 @@ Martelo da Tempestade
 Lâmina da Noite
 Crescente Ascendente
 Colheita das Sombras
-Passagem do Eclipse
+Passagem sem Lua
 Tambores do Trovão
 Raio Ascendente
 Abalo do Céu
@@ -190,3 +190,33 @@ Política de privacidade completa
 Cores da sombra desbloqueadas! Escolha-as na tela de lutadores.
 Cores normais
 Cores da sombra
+Rodada {0}
+Rodada final
+Partida
+Melhor de 3
+Uma rodada
+Controles
+Simples
+Pro
+Toques no Final
+Não
+Sim
+Defesa perfeita!
+Contra-ataque!
+Defesa quebrada!
+Ótimo!
+Selvagem!
+Duskbreaker!
+Aperte [d] para avançar, e aperte [a] durante o avanço
+Aperte [u] para um jutsu, e acerte o rival
+Aperte [x] para o ataque final
+Aperte [u]. Gasta 28% de chakra.
+Aperte [d]. Aperte [a] durante o avanço para um ataque especial, ou direcional para o lado para esquivar.
+Aperte [x]. Precisa de 75%, e a defesa bloqueia.
+Defesa perfeita
+Aperte [g] logo antes do golpe: o rival cambaleia e você ganha 15% de chakra.
+Quebra-defesa
+Segure [g] e aperte [a] de perto para agarrar. Quebra a defesa.
+Contra-ataque
+Acerte enquanto ele prepara um golpe, carrega ou lança um jutsu: 20% a mais de dano.
+N jutsu, M final. Segure Shift e aperte J para agarrar.

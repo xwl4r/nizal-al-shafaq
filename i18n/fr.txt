@@ -103,7 +103,7 @@ Haut + [a], puis continue en l'air
 Bas + [a]
 Gauche ou droite + [a]
 Mélanger les combos
-Chaque combo va jusqu'à 30 coups puis un final. Change de direction en cours de route pour passer à un autre combo.
+Chaque enchaînement finit par un final après quelques coups. Change de direction en cours de route pour passer à un autre combo, et enchaîne ruées, jutsu et soutien pour atteindre 30 coups.
 Charger
 Maintiens [c].
 Touche [c] puis [a]. Coûte 28 % de chakra.
@@ -117,7 +117,7 @@ Le bouton portrait appelle ton partenaire pour prolonger le combo ou lancer un j
 Choc
 Si ton jutsu rencontre le sien, tape [a] vite pour le repousser.
 Renforcer l'ultime
-Tape [a] vite pendant la scène pour ajouter jusqu'à 32 % de puissance.
+Si le tapotage est activé dans Réglages, tape [a] vite pendant la scène pour ajouter jusqu'à 32 % de puissance.
 Clavier
 WASD bouger, J frappe, K saut, L shuriken, I chakra, Shift garde, E soutien. Les manettes marchent si l'appareil le permet.
 Kael
@@ -136,9 +136,9 @@ Crocs de Glace
 Tombeau de Givre
 Le plus lourd. Ses coups brisent la garde et sa glace jaillit du sol.
 Vane
-Lame de l'Éclipse
+Lame de la Lune Noire
 Lame du Croissant
-Éclipse
+Lune Noire
 Grande allonge au sabre et une onde rapide difficile à éviter.
 Zane
 Frappeur de Foudre
@@ -165,7 +165,7 @@ Marteau de Tempête
 Lame de Nuit
 Croissant Montant
 Moisson d'Ombre
-Passage de l'Éclipse
+Passage sans Lune
 Tambours du Tonnerre
 Éclair Montant
 Secousse du Ciel
@@ -190,3 +190,33 @@ Politique de confidentialité complète
 Couleurs de l'ombre débloquées ! Choisis-les sur l'écran des combattants.
 Couleurs normales
 Couleurs de l'ombre
+Manche {0}
+Dernière manche
+Match
+Au meilleur des 3
+Une manche
+Commandes
+Simple
+Pro
+Tapotage de l'ultime
+Non
+Oui
+Parade parfaite !
+Contre !
+Garde brisée !
+Génial !
+Sauvage !
+Duskbreaker !
+Appuie sur [d] pour la ruée, et appuie sur [a] pendant la ruée
+Appuie sur [u] pour un jutsu, et touche-le avec
+Appuie sur [x] pour l'ultime
+Appuie sur [u]. Coûte 28 % de chakra.
+Appuie sur [d]. Appuie sur [a] pendant la ruée pour une attaque spéciale, ou stick de côté pour esquiver.
+Appuie sur [x]. Demande 75 %, et la garde le bloque.
+Parade parfaite
+Appuie sur [g] juste avant le coup : l'adversaire vacille et tu gagnes 15 % de chakra.
+Brise-garde
+Maintiens [g] et appuie sur [a] au contact pour saisir. Ça brise la garde.
+Contre
+Frappe-le pendant qu'il prépare un coup, charge ou lance un jutsu : 20 % de dégâts en plus.
+N jutsu, M ultime. Maintiens Shift et appuie sur J pour saisir.

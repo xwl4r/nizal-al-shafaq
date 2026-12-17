@@ -1,18 +1,21 @@
 // ---------- assist fighter ----------
+// SUPT: seconds the partner stays in (and is invincible); SUPCD: cooldown before the next call
+const SUPT=2.5,SUPCD=15;
 function callSup(f){const s=G.sup[f.side];if(!s||s.on||f.scd>0||HURT.has(f.st)||['down','up','ko','cine','rush'].includes(f.st)||G.over||G.cine||G.clash)return false;
- const A=f.angTo(),k=f.side?1:-1;f.scd=15;s.foe=f.foe;s.own=f;s.reset();s.on=true;s.vis=1;s.p=[f.p[0]+Math.cos(A)*1.15*k,0,f.p[2]-Math.sin(A)*1.15*k];const r=Math.hypot(s.p[0],s.p[2]);if(r>RAD-.4)s.p=[s.p[0]*(RAD-.4)/r,0,s.p[2]*(RAD-.4)/r];
+ const A=f.angTo(),k=f.side?1:-1;f.scd=SUPCD;s.foe=f.foe;s.own=f;s.reset();s.on=true;s.vis=1;s.p=[f.p[0]+Math.cos(A)*1.15*k,0,f.p[2]-Math.sin(A)*1.15*k];const r=Math.hypot(s.p[0],s.p[2]);if(r>RAD-.4)s.p=[s.p[0]*(RAD-.4)/r,0,s.p[2]*(RAD-.4)/r];
  s.yaw=A;s.sT=0;s.ph2=0;s.pt2=0;s.n=0;s.kind=f.dist()>5||Math.random()<.35?'j':'a';s.ck=100;poof(s.p);SFX.sub();G.name(s.d.nm,f,1);if(!f.ai)G.ev('sup',f);return true}
 Fi.prototype.leave=function(){if(this.on){poof(this.p);SFX.sub();this.on=false;this.tr.length=0;this.gh.length=0}};
-Fi.prototype.supThink=function(dt){const o=this.foe,K=this.kit;this.sT+=dt;this.inv=9;this.ck=100;this.wG=this.wC=false;this.mx=this.mz=0;if(this.sT>5.5||G.over||G.cine){this.leave();return}
- if(this.st==='atk'){if(this.did&&this.mv&&!this.mv.end&&this.t>=this.mv.c){this.n++;this.step=this.n;this.go(this.n>=7?K.E.n:K.A7[this.n%K.A7.length])}return}
+Fi.prototype.supThink=function(dt){const o=this.foe,K=this.kit;this.sT+=dt;this.inv=9;this.ck=100;this.wG=this.wC=false;this.mx=this.mz=0;if(this.sT>SUPT||G.over||G.cine){this.leave();return}
+ if(this.st==='atk'){if(this.did&&this.mv&&!this.mv.end&&this.t>=this.mv.c){this.n++;this.step=this.n;this.go(this.n>=4?K.E.n:K.A7[this.n%K.A7.length])}return}
  if(!EARLY.has(this.st)&&this.st!=='air')return;
  if(this.ph2===0){this.ph2=1;this.buf={a:this.kind==='j'?'jutsu':'dash',t:.4}}
  else if(this.ph2===1&&this.kind==='a'&&this.dist()<3.4){this.ph2=2;this.step=0;this.n=0;this.dk='n';this.yaw=this.angTo();this.go(K.A7[0])}
  else{this.pt2+=dt;if(this.pt2>(this.kind==='a'&&this.ph2===1?.8:.22))this.leave()}};
 for(const id in KIT)KIT[id].A7=KIT[id].n.filter(n=>!MV[n].end&&!MV[n].hop);
 // ---------- jutsu clash ----------
-const CLS=new Set(['falcon','fire','cres','tor']);
-function clashCheck(){if(G.clash||G.over||G.cine)return;for(const q of G.pr)if(CLS.has(q.k)&&!q.ow.own&&q.t>0)for(const z of G.pr)if(z.ow.side!==q.ow.side&&CLS.has(z.k)&&!z.ow.own&&z.t>0&&V.len(V.sub(q.p,z.p))<2.1){startClash(q,z);return}}
+const CLS=new Set(['falcon','fire','cres','tor','ice','sky']);
+const clsOk=q=>CLS.has(q.k)&&!q.ow.own&&q.t>0&&(q.k!=='sky'||q.n===0)&&(q.k!=='tor'||!q.c);
+function clashCheck(){if(G.clash||G.over||G.cine||G.rdy>0)return;for(const q of G.pr)if(clsOk(q))for(const z of G.pr)if(z.ow.side!==q.ow.side&&clsOk(z)&&V.len(V.sub(q.p,z.p))<(q.k==='sky'||z.k==='sky'?2.6:2.1)){startClash(q,z);return}}
 function startClash(q,z){const a=G.f[0],b=G.f[1];let m=V.mix(q.p,z.p,.5);const r=Math.hypot(m[0],m[2]);if(r>9)m=V.mul(m,9/r);const d=V.nrm([b.p[0]-a.p[0],0,b.p[2]-a.p[2]]);m=[m[0],1.25,m[2]];G.pr.length=0;G.sup.forEach(s=>s&&s.on&&s.leave());
  for(const[f,k]of[[a,-1],[b,1]]){f.set('cine',[[0,'thrust',30]]);f.p=[m[0]+d[0]*4.3*k,0,m[2]+d[2]*4.3*k];f.yaw=Math.atan2(-d[0]*k,-d[2]*k);f.v=[0,0,0];f.gnd=true;f.hs=0;f.buf=null;f.rb=null;f.tr.length=0}
  G.clash={t:0,p:0,m,d,y:Math.atan2(d[0],d[2])};G.flash=[1,1,1,.85];G.inv=.09;G.invC=a.el;G.shake=.5;G.rad=.18;SFX.boom(1);SFX.ult();G.dec.push([m[0],m[2],3.4,Math.random()*9,G.t]);$('#clash').hidden=false;$('#clash').style.setProperty('--a','#'+a.d.el.toString(16).padStart(6,'0'));$('#clash').style.setProperty('--b','#'+b.d.el.toString(16).padStart(6,'0'));$('#app').classList.add('inclash')}
