@@ -283,3 +283,5 @@ Melesat Bayangan
 Melesat tanpa biaya cakra
 Berserker
 +30% serangan, -15% nyawa maksimal
+Cengkram
+Seimbang

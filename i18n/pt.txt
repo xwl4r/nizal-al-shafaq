@@ -283,3 +283,5 @@ Avanço Fantasma
 O avanço não gasta chakra
 Berserker
 +30% de ataque, -15% de vida máxima
+Agarrar
+Recuperar

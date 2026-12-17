@@ -283,3 +283,5 @@ Ruée Fantôme
 La ruée ne coûte pas de chakra
 Berserker
 +30 % d’attaque, -15 % de vie max
+Saisir
+Rétablir

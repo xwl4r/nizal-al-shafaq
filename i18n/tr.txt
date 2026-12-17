@@ -283,3 +283,5 @@ Hayalet Atılış
 Atılmak çakra harcamaz
 Çılgın Savaşçı
 +%30 saldırı, -%15 en yüksek can
+Tut
+Toparlan

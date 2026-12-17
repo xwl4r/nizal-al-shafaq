@@ -283,3 +283,5 @@ Phantomsprint
 Sprinten kostet kein Chakra
 Berserker
 +30 % Angriff, -15 % maximales Leben
+Greifen
+Fangen

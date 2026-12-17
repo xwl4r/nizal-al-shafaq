@@ -87,15 +87,18 @@ void main(){vec3 r=normalize(X*(q.x+uLens.z)*uLens.x+Y*(q.y+uLens.w)*uLens.y-Z);
  if(y>.02){vec2 p=r.xz/(y+.22)*1.5+vec2(uT*.012,0.);p=vec2(p.x*.7,p.y*1.5);float n=fb(p*1.15)+(vn(p*9.)-.5)*.1;float k=smoothstep(.44,.6,n),e=smoothstep(.54,.72,n);vec3 cl=uKind<.5?mix(vec3(.42,.27,.36),vec3(.93,.62,.46),e):uKind>2.5?mix(vec3(.10,.11,.24),vec3(.24,.22,.42),e):uKind<1.5?mix(vec3(.1,.17,.27),vec3(.14,.23,.34),e):mix(vec3(.6,.69,.78),vec3(.9,.93,.95),e);c=mix(c,cl,k*smoothstep(.03,.2,y)*(uKind<.5?.75:.8));}
  c=mix(c,uCol*.1,uDark);c+=uFlk*vec3(.75,.7,1.)*(.35+.65*fb(r.xz*3.));o=vec4(c,0.);}`);
 const PG=prog(`uniform mat4 VP;layout(location=0)in vec2 p;out vec3 w;void main(){w=vec3(p.x,0.,p.y);gl_Position=VP*vec4(w,1.);}`,
-`in vec3 w;out vec4 o;uniform vec3 uCam,uFog,uCol;uniform float uFogD,uKind,uDark,uT;uniform vec4 uPool;uniform vec3 uPoolC,uSun,uSunC,uSh;uniform vec4 uDec[14];uniform sampler2D uRf;uniform vec2 uRes;${NOISE}${SHD}
+`in vec3 w;out vec4 o;uniform vec3 uCam,uFog,uCol;uniform float uFogD,uKind,uDark,uT;uniform vec4 uPool;uniform vec3 uPoolC,uSun,uSunC,uSh;uniform vec4 uDec[14];uniform sampler2D uRf;uniform vec2 uRes;uniform vec4 uRg[2];uniform vec3 uRgC[2];${NOISE}${SHD}
 float star(vec2 p,float r){vec2 a=abs(p);float s1=max(a.x,a.y);vec2 q=vec2(p.x+p.y,p.x-p.y)*.7071;a=abs(q);return min(s1,max(a.x,a.y))-r;}
+// fighter rings (x, z, radius, strength): the player's is dashed and turning with a soft fill, the opponent's a plain thin ring
+vec3 rings(vec3 c,vec2 p){for(int i=0;i<2;i++){vec4 r=uRg[i];if(r.w<=0.)continue;vec2 d=p-r.xy;float L=length(d),e=fwidth(L)+.004,th=i==0?.05:.032,rim=smoothstep(th+e,th-e*.5,abs(L-r.z));
+  if(i==0)rim*=.45+.55*step(.42,fract(atan(d.y,d.x)*1.9099+uT*.35));float fl=i==0?smoothstep(r.z,r.z*.3,L)*.16:0.;c=mix(c,uRgC[i]*1.3+.08,clamp(rim+fl,0.,1.)*r.w);}return c;}
 void main(){vec2 p=w.xz;float R=length(p),d=distance(w,uCam),n=fb(p*.6);vec3 c;float e=fwidth(R)+.012;
  if(uKind>2.5){vec2 g=vec2(vn(p*.9+uT*.35)-vn(p*.9-uT*.3+9.),vn(p*1.1+vec2(4.,uT*.4))-vn(p*1.1-uT*.33+2.))+.55*vec2(vn(p*3.1+uT)-.5,vn(p*3.3-uT*.9)-.5);float crest=0.;
   for(int i=0;i<14;i++){vec4 z=uDec[i];if(z.z<=0.)continue;vec2 dd=p-z.xy;float L=length(dd),T=z.w,x=L-T*3.4,wv=sin(x*8.)*exp(-abs(x)*2.)*z.z*exp(-T*1.5);g+=dd/max(L,.06)*wv*2.2;crest+=max(0.,wv);}
   vec3 Q=normalize(uCam-w);float fr=pow(1.-max(Q.y,0.),2.5);vec2 uv=gl_FragCoord.xy/uRes+g*vec2(.03,.055)/(1.+d*.05);vec3 rf=texture(uRf,uv).rgb;
   vec3 deep=mix(vec3(.02,.06,.13),vec3(.05,.17,.26),fb(p*.2+g*.2));float shw=sD(w);c=mix(deep*(.55+.45*shw),rf,clamp(.3+fr*.65,0.,.93));vec3 N=normalize(vec3(g.x*.55,1.,g.y*.55));c+=uSunC*pow(max(dot(reflect(-Q,N),uSun),0.),150.)*.45;c+=vec3(.5,.75,.9)*crest*.55;
   if(uPool.w>0.){float q=distance(p,uPool.xy)/uPool.z;c+=uPoolC*.8*smoothstep(1.,.2,q+g.x*.4)*uPool.w;}
-  float fg=1.-exp(-pow(d*uFogD,2.));c=mix(c,uFog,fg);c=mix(c,c*(uCol*.5+.12),uDark);o=vec4(c,0.);return;}
+  c=rings(c,p);float fg=1.-exp(-pow(d*uFogD,2.));c=mix(c,uFog,fg);c=mix(c,c*(uCol*.5+.12),uDark);o=vec4(c,0.);return;}
  if(uKind<.5){float ring=floor(R/2.2),f=fract(R/2.2);float cnt=max(6.,floor(ring*7.));float a=atan(p.y,p.x)/6.28318*cnt+ring*.5;float ff=abs(fract(a)-.5),lw=.5-.035*cnt/max(R,.5)*.5;float t=h1(vec2(floor(a),ring+3.));
   c=mix(vec3(.80,.66,.58),vec3(.88,.75,.65),t);c=mix(c,vec3(.74,.58,.53),smoothstep(.5,.52,fb(p*1.7+4.))*.45);
   float ln=max(smoothstep(lw-e*.4,lw+e*.4,ff),max(smoothstep(.985-e*.4,.985,f),smoothstep(.03,.03-e*.4,f)));c=mix(c,vec3(.45,.31,.35),ln*.85);
@@ -108,7 +111,7 @@ void main(){vec2 p=w.xz;float R=length(p),d=distance(w,uCam),n=fb(p*.6);vec3 c;f
  for(int i=0;i<14;i++){vec4 z=uDec[i];if(z.z<=0.)continue;vec2 dd=p-z.xy;float L=length(dd)/z.z;if(L>1.)continue;vec2 dr=normalize(dd+1e-4);float ck=abs(vn(dr*2.6+z.w*11.+L*.9)-.5)+abs(vn(dr*7.+z.w*5.+L*2.6)-.5)*.3;float k=smoothstep(.085,.02,ck)*smoothstep(1.,.35,L);c*=mix(1.,.6,(1.-smoothstep(0.,.5,L))*.9);c=mix(c,c*.16,k);c=mix(c,c*1.5+.03,smoothstep(.05,.0,abs(ck-.115))*(1.-L)*.45);}
  {float s=min(sD(w),mix(.0,1.,sE(w)));c*=mix(uSh*.62,vec3(1.06),s);}
  if(uPool.w>0.){float q=distance(p,uPool.xy)/uPool.z;c=mix(c,c*.35+uPoolC*(.75+.35*fb(p*1.7+uT)),smoothstep(1.,.5,q+.25*(fb(p*2.)-.5))*uPool.w);}
- float fg=1.-exp(-pow(d*uFogD,2.));c=mix(c,uFog,fg);c=mix(c,c*(uCol*.5+.12),uDark);o=vec4(c,0.);}`);
+ c=rings(c,p);float fg=1.-exp(-pow(d*uFogD,2.));c=mix(c,uFog,fg);c=mix(c,c*(uCol*.5+.12),uDark);o=vec4(c,0.);}`);
 const PP=prog(`uniform mat4 VP;uniform vec3 X,Y;layout(location=0)in vec2 q;layout(location=1)in vec4 a;layout(location=2)in vec4 c;layout(location=3)in vec4 s;out vec2 u;out vec4 vc;out float ty;out float sd;
 void main(){u=q;vc=c;ty=s.y;sd=s.w;float C=cos(s.x),S=sin(s.x);vec2 k=q*a.w*vec2(1.,s.z);vec2 r=vec2(k.x*C-k.y*S,k.x*S+k.y*C);vec3 w=s.y>5.5&&s.y<6.5?a.xyz+vec3(r.x,0.,r.y):a.xyz+X*r.x+Y*r.y;gl_Position=VP*vec4(w,1.);}`,
 `in vec2 u;in vec4 vc;in float ty;in float sd;out vec4 o;void main(){float r=length(u);float a;vec3 c=vc.rgb;float add=0.;int t=int(ty+.5);

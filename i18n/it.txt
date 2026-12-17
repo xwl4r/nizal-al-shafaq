@@ -283,3 +283,5 @@ Scatto Fantasma
 Lo scatto non costa chakra
 Berserker
 +30% attacco, -15% vita massima
+Presa
+Recupera

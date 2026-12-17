@@ -283,3 +283,5 @@ Phantom Dash
 Dashing costs no chakra
 Berserker
 +30% attack, -15% max health
+Grab
+Recover

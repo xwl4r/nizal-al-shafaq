@@ -283,3 +283,5 @@ Impulso Fantasma
 El impulso no gasta chakra
 Berserker
 +30% de ataque, -15% de vida máxima
+Agarrar
+Recuperar
