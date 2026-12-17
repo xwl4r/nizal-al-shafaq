@@ -1,4 +1,4 @@
-Twilight Duel
+Duskbreaker
 Six fighters. Four arenas. One blow ends it.
 Setting up the arena…
 Your device doesn't support WebGL2. Update your browser or try another device.
@@ -64,7 +64,7 @@ Longest combo
 seconds
 Your rank
 Ultimate attack
-Your shadow
+Eclipse
 Tap fast: attack power
 Tap [a] fast!
 Not enough chakra
@@ -79,8 +79,8 @@ Assist returns in {0}s
 No swaps left
 Hold [c] to awaken!
 Beaten: {0}. You recovered a little, and the next one is harder.
-{0} beat their own shadow and took the title.
-One left: your shadow.
+{0} defeated Eclipse and took the title.
+One left: Eclipse.
 Opponents left before the title: {0}
 {0} beat {1}.
 You stopped at {0}. Your best is {1}.
@@ -120,32 +120,32 @@ Ultimate boost
 Tap [a] fast during the scene to add up to 32% power.
 Keyboard
 WASD move, J attack, K jump, L shuriken, I chakra, Shift guard, E assist. Gamepads work if the device allows it.
-Haitham
+Kael
 Sand Falconer
 Sand Falcon
 Falcon Dive
 Balanced. His falcon chases the enemy and his ultimate drops from the sky.
-Jamra
+Kaya
 Flame Dancer
 Ember Barrage
 Fire Blossom
 The fastest. Light combos and three fireballs, but less health.
-Ghaith
+Torin
 Ice Warden
 Ice Fangs
 Frost Tomb
 The heaviest. His hits break guards and his ice bursts from the ground.
-Layl
+Vane
 Eclipse Blade
 Crescent Blade
 Eclipse
 Long sword reach and a fast crescent wave that is hard to dodge.
-Raad
+Zane
 Thunder Striker
 Chain Lightning
 Sky's Verdict
 A long staff with wide reach. His lightning lands on the enemy wherever they are.
-Reem
+Mira
 Storm Dancer
 Blade Cyclone
 Eye of the Storm

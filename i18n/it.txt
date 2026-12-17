@@ -1,4 +1,4 @@
-Duello del Crepuscolo
+Duskbreaker
 Sei lottatori. Quattro arene. Un colpo decide tutto.
 Preparo l'arena…
 Il tuo dispositivo non supporta WebGL2. Aggiorna il browser o prova un altro dispositivo.
@@ -64,7 +64,7 @@ Combo più lunga
 secondi
 Il tuo grado
 Attacco finale
-La tua ombra
+Eclisse
 Tocca veloce: potenza del colpo
 Tocca [a] veloce!
 Chakra insufficiente
@@ -79,8 +79,8 @@ L'aiuto torna tra {0} s
 Nessuno scambio rimasto
 Tieni premuto [c] per il risveglio!
 Battuti: {0}. Hai recuperato un po', ma il prossimo è più forte.
-{0} ha battuto la propria ombra e vinto il titolo.
-Ne resta uno: la tua ombra.
+{0} ha sconfitto Eclisse e conquistato il titolo.
+Ne manca uno: Eclisse.
 Avversari prima del titolo: {0}
 {0} ha battuto {1}.
 Ti sei fermato a {0}. Il tuo record è {1}.
@@ -120,32 +120,32 @@ Potenzia il finale
 Tocca [a] veloce durante la scena per aggiungere fino al 32% di potenza.
 Tastiera
 WASD movimento, J colpo, K salto, L shuriken, I chakra, Shift difesa, E aiuto. I controller funzionano se il dispositivo lo permette.
-Haitham
+Kael
 Falconiere delle Sabbie
 Falco di Sabbia
 Picchiata del Falco
 Equilibrato. Il suo falco insegue l'avversario e l'attacco finale cade dal cielo.
-Jamra
+Kaya
 Danzatrice delle Fiamme
 Pioggia di Braci
 Fiore di Fuoco
 La più veloce. Combo leggere e tre palle di fuoco, ma meno vita.
-Ghaith
+Torin
 Custode del Ghiaccio
 Zanne di Ghiaccio
 Tomba di Gelo
 Il più pesante. I suoi colpi rompono la difesa e il ghiaccio sorge dal suolo.
-Layl
+Vane
 Lama dell'Eclissi
 Lama della Falce
 Eclissi
 Lunga portata con la spada e un'onda veloce difficile da schivare.
-Raad
+Zane
 Araldo del Tuono
 Fulmini a Catena
 Verdetto del Cielo
 Bastone lungo e ampia portata. I suoi fulmini colpiscono l'avversario ovunque.
-Reem
+Mira
 Danzatrice della Tempesta
 Ciclone di Lame
 Occhio del Ciclone

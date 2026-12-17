@@ -25,7 +25,7 @@ def minify(js,eb,banner=''):
     if r.returncode:sys.exit('esbuild failed:\n'+r.stderr.decode())
     return banner+r.stdout.decode()
 
-COPY='/*! نزال الشفق | Twilight Duel. © 2026 عايض الحارثي (Ayed Alharthi). جميع الحقوق محفوظة. All rights reserved. */\n'
+COPY='/*! Duskbreaker | كاسر الشفق. © 2026 عايض الحارثي (Ayed Alharthi). جميع الحقوق محفوظة. All rights reserved. */\n'
 def dist(s):
     eb=esbuild();print('esbuild:',eb[0] if eb else 'not found, copying JS unminified')
     shutil.rmtree('dist',ignore_errors=True);os.makedirs('dist')
@@ -38,7 +38,7 @@ def dist(s):
     open('dist/index.html','w',encoding='utf8',newline='\n').write(s)
     open('dist/lang.js','w',encoding='utf8',newline='\n').write(R('lang.js'))
     shutil.copy('bodies.js','dist/bodies.js')
-    for d,pat in[('fonts','*.woff2'),('fonts','OFL*.txt'),('img','*.webp')]:
+    for d,pat in[('fonts','*.woff2'),('fonts','OFL*.txt'),('img','*.webp'),('img','*.svg'),('audio','*.mp3'),('audio','*.ogg'),('audio','*.m4a')]:
         for f in glob.glob(f'{d}/{pat}'):os.makedirs(f'dist/{d}',exist_ok=True);shutil.copy(f,f'dist/{f}')
     tot=0
     for r,_,fs in os.walk('dist'):

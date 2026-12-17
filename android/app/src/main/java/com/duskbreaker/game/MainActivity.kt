@@ -1,8 +1,9 @@
-package com.nizal.shafaq
+package com.duskbreaker.game
 
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.graphics.Color
 import android.net.Uri
 import android.os.Build
@@ -24,7 +25,7 @@ import androidx.webkit.WebViewAssetLoader
 import java.io.ByteArrayInputStream
 
 /**
- * Twilight Duel: one full-screen WebView playing the bundled game from the app's assets (dist/).
+ * Duskbreaker: one full-screen WebView playing the bundled game from the app's assets (dist/).
  * Assets are served on https://appassets.androidplatform.net, so the page has a normal secure origin
  * and nothing is fetched from the network.
  */
@@ -45,6 +46,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    @Suppress("DEPRECATION") // allowFileAccessFromFileURLs / allowUniversalAccessFromFileURLs: still honoured, set off explicitly
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -63,6 +65,8 @@ class MainActivity : ComponentActivity() {
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
             .build()
 
+        // Remote WebView debugging only in debug (test) builds, never in the store build.
+        WebView.setWebContentsDebuggingEnabled((applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0)
         web = WebView(this).apply {
             setBackgroundColor(Color.rgb(0x1c, 0x0a, 0x12))
             overScrollMode = WebView.OVER_SCROLL_NEVER
@@ -74,6 +78,8 @@ class MainActivity : ComponentActivity() {
                 mediaPlaybackRequiresUserGesture = false
                 allowFileAccess = false
                 allowContentAccess = false
+                allowFileAccessFromFileURLs = false
+                allowUniversalAccessFromFileURLs = false
                 textZoom = 100
             }
             webViewClient = object : WebViewClient() {

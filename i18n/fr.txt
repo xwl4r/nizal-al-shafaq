@@ -1,4 +1,4 @@
-Duel du Crépuscule
+Duskbreaker
 Six combattants. Quatre arènes. Un coup pour en finir.
 Préparation de l'arène…
 Ton appareil ne prend pas en charge WebGL2. Mets le navigateur à jour ou essaie un autre appareil.
@@ -64,7 +64,7 @@ Plus long combo
 secondes
 Ton rang
 Attaque ultime
-Ton ombre
+Éclipse
 Tape vite : puissance du coup
 Tape [a] vite !
 Pas assez de chakra
@@ -79,8 +79,8 @@ Soutien de retour dans {0} s
 Plus de permutation
 Maintiens [c] pour l'éveil !
 Vaincus : {0}. Tu récupères un peu, mais le prochain est plus dur.
-{0} a vaincu son ombre et remporté le titre.
-Il en reste un : ton ombre.
+{0} a vaincu Éclipse et remporte le titre.
+Plus qu'un : Éclipse.
 Adversaires avant le titre : {0}
 {0} a battu {1}.
 Tu t'es arrêté à {0}. Ton record est {1}.
@@ -120,32 +120,32 @@ Renforcer l'ultime
 Tape [a] vite pendant la scène pour ajouter jusqu'à 32 % de puissance.
 Clavier
 WASD bouger, J frappe, K saut, L shuriken, I chakra, Shift garde, E soutien. Les manettes marchent si l'appareil le permet.
-Haitham
+Kael
 Fauconnier des Sables
 Faucon des Sables
 Piqué du Faucon
 Équilibré. Son faucon poursuit l'adversaire et son ultime tombe du ciel.
-Jamra
+Kaya
 Danseuse des Flammes
 Pluie de Braises
 Fleur de Feu
 La plus rapide. Combos légers et trois boules de feu, mais moins de vie.
-Ghaith
+Torin
 Gardien de Glace
 Crocs de Glace
 Tombeau de Givre
 Le plus lourd. Ses coups brisent la garde et sa glace jaillit du sol.
-Layl
+Vane
 Lame de l'Éclipse
 Lame du Croissant
 Éclipse
 Grande allonge au sabre et une onde rapide difficile à éviter.
-Raad
+Zane
 Frappeur de Foudre
 Foudre en Chaîne
 Verdict du Ciel
 Long bâton, grande portée. Sa foudre tombe sur l'adversaire où qu'il soit.
-Reem
+Mira
 Danseuse de la Tempête
 Cyclone de Lames
 Œil de la Tempête

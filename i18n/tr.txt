@@ -1,4 +1,4 @@
-Alacakaranlık Düellosu
+Duskbreaker
 Altı dövüşçü. Dört arena. Tek darbe bitirir.
 Arena hazırlanıyor…
 Cihazın WebGL2 desteklemiyor. Tarayıcıyı güncelle ya da başka bir cihaz dene.
@@ -64,7 +64,7 @@ En uzun kombo
 saniye
 Derecen
 Nihai saldırı
-Gölgen
+Tutulma
 Hızlı dokun: vuruş gücü
 Hızla [a] tuşuna bas!
 Çakra yetmiyor
@@ -79,8 +79,8 @@ Destek {0} sn sonra döner
 Değişim hakkın kalmadı
 Uyanış için [c] tuşunu basılı tut!
 Yenilen: {0}. Biraz toparlandın, sıradaki daha zor.
-{0} kendi gölgesini yendi ve kupayı aldı.
-Bir kişi kaldı: gölgen.
+{0}, Tutulma'yı yendi ve şampiyon oldu.
+Bir rakip kaldı: Tutulma.
 Kupaya kalan rakip: {0}
 {0}, {1} karşısında kazandı.
 {0} rakipte kaldın. Rekorun {1}.
@@ -120,32 +120,32 @@ Finali güçlendir
 Sahne sırasında hızla [a] tuşuna basarak %32'ye kadar güç ekle.
 Klavye
 WASD hareket, J vur, K zıpla, L şuriken, I çakra, Shift savun, E destek. Cihaz izin verirse oyun kolu da çalışır.
-Haitham
+Kael
 Kumların Şahincisi
 Kum Şahini
 Şahin Dalışı
 Dengeli. Şahini rakibi kovalar, nihai saldırısı gökten iner.
-Jamra
+Kaya
 Alev Dansçısı
 Kor Yağmuru
 Ateş Çiçeği
 En hızlısı. Hafif kombolar ve üç ateş topu, ama canı daha az.
-Ghaith
+Torin
 Buz Muhafızı
 Buz Dişleri
 Ayaz Mezarı
 En ağırı. Vuruşları savunma kırar, buzu yerden fışkırır.
-Layl
+Vane
 Tutulma Kılıcı
 Hilal Kılıcı
 Tutulma
 Uzun kılıç menzili ve kaçması zor hızlı bir hilal dalgası.
-Raad
+Zane
 Yıldırım Vurucu
 Zincir Şimşek
 Göğün Hükmü
 Uzun asa, geniş menzil. Yıldırımları rakibi nerede olsa bulur.
-Reem
+Mira
 Fırtına Dansçısı
 Bıçak Kasırgası
 Fırtınanın Gözü

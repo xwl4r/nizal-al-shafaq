@@ -17,36 +17,39 @@ val buildWeb = tasks.register<Exec>("buildWeb") {
 }
 tasks.named("preBuild") { dependsOn(buildWeb) }
 
-// Release signing: android/keystore.properties (never committed) with storeFile, storePassword, keyAlias, keyPassword.
-// Without it, bundleRelease writes an unsigned bundle.
-val ks = Properties().apply {
-    val f = rootProject.file("keystore.properties")
+// Release signing, never committed: environment variables SIGNING_STORE_FILE, SIGNING_STORE_PASSWORD, SIGNING_KEY_ALIAS,
+// SIGNING_KEY_PASSWORD, or the same values in android/local.properties as signing.storeFile, signing.storePassword,
+// signing.keyAlias, signing.keyPassword. Without them, bundleRelease writes an unsigned bundle.
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
+fun signing(env: String, key: String): String? = System.getenv(env) ?: localProps.getProperty("signing.$key")
+val storePath = signing("SIGNING_STORE_FILE", "storeFile")
 
 android {
-    namespace = "com.nizal.shafaq"
+    namespace = "com.duskbreaker.game"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.nizal.shafaq"
+        applicationId = "com.duskbreaker.game"
         minSdk = 24
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 1
+        versionName = "2.0"
     }
 
     signingConfigs {
-        if (ks.getProperty("storeFile") != null) create("release") {
-            storeFile = rootProject.file(ks.getProperty("storeFile"))
-            storePassword = ks.getProperty("storePassword")
-            keyAlias = ks.getProperty("keyAlias")
-            keyPassword = ks.getProperty("keyPassword")
+        if (storePath != null) create("release") {
+            storeFile = rootProject.file(storePath)
+            storePassword = signing("SIGNING_STORE_PASSWORD", "storePassword")
+            keyAlias = signing("SIGNING_KEY_ALIAS", "keyAlias")
+            keyPassword = signing("SIGNING_KEY_PASSWORD", "keyPassword")
         }
     }
 
     buildTypes {
-        // Debug builds are a separate test app (com.nizal.shafaq.test, Android's throwaway debug key), so they can sit
+        // Debug builds are a separate test app (com.duskbreaker.game.test, Android's throwaway debug key), so they can sit
         // next to the store version and never need the release key: ./gradlew assembleDebug
         debug {
             applicationIdSuffix = ".test"

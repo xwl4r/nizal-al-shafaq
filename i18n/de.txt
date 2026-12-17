@@ -1,4 +1,4 @@
-Duell der Dämmerung
+Duskbreaker
 Sechs Kämpfer. Vier Arenen. Ein Schlag entscheidet.
 Arena wird vorbereitet…
 Dein Gerät unterstützt kein WebGL2. Aktualisiere den Browser oder probiere ein anderes Gerät.
@@ -64,7 +64,7 @@ Längste Combo
 Sekunden
 Dein Rang
 Ultimativer Angriff
-Dein Schatten
+Eclipse
 Schnell tippen: Schlagkraft
 Schnell [a] tippen!
 Nicht genug Chakra
@@ -79,8 +79,8 @@ Hilfe zurück in {0} s
 Kein Tausch mehr übrig
 [c] halten zum Erwachen!
 Besiegt: {0}. Du hast dich etwas erholt, der Nächste wird schwerer.
-{0} hat den eigenen Schatten besiegt und den Titel geholt.
-Noch einer: dein Schatten.
+{0} hat Eclipse besiegt und den Titel geholt.
+Noch einer: Eclipse.
 Gegner bis zum Titel: {0}
 {0} hat {1} besiegt.
 Du bist bis {0} gekommen. Dein Rekord ist {1}.
@@ -120,32 +120,32 @@ Mehr Kraft
 Tippe während der Szene schnell [a] für bis zu 32 % mehr Kraft.
 Tastatur
 WASD bewegen, J Schlag, K Sprung, L Shuriken, I Chakra, Shift Block, E Hilfe. Gamepads gehen, wenn das Gerät es erlaubt.
-Haitham
+Kael
 Falkner der Wüste
 Sandfalke
 Sturzflug des Falken
 Ausgewogen. Sein Falke jagt den Gegner, sein ultimativer Angriff fällt vom Himmel.
-Jamra
+Kaya
 Flammentänzerin
 Gluthagel
 Feuerblüte
 Die Schnellste. Leichte Combos und drei Feuerbälle, aber weniger Leben.
-Ghaith
+Torin
 Wächter des Eises
 Eiszähne
 Frostgrab
 Der Schwerste. Seine Schläge brechen Deckungen, sein Eis schießt aus dem Boden.
-Layl
+Vane
 Klinge der Finsternis
 Sichelklinge
 Finsternis
 Große Reichweite mit dem Schwert und eine schnelle Sichelwelle.
-Raad
+Zane
 Donnerschläger
 Kettenblitz
 Urteil des Himmels
 Langer Stab, große Reichweite. Seine Blitze treffen den Gegner überall.
-Reem
+Mira
 Sturmtänzerin
 Klingenzyklon
 Auge des Sturms

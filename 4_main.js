@@ -78,7 +78,7 @@ function camFollow(dt){const p=G.f[0],o=G.f[1],d=p.dist(),A=p.angTo(),por=ASP<1;
  CAM.fov=lerp(CAM.fov,44-(CALM?0:5*(G.punch||0))+(p.st==='dash'||p.st==='rush'?7:0),CAM.cut?1:Math.min(1,dt*12));CAM.roll*=.9;CAM.sy=por?.2:.0;CAM.sx=0;CAM.cut=0}
 // ---------- match flow ----------
 const MOB=APK||/; wv\)|Android/.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches;// phones, tablets and the Android app start on Light graphics
-const S={me:0,op:1,sp:4,ar:0,df:1,kind:'quick',q:MOB?1:2,best:0,slot:'me',mu:4,fx:4,lang:'ar',ts:1,un:0,sh:0};try{Object.assign(S,JSON.parse(localStorage.getItem('shafaq')||'{}'))}catch(e){}
+const S={me:0,op:1,sp:4,ar:0,df:1,kind:'quick',q:MOB?1:2,best:0,slot:'me',mu:4,fx:4,lang:'en',ts:1,un:0,sh:0};try{Object.assign(S,JSON.parse(localStorage.getItem('shafaq')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('shafaq',JSON.stringify(S))}catch(e){}};
 // Touch controls size (S.ts: 0 small, 1 normal, 2 large) scales #btns and the stick through --ts.
 const TSC=[.82,1,1.2],tsc=()=>TSC[S.ts]??1,applyTS=()=>document.documentElement.style.setProperty('--ts',tsc());applyTS();

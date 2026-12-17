@@ -1,4 +1,4 @@
-Duelo del Crepúsculo
+Duskbreaker
 Seis luchadores. Cuatro arenas. Un golpe lo decide.
 Preparando la arena…
 Tu dispositivo no admite WebGL2. Actualiza el navegador o prueba otro dispositivo.
@@ -64,7 +64,7 @@ Combo más largo
 segundos
 Tu rango
 Ataque definitivo
-Tu sombra
+Eclipse
 Toca rápido: potencia del golpe
 ¡Toca [a] rápido!
 No tienes suficiente chakra
@@ -79,8 +79,8 @@ El apoyo vuelve en {0} s
 No te quedan cambios
 Mantén [c] para despertar
 Vencidos: {0}. Recuperas un poco de vida, pero el siguiente es más duro.
-{0} venció a su propia sombra y ganó el título.
-Queda uno: tu sombra.
+{0} derrotó a Eclipse y se llevó el título.
+Queda uno: Eclipse.
 Rivales antes del título: {0}
 {0} venció a {1}.
 Llegaste a {0}. Tu récord es {1}.
@@ -120,32 +120,32 @@ Potenciar el final
 Toca [a] rápido durante la escena para sumar hasta 32% de potencia.
 Teclado
 WASD mover, J golpe, K salto, L shuriken, I chakra, Shift defensa, E apoyo. Los mandos funcionan si el dispositivo lo permite.
-Haitham
+Kael
 Halconero de las Arenas
 Halcón de Arena
 Picado del Halcón
 Equilibrado. Su halcón persigue al rival y su ataque final cae del cielo.
-Jamra
+Kaya
 Bailarina de Llamas
 Lluvia de Brasas
 Flor de Fuego
 La más rápida. Combos ligeros y tres bolas de fuego, pero menos vida.
-Ghaith
+Torin
 Guardián del Hielo
 Colmillos de Hielo
 Tumba Helada
 El más pesado. Sus golpes rompen defensas y su hielo brota del suelo.
-Layl
+Vane
 Filo del Eclipse
 Filo Creciente
 Eclipse
 Gran alcance con la espada y una onda veloz difícil de esquivar.
-Raad
+Zane
 Heraldo del Trueno
 Rayos en Cadena
 Juicio del Cielo
 Bastón largo y gran alcance. Sus rayos caen sobre el rival donde esté.
-Reem
+Mira
 Bailarina de la Tormenta
 Ciclón de Filos
 Ojo de la Tormenta

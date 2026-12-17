@@ -1,4 +1,4 @@
-Duel Senja
+Duskbreaker
 Enam petarung. Empat arena. Satu pukulan penentu.
 Menyiapkan arena…
 Perangkatmu tidak mendukung WebGL2. Perbarui browser atau coba perangkat lain.
@@ -64,7 +64,7 @@ Kombo terpanjang
 detik
 Peringkatmu
 Serangan pamungkas
-Bayanganmu
+Gerhana
 Ketuk cepat: kekuatan serangan
 Ketuk [a] cepat!
 Cakra tidak cukup
@@ -79,8 +79,8 @@ Bantuan kembali dalam {0} dtk
 Tukar sudah habis
 Tahan [c] untuk bangkit!
 Dikalahkan: {0}. Darahmu pulih sedikit, lawan berikutnya lebih sulit.
-{0} mengalahkan bayangannya sendiri dan jadi juara.
-Tinggal satu: bayanganmu.
+{0} mengalahkan Gerhana dan merebut gelar.
+Tinggal satu: Gerhana.
 Lawan menuju gelar: {0}
 {0} mengalahkan {1}.
 Kamu berhenti di {0}. Rekormu {1}.
@@ -120,32 +120,32 @@ Perkuat pamungkas
 Ketuk [a] cepat saat adegan untuk tambahan tenaga sampai 32%.
 Keyboard
 WASD gerak, J serang, K lompat, L shuriken, I cakra, Shift tahan, E bantuan. Gamepad bisa dipakai kalau perangkat mengizinkan.
-Haitham
+Kael
 Pawang Elang Pasir
 Elang Pasir
 Terjunan Elang
 Seimbang. Elangnya mengejar lawan dan pamungkasnya turun dari langit.
-Jamra
+Kaya
 Penari Api
 Hujan Bara
 Bunga Api
 Paling cepat. Kombo ringan dan tiga bola api, tapi darahnya lebih sedikit.
-Ghaith
+Torin
 Penjaga Es
 Taring Es
 Makam Beku
 Paling berat. Pukulannya menjebol pertahanan dan esnya muncul dari tanah.
-Layl
+Vane
 Bilah Gerhana
 Bilah Sabit
 Gerhana
 Jangkauan pedang jauh dan gelombang sabit cepat yang sulit dihindari.
-Raad
+Zane
 Penabuh Petir
 Petir Beruntun
 Vonis Langit
 Tongkat panjang dan jangkauan luas. Petirnya menyambar lawan di mana pun.
-Reem
+Mira
 Penari Badai
 Topan Bilah
 Mata Badai
