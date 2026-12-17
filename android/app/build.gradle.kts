@@ -46,6 +46,12 @@ android {
     }
 
     buildTypes {
+        // Debug builds are a separate test app (com.nizal.shafaq.test, Android's throwaway debug key), so they can sit
+        // next to the store version and never need the release key: ./gradlew assembleDebug
+        debug {
+            applicationIdSuffix = ".test"
+            versionNameSuffix = "-test"
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
