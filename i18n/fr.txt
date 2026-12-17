@@ -175,3 +175,18 @@ Cyclone Montant
 Brise-Vent
 Danse des Deux Anneaux
 © 2026 Ayed Alharthi. Tous droits réservés.
+Commandes tactiles
+Petites
+Normales
+Grandes
+À propos et confidentialité
+Crédits
+Personnages retravaillés à partir des modèles d'exemple de VRoid Studio de pixiv Inc. (CC0).
+Capture de mouvement : CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu).
+Polices : Rakkas et Changa, SIL Open Font License 1.1.
+Confidentialité
+Ce jeu ne collecte aucune donnée personnelle. Il fonctionne entièrement hors ligne, sans compte, publicité ni statistiques. Tes réglages et records restent sur cet appareil.
+Politique de confidentialité complète
+Couleurs de l'ombre débloquées ! Choisis-les sur l'écran des combattants.
+Couleurs normales
+Couleurs de l'ombre

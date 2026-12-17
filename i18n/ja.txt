@@ -175,3 +175,18 @@ WASD移動、J攻撃、Kジャンプ、L手裏剣、Iチャクラ、Shift防御�
 風砕き
 双輪の舞
 © 2026 Ayed Alharthi. 無断転載を禁じます。
+タッチ操作
+小
+標準
+大
+ゲーム情報とプライバシー
+クレジット
+キャラクターは pixiv Inc. の VRoid Studio サンプルモデルを改変して制作(CC0)。
+モーションキャプチャ:CMU Graphics Lab Motion Capture Database(mocap.cs.cmu.edu)。
+フォント:Rakkas、Changa(SIL Open Font License 1.1)。
+プライバシー
+このゲームは個人データを一切収集しません。完全オフラインで動作し、アカウント・広告・解析はありません。設定と記録はこの端末内にのみ保存されます。
+プライバシーポリシー全文
+影カラーが解放された!キャラ選択画面で選べます。
+通常カラー
+影カラー

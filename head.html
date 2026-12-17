@@ -28,6 +28,9 @@ button{font:700 17px/1.2 var(--fb);color:inherit;border:0;background:none;paddin
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 h1,h2,.big{font-family:var(--fd);font-weight:var(--fw);margin:0;line-height:1.05}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#about h2{font-size:42px;color:var(--gold)}#abx{display:grid;gap:8px;font-size:14px;line-height:1.5}#abx h3{margin:4px 0 0;font-size:18px;color:var(--gold)}#abx p{margin:0}#abx a{color:var(--gold)}.land #about .sheet{width:min(64%,560px);align-content:start}.land #about h2{font-size:32px}
+#btns{transform:scale(var(--ts,1));transform-origin:100% 100%}#stk{transform:scale(var(--ts,1))}
+.lrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:9px}.land #set .sheet{gap:clamp(5px,1.6vh,9px);padding-top:10px;padding-bottom:10px}.land #set .vol,.land #set .vol button,.land #set .seg button{height:clamp(30px,9vh,40px)}.land #set .ln{height:clamp(32px,9.5vh,42px)}.land #set .go{height:clamp(34px,10vh,48px)}
 /* Android notch: right-hand panels run under a right-side cutout, and the pause dimmer covers the whole screen */
 .land .sheet,.land #pk{margin-right:calc(-1*var(--sr))}.land .sheet{padding-right:calc(20px + var(--sr))}.land #pk{padding-right:calc(18px + var(--sr))}.land #how .sheet{left:0;width:auto;margin-left:calc(-1*var(--sl));padding-left:calc(44px + var(--sl))}#pause{background:none}#pause::before{content:'';position:absolute;top:calc(-1*var(--st));right:calc(-1*var(--sr));bottom:calc(-1*var(--sb));left:calc(-1*var(--sl));background:rgba(28,10,18,.72);z-index:-1}
 </style>
@@ -141,12 +144,14 @@ h1,h2,.big{font-family:var(--fd);font-weight:var(--fw);margin:0;line-height:1.05
 .land #set .sheet,.land #lang .sheet{width:min(58%,500px);gap:9px}.land #lang .sheet{width:min(66%,600px)}.land #set h2,.land #lang h2{font-size:32px}.land .vol,.land .vol button{height:40px}.land .ln,.land #lgs button{height:42px}.land #lgs{gap:6px}
 </style>
 <section id="pause" class="scr" hidden><div><h2 data-i="pause"></h2><button data-go="res" data-i="resume"></button><button data-go="how" data-i="how"></button><button data-go="set" data-i="set"></button><button data-go="menu" data-i="menu"></button></div></section>
+<section id="about" class="scr" hidden><div class="sheet"><h2 data-i="about"></h2><div id="abx"></div><button class="go" data-go="hb" data-i="back"></button><p class="cp" data-i="rights"></p></div></section>
 <section id="set" class="scr" hidden><div class="sheet"><h2 data-i="set"></h2>
 <div class="st"><b data-i="music"></b><div class="vol" data-v="mu"></div></div>
 <div class="st"><b data-i="sfx"></b><div class="vol" data-v="fx"></div></div>
 <div class="st"><b data-i="gfx"></b><div class="seg"><button data-q="2" data-i="gmax"></button><button data-q="1" data-i="glow"></button></div></div>
+<div class="st"><b data-i="tsz"></b><div class="seg"><button data-ts="0" data-i="tsS"></button><button data-ts="1" data-i="tsN"></button><button data-ts="2" data-i="tsL"></button></div></div>
 <button class="ln" data-go="lang"><span data-i="lang"></span><span class="lnm"></span></button>
-<button class="ln" data-go="rot"><span data-i="rot"></span><span aria-hidden="true">⟳</span></button>
+<div class="lrow"><button class="ln" data-go="rot"><span data-i="rot"></span><span aria-hidden="true">⟳</span></button><button class="ln" data-go="about"><span data-i="about"></span><span aria-hidden="true">›</span></button></div>
 <button class="go" data-go="hb" data-i="done"></button><p class="cp" data-i="rights"></p></div></section>
 <section id="lang" class="scr" hidden><div class="sheet"><h2 data-i="lang"></h2><div id="lgs"></div><button class="go" data-go="hb" data-i="done"></button></div></section>
 <section id="how" class="scr" hidden><div class="sheet"><h2 data-i="how"></h2><div id="kit"></div><dl id="hdl"></dl><button class="go" data-go="hb" data-i="done"></button></div></section>

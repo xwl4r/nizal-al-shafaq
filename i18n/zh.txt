@@ -175,3 +175,18 @@ WASD移动，J攻击，K跳跃，L手里剑，I查克拉，Shift防御，E支援
 破风
 双环之舞
 © 2026 Ayed Alharthi. 保留所有权利。
+触控按键
+小
+标准
+大
+关于与隐私
+鸣谢
+角色基于 pixiv Inc. 的 VRoid Studio 示例模型重新设计(CC0)。
+动作捕捉:CMU Graphics Lab Motion Capture Database(mocap.cs.cmu.edu)。
+字体:Rakkas 与 Changa,SIL Open Font License 1.1。
+隐私
+本游戏不收集任何个人数据。完全离线运行,没有账号、广告或统计分析。你的设置和记录只保存在本设备上。
+完整隐私政策
+已解锁影子配色!可在角色选择界面选用。
+普通配色
+影子配色

@@ -175,3 +175,18 @@ Rising Cyclone
 Wind Breaker
 Dance of Two Rings
 © 2026 Ayed Alharthi. All rights reserved.
+Touch controls
+Small
+Normal
+Large
+About & privacy
+Credits
+Characters restyled from the VRoid Studio sample models by pixiv Inc. (CC0).
+Motion capture: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu).
+Fonts: Rakkas and Changa, SIL Open Font License 1.1.
+Privacy
+This game collects no personal data. It plays fully offline, with no accounts, ads or analytics. Your settings and records stay on this device.
+Full privacy policy
+Shadow colours unlocked! Pick them on the fighter screen.
+Normal colours
+Shadow colours

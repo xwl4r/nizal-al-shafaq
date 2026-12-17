@@ -175,3 +175,18 @@ WASD 이동, J 공격, K 점프, L 수리검, I 차크라, Shift 방어, E 지�
 바람 가르기
 두 고리의 춤
 © 2026 Ayed Alharthi. 모든 권리 보유.
+터치 조작
+작게
+보통
+크게
+정보 및 개인정보
+제작 참여
+캐릭터는 pixiv Inc.의 VRoid Studio 샘플 모델을 바탕으로 새로 디자인했습니다(CC0).
+모션 캡처: CMU Graphics Lab Motion Capture Database(mocap.cs.cmu.edu).
+글꼴: Rakkas, Changa, SIL Open Font License 1.1.
+개인정보
+이 게임은 개인 데이터를 수집하지 않습니다. 완전히 오프라인으로 작동하며 계정, 광고, 분석이 없습니다. 설정과 기록은 이 기기에만 저장됩니다.
+개인정보처리방침 전문
+그림자 색상 해금! 파이터 선택 화면에서 고르세요.
+기본 색상
+그림자 색상

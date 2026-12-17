@@ -175,3 +175,18 @@ Steigender Zyklon
 Windbrecher
 Tanz der zwei Ringe
 © 2026 Ayed Alharthi. Alle Rechte vorbehalten.
+Touch-Steuerung
+Klein
+Normal
+Groß
+Info & Datenschutz
+Mitwirkende
+Figuren umgestaltet aus den Beispielmodellen von VRoid Studio von pixiv Inc. (CC0).
+Motion-Capture: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu).
+Schriften: Rakkas und Changa, SIL Open Font License 1.1.
+Datenschutz
+Dieses Spiel sammelt keine persönlichen Daten. Es läuft komplett offline, ohne Konten, Werbung oder Analysen. Deine Einstellungen und Rekorde bleiben auf diesem Gerät.
+Vollständige Datenschutzerklärung
+Schattenfarben freigeschaltet! Wähle sie im Kämpfer-Bildschirm.
+Normale Farben
+Schattenfarben
