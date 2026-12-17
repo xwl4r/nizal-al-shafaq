@@ -24,8 +24,9 @@ Do it in this order, and show him one finished fighter before doing the rest:
 ## Setup
 - Python 3 and Node. `python build.py` joins the parts into `index.html`. Open it through a local server: `python -m http.server`.
 - Use Git from the first minute and commit before each change.
-- Test scripts (`t.py`, `sim.py`, `flow.py`, `land.py`, `lang_t.py`) use Playwright and write to `/tmp`. On Windows use WSL, or change those paths first. Importing `t.py` writes a test page that exposes `window.T`.
-- `pack.py` has a hard-coded path to esbuild. Point it to a local install.
+- `npm install` once (esbuild), then `python build.py dist` writes the shipped bundle to `dist/`: `index.html`, minified `game.js`, `lang.js`, `bodies.js`, `fonts/`, `img/`. Nothing else goes in: never `tools/`, `models/`, `*.md` or `.claude/`.
+- Test and helper scripts live in `tools/` and run from anywhere (`python tools/sim.py`). They use Playwright; `tools/pw.py` writes `tmp/test.html` (the page plus a `window.T` hook) and finds Chromium (set `CHROMIUM` if it can't). Output goes to `tmp/`.
+- The game runs offline: fonts are self-hosted in `fonts/`, portraits are pre-rendered in `img/` (`python tools/portraits.py` after a model change).
 
 ## Files
 | File | Contents |
@@ -33,15 +34,17 @@ Do it in this order, and show him one finished fighter before doing the rest:
 | `head.html` | page shell, CSS, menus, HUD, settings |
 | `0_i18n.js`, `i18n/*.txt`, `i18n/gen.py` | strings. One line per key, same order as `keys.txt`. `python i18n/gen.py` writes `lang.js` |
 | `1_engine.js` | WebGL helpers, shaders (`PM` characters and world, `PS` sky, `PG` ground, `PC` composite), mesh builder, particles |
-| `2_models.js` | roster `CH`, face textures `faceTex`, `rig()`, `buildFighter()` (heads and hair are built here), arenas `AR` |
+| `2_models.js` | roster `CH`, `rig()` (joints from the real model), `buildFighter()` (ponytail, weapons, props), arenas `AR` |
 | `3_game.js` | poses `PO`, fighter class `Fi`, hits, projectiles, AI |
 | `3a_moves.js` | moves `MV`, combo lists `KIT` |
 | `3b_sys.js` | assist, jutsu clash, awakening |
 | `4a_render.js` | render targets, shadows, bloom, `world()`, `render()` |
 | `4_main.js` | audio, ultimate cutscenes, camera, match flow, input, UI |
-| `bodies.js` | generated body meshes, from `sculpt/` |
-| `pack.py` | minified, scrambled build locked to itch.io (`web`) or the APK (`apk`) |
-| `apk/` | hand-written APK builder, no Android SDK |
+| `bodies.js` | real model meshes and texture atlases, written by `models/conv.py` |
+| `build.py` | joins the parts into `index.html`; `python build.py dist` also writes the release bundle `dist/` |
+| `fonts/`, `img/` | Rakkas and Changa (woff2, OFL), pre-rendered portraits |
+| `android/` | Android app: Kotlin WebView, Gradle, AAB for Google Play |
+| `tools/` | tests and helpers: `sim`, `flow`, `land`, `lang_t`, `look`, `t`, `d2`, `p4_check`, `inset_check`, `dist_check`, `portraits`, `icon` |
 
 ## Skeleton and mesh format
 - Metres, y up, fighter faces +z, +x is the fighter's LEFT.
@@ -61,7 +64,6 @@ Budget: about 25k triangles and one 2048 atlas per fighter, 60 fps target on a m
 
 ## Before you say it is done
 - Look at renders yourself: every fighter, front, side and back, in idle, punch, kick, hurt, in all 4 arenas, plus the portraits and ultimate close-ups.
-- `sim.py` must report `bad 0` (60 AI matches). Run `flow.py` for all modes.
+- `tools/sim.py` must report `bad 0` (60 AI matches). Run `tools/flow.py` for all modes, `tools/p4_check.py`, and `tools/dist_check.py` (offline bundle).
 - No console errors.
-- Android release: the owner puts `key.pem` in `apk/` himself, then `python pack.py apk`, `python apk/make.py 3` (3 = next versionCode, raise it every release), `python apk/check.py`. Remove the key afterwards. Package `com.nizal.shafaq`.
-- Google Play would additionally need targetSdk 36 and an AAB.
+- Android release (Google Play): `cd android && ./gradlew bundleRelease` (needs JDK 17+ and the Android SDK; it runs `python build.py dist` first) writes `android/app/build/outputs/bundle/release/app-release.aab`. Signing comes from `android/keystore.properties` (gitignored), which only the owner creates from his own key. Without it the bundle is unsigned. Raise `versionCode` in `android/app/build.gradle.kts` every release. Package `com.nizal.shafaq`, compileSdk/targetSdk 36, minSdk 24, no INTERNET permission. `tools/inset_check.py` checks the notch layout and the back button.

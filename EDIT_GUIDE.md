@@ -27,7 +27,7 @@
 
 ## لو تبي تعدّل بيدك
 
-تحتاج Python 3، و Node للاختبارات و`pack.py`.
+تحتاج Python 3، و Node (مرة وحدة: `npm install`). الاختبارات كلها بمجلد `tools/`.
 
 ```
 python build.py
@@ -47,7 +47,8 @@ python -m http.server 8000
 | `3b_sys.js` | المساند، تصادم الجتسو، الصحوة |
 | `4_main.js` | الصوت، المشاهد النهائية، الكاميرا، الأزرار |
 | `models/` | أدوات تحويل الموديلات والموشن كابتشر |
-| `apk/` | بناء تطبيق الأندرويد |
+| `android/` | تطبيق الأندرويد (Gradle) لقوقل بلاي |
+| `tools/` | الاختبارات وأدوات الصور والأيقونة |
 
 التفاصيل الكاملة بـ `AGENTS.md`.
 
@@ -62,16 +63,16 @@ python -m http.server 8000
 
 ## قبل ما تعتمد أي تعديل
 
-- `python sim.py` لازم يطلع `bad 0`.
-- `python flow.py` يجرب كل الأطوار.
+- `python tools/sim.py` لازم يطلع `bad 0`.
+- `python tools/flow.py` يجرب كل الأطوار.
+- `python tools/p4_check.py` و`python tools/dist_check.py` لازم يطلعون بدون أخطاء.
 - شوف اللعبة بعينك: كل مقاتل، كل حلبة، وما فيه أخطاء بالـ console.
 
-## إصدار جديد للجوال (APK)
+## إصدار جديد لقوقل بلاي (AAB)
 
-1. حط `key.pem` بمجلد `apk/` بيدك.
-2. `python pack.py apk` (أول مرة: عدّل مسار esbuild داخل `pack.py` على جهازك.)
-3. `python apk/make.py 3`: الرقم لازم يكون أكبر من رقم آخر إصدار نزّلته، وزِده واحد كل مرة.
-4. `python apk/check.py`
-5. احذف `key.pem` من المجلد.
+1. زِد `versionCode` بـ `android/app/build.gradle.kts` واحد عن آخر إصدار.
+2. ملف `android/keystore.properties` (تسويه أنت مرة وحدة، وما يدخل git) فيه `storeFile` و`storePassword` و`keyAlias` و`keyPassword`.
+3. `cd android` ثم `./gradlew bundleRelease` (يبني `dist/` لحاله أول).
+4. الملف يطلع هنا: `android/app/build/outputs/bundle/release/app-release.aab` وترفعه على Play Console.
 
 الحزمة `com.nizal.shafaq`، ولازم تتوقّع بنفس المفتاح دايم، وإلا الجوالات ما تقبل التحديث.
