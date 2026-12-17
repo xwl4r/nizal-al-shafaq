@@ -1,3 +1,17 @@
+# وين وقفنا (اقرأه أول)
+- `main` على GitHub فيه كاسر الشفق كاملة (مدموج من فرع `duskbreaker`). النسخة القديمة نزال الشفق باقية بالسجل عند الـcommit `36e2a65`.
+- ملف `audio` اللي انرفع من موقع GitHub (فيه سطرين menu وbattle) انشال، ومكانه مجلد `audio/` فيه المقطوعات الأربع.
+- نسخة تجربة APK انرسلت لعايض (`com.duskbreaker.game.test`). ما انفحصت على جوال حقيقي للحين.
+
+## الباقي (بالترتيب)
+1. **المستودع `xwl4r/nizal-al-shafaq` عام (Public) ولازم يرجع خاص.** الجلسة السحابية ممنوعة تغيّر إعدادات المستودع. من جهازه:
+   `gh repo edit xwl4r/nizal-al-shafaq --visibility private --accept-visibility-change-consequences`
+   وبعدها `gh repo list xwl4r --visibility public` ويخلي أي مشروع يطلع خاص بنفس الأمر. يحتاج `gh` (`winget install GitHub.cli`) و`gh auth login`.
+2. **التوقيع:** المفتاح عنده هو بس. لا تطلبه بالمحادثة ولا ترفعه ولا تسوي مفتاح جديد لنفس الحزمة. يحطه في `android/local.properties` (`signing.storeFile` و`signing.storePassword` و`signing.keyAlias` و`signing.keyPassword`) أو بمتغيرات البيئة `SIGNING_*`، وبعدها `cd android && ./gradlew bundleRelease` (يحتاج JDK 17 وAndroid SDK).
+3. **Google Play:** الحزمة الجديدة `com.duskbreaker.game` تعني صفحة جديدة في المتجر، وما تحدّث التطبيق القديم `com.nizal.shafaq`. لو يبي يحدّث القديم يرجع اسم الحزمة ويوقّع بنفس مفتاحه. لو صفحة جديدة، يسوي مفتاح رفع جديد بنفسه بـ`keytool` ويحفظه عنده.
+4. `PRIVACY_URL` (رابط سياسة الخصوصية)، ورفع `versionCode` في `android/app/build.gradle.kts` مع كل إصدار.
+5. يجرب الـAPK على جواله ويقول وش يبي يتعدل.
+
 # آخر تحديث: كاسر الشفق (Duskbreaker)، فرع `duskbreaker`، ديسمبر 2026
 
 ## الاسم والهوية
