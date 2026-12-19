@@ -41,14 +41,15 @@ Do it in this order, and show him one finished fighter before doing the rest:
 | `3a_moves.js` | moves `MV`, combo lists `KIT` |
 | `3b_sys.js` | assist, jutsu clash, awakening |
 | `4a_render.js` | render targets, shadows, bloom, `world()`, `render()` |
-| `4_main.js` | audio (SFX, music manager `BGM` with the synth `music()` as fallback), ultimate cutscenes, camera, match flow, input, UI, lost-context recovery |
+| `4_main.js` | audio (SFX, music manager `BGM` with the synth `music()` as fallback), camera, match flow, input (touch, keyboard, gamepad), UI, lost-context recovery |
+| `4c_ult.js` | the seven ultimates (`ULT`, one scripted list of shots per fighter), `startCine`, `cineStep`, `ultSkip`; joined into `4_main.js` at `//ULT` |
 | `4b_meta.js` | progression (XP, rank, Dusk Shards), palettes, missions, profile, survival upgrade cards, tournament bracket, Eclipse phase 2, first-time hints; ends with the start-up line |
 | `bodies.js` | real model meshes and texture atlases, written by `models/conv.py` |
 | `build.py` | joins the parts into `index.html`; `python build.py dist` also writes the release bundle `dist/` |
 | `fonts/`, `img/` | Rakkas and Changa (woff2, OFL), pre-rendered portraits, `emblem.svg` |
 | `audio/` | music loops `menu`, `battle1`, `battle2`, `boss` (mp3), rendered by `tools/music.py` |
 | `android/` | Android app: Kotlin WebView, Gradle, AAB for Google Play |
-| `tools/` | tests and helpers: `sim`, `flow`, `land`, `lang_t`, `look`, `t`, `d2`, `p4_check`, `inset_check`, `dist_check`, `feel_check` (game feel, HUD, menus, training lab), `ui_shots` (menu and HUD screenshots, `UI_LANG=ar` for another language), `portraits`, `emblem` (icons), `music` (needs numpy, scipy, ffmpeg) |
+| `tools/` | tests and helpers: `sim`, `flow`, `land`, `lang_t`, `look`, `t`, `d2`, `p4_check`, `inset_check`, `dist_check`, `feel_check` (game feel, HUD, menus, training lab), `move_check` (ninja move, dash, buffer, wall splat, switch), `ult_shots` (a frame per ultimate shot, damage, clean end, skip on replay), `pad_check` (simulated gamepad on every screen), `move_shots` (fight-moment screenshots), `ui_shots` (menu and HUD screenshots, `UI_LANG=ar` for another language), `portraits`, `emblem` (icons), `music` (needs numpy, scipy, ffmpeg) |
 
 ## Systems to keep working
 - Graphics tiers `S.q`: 2 Max (DPR 2.5, MSAA 4x, HDR targets, half-res lake reflection, full grass, 7 ghosts), 1 Balanced, the phone default (DPR 1.5, no MSAA or HDR, quarter-res reflection, half grass, 2 ghosts), 0 Low (DPR 1.2, flat reflection colour, no grass, no ghosts).
@@ -56,6 +57,8 @@ Do it in this order, and show him one finished fighter before doing the rest:
 - Lost WebGL context: the page pauses, shows `rgfx`, and on `webglcontextrestored` runs every function in `GLR` to re-create GPU objects in place. Create programs with `prog()` and meshes with `MB.build()`, which register themselves; anything else made with `gl.create*` at load time needs its own `GLR.push(rebuild)`.
 - Music: `BGM` plays `audio/*.mp3` through Web Audio (exact loops, 1.2 s crossfades, ducking under ultimates, clashes, KO and pause). From `file://`, or when a file fails, it uses the synth `music()`.
 - Saves stay in localStorage `shafaq` (kept from the first release so old progress loads).
+- Ultimates: each entry of `ULT` in `4c_ult.js` is `{D,H,K,s:[[start,enter,step],...],fx}`: D length, H the hit (damage, KO, mash bonus), K the shot the skip button jumps to. `S.us` lists the ultimates already seen; the skip button only shows on a replay. Sky tint goes through `G.sky` (the `uSky` uniform), cleared at the end and on every match start.
+- Gamepad (standard mapping): in a fight A jump, B throw, X attack, Y chakra, LB assist, RB guard (RB + LB leader switch), LT jutsu, RT ultimate, Start pause or skip. In menus the stick or d-pad moves the focus (`navMove`), A presses, B goes back. While a pad is used `#app.gp` hides the touch controls; a touch shows them again. Give a screen's main button `data-f` so it gets the first focus.
 
 ## Skeleton and mesh format
 - Metres, y up, fighter faces +z, +x is the fighter's LEFT.
@@ -75,6 +78,6 @@ Budget: about 25k triangles and one 2048 atlas per fighter, 60 fps target on a m
 
 ## Before you say it is done
 - Look at renders yourself: every fighter, front, side and back, in idle, punch, kick, hurt, in all 4 arenas, plus the portraits and ultimate close-ups.
-- `tools/sim.py` must report `bad 0` (60 AI matches). Run `tools/flow.py` for all modes, `tools/p4_check.py`, and `tools/dist_check.py` (offline bundle).
+- `tools/sim.py` must report `bad 0` (60 AI matches). Run `tools/flow.py` for all modes, `tools/p4_check.py`, `tools/dist_check.py` (offline bundle), `tools/feel_check.py`, `tools/move_check.py`, `tools/ult_shots.py`, `tools/pad_check.py` and `tools/inset_check.py`.
 - No console errors.
 - Android release (Google Play): `cd android && ./gradlew bundleRelease` (needs JDK 17+ and the Android SDK; it runs `python build.py dist` first) writes `android/app/build/outputs/bundle/release/app-release.aab`. Signing comes only from environment variables `SIGNING_STORE_FILE`, `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASSWORD`, or the same values as `signing.storeFile` etc. in `android/local.properties` (gitignored), which only the owner sets on his machine. Without them the bundle is unsigned. Raise `versionCode` in `android/app/build.gradle.kts` every release. Package `com.duskbreaker.game`, compileSdk/targetSdk 36, minSdk 24, no INTERNET permission; assets are served by `WebViewAssetLoader` on https://appassets.androidplatform.net, file access is off, WebView debugging only in the debug (`.test`) build. `./gradlew assembleDebug` makes the side-by-side test app. `tools/inset_check.py` checks the notch layout and the back button.

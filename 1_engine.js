@@ -113,7 +113,7 @@ void main(){vec2 p=w.xz;float R=length(p),d=distance(w,uCam),n=fb(p*.6);vec3 c;f
  if(uPool.w>0.){float q=distance(p,uPool.xy)/uPool.z;c=mix(c,c*.35+uPoolC*(.75+.35*fb(p*1.7+uT)),smoothstep(1.,.5,q+.25*(fb(p*2.)-.5))*uPool.w);}
  c=rings(c,p);float fg=1.-exp(-pow(d*uFogD,2.));c=mix(c,uFog,fg);c=mix(c,c*(uCol*.5+.12),uDark);o=vec4(c,0.);}`);
 const PP=prog(`uniform mat4 VP;uniform vec3 X,Y;layout(location=0)in vec2 q;layout(location=1)in vec4 a;layout(location=2)in vec4 c;layout(location=3)in vec4 s;out vec2 u;out vec4 vc;out float ty;out float sd;
-void main(){u=q;vc=c;ty=s.y;sd=s.w;float C=cos(s.x),S=sin(s.x);vec2 k=q*a.w*vec2(1.,s.z);vec2 r=vec2(k.x*C-k.y*S,k.x*S+k.y*C);vec3 w=s.y>5.5&&s.y<6.5?a.xyz+vec3(r.x,0.,r.y):a.xyz+X*r.x+Y*r.y;gl_Position=VP*vec4(w,1.);}`,
+void main(){u=q;vc=c;ty=s.y;sd=s.w;float C=cos(s.x),S=sin(s.x);vec2 k=q*a.w*vec2(1.,s.z);vec2 r=vec2(k.x*C-k.y*S,k.x*S+k.y*C);vec3 w=s.y>5.5&&s.y<6.5?a.xyz+vec3(r.x,0.,r.y):a.xyz+X*r.x+Y*r.y;gl_Position=VP*vec4(w,1.);vc.a*=clamp((gl_Position.w-.6-min(a.w,2.)*.9)/1.4,0.,1.);}`,
 `in vec2 u;in vec4 vc;in float ty;in float sd;out vec4 o;void main(){float r=length(u);float a;vec3 c=vc.rgb;float add=0.;int t=int(ty+.5);
  if(t==8){float g=atan(u.y,u.x),e=.5+.22*sin(g*2.+sd*6.)+.2*abs(sin(g*3.5+sd*17.))+.1*sin(g*9.+sd*31.);a=step(r,e);a*=step(.34+.2*sin(sd*40.),length(u-vec2(.5*cos(sd*50.),.5*sin(sd*50.))));c*=u.y>.05?1.:.86;}
  else if(t==9){float w=.035*(1.-abs(u.x))+.0,z=.03*(1.-abs(u.y)*1.9);a=max(step(abs(u.y),w*(1.+2.5*exp(-abs(u.x)*9.))),step(abs(u.x),z*(1.+2.*exp(-abs(u.y)*9.)))*step(abs(u.y),.52));a=max(a,step(r,.1));add=.35;}

@@ -24,7 +24,7 @@ with sync_playwright() as p:
         if E("return T.G.f[0].st==='hit'"):break
     shot(pg,'w4');tap('gd');E('T.run(.1)');tk('sub')
     E("T.run(1);T.G.f[0].scd=0;T.press('sp');T.run(.8)");shot(pg,'w5');tk('sup');E('T.run(4)')
-    E("T.G.f[0].ck=100;T.G.f[0].st='idle';T.G.f[0].p=[0,0,-2];T.G.f[1].p=[0,0,1]");tap('ck');tap('ck');tap('at');E('T.run(1.9);for(let i=0;i<9;i++)T.press("at")');shot(pg,'w6');E('T.run(5)');tk('ult')
+    E("T.G.f[0].ck=100;T.G.f[0].st='idle';T.G.f[0].p=[0,0,-2];T.G.f[1].p=[0,0,1]");tap('ck');tap('ck');tap('at');E('T.run(1.9);for(let i=0;i<9;i++)T.press("at")');shot(pg,'w6');E('T.run(1);for(let i=0;i<900&&T.G.cine;i++)T.step(1/60);T.run(.5)');tk('ult')
     pg.tap('#pz');shot(pg,'w7');pg.tap('#pause [data-go=how]');shot(pg,'w8');pg.tap('#how .go');pg.tap('#pause [data-go=menu]');E('T.run(.3)')
     win="T.G.intro=.001;T.run(.2);for(let k=0;k<3&&document.querySelector('#end').hidden;k++){T.G.f[1].hp=5;T.G.f[1].inv=0;T.G.f[1].set('idle');T.G.f[0].strike(T.G.f[1],{dm:99,ty:'blow'});T.run(7)}"
     pg.tap('#m-t');E('T.run(.4)');pg.tap('#pk .go')
@@ -49,7 +49,7 @@ with sync_playwright() as p:
     r=pg.evaluate("()=>{const r=document.querySelector('#b-at').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}");pg.touchscreen.tap(*r);E('T.run(.1)');print('pad',E("return T.G.f[0].st"))
     E("T.S.ctl=0;T.applyCtl();T.goMenu();T.S.kind='train';T.startFight(2,0,1);T.run(.3);T.G.task=4;T.G.f[0].p=[0,0,-2];T.G.f[1].p=[0,0,1]");tap('th');E('T.run(1)');tk('simple dash')
     E("T.G.task=6;T.G.f[0].ck=100;T.G.f[0].set('idle');T.G.f[0].p=[0,0,-3];T.G.f[1].p=[0,0,2];T.run(.2)");tap('ju');E('T.run(1.8)');tk('simple jutsu')
-    E("T.G.task=9;T.G.f[0].ck=100;T.G.f[0].set('idle');T.G.f[1].set('idle');T.G.f[0].p=[0,0,-2];T.G.f[1].p=[0,0,1];T.run(.2)");tap('ul');E('T.run(1.9)');shot(pg,'w14');E('T.run(5)');tk('simple ult')
+    E("T.G.task=9;T.G.f[0].ck=100;T.G.f[0].set('idle');T.G.f[1].set('idle');T.G.f[0].p=[0,0,-2];T.G.f[1].p=[0,0,1];T.run(.2)");tap('ul');E('T.run(1.9)');shot(pg,'w14');E('T.run(1);for(let i=0;i<900&&T.G.cine;i++)T.step(1/60);T.run(.5)');tk('simple ult')
     E("T.goMenu();T.S.kind='quick';T.startFight(3,1,1);T.run(2.4)");shot(pg,'w15');E('T.run(1.4)');shot(pg,'w16');E('T.S.ctl=1;T.applyCtl()')
     b.close()
 grid([f'w{i}' for i in range(20)],'tmp/g.png',5,390,760)
