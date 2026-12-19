@@ -73,7 +73,7 @@ void main(){if(uMode==5){o=vec4(1.);return;}
  float r=1.-max(dot(N,Q),0.);k+=uRim*.6*smoothstep(.66,.74,r)*(.15+.85*s);
  k=mix(k,uFog,fg);o=vec4(mix(k,vec3(1.),uFlash),uMask);}`);
 const PS=prog(`out vec2 q;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;q=p;gl_Position=vec4(p,.9999,1.);}`,
-`in vec2 q;out vec4 o;uniform vec3 X,Y,Z,uTop,uMid,uHor,uSun,uSunC,uCol;uniform vec4 uLens;uniform float uT,uKind,uCine,uDark,uFlip,uFlk;${NOISE}
+`in vec2 q;out vec4 o;uniform vec3 X,Y,Z,uTop,uMid,uHor,uSun,uSunC,uCol;uniform vec4 uLens,uSky;uniform float uT,uKind,uCine,uDark,uFlip,uFlk;${NOISE}
 void main(){vec3 r=normalize(X*(q.x+uLens.z)*uLens.x+Y*(q.y+uLens.w)*uLens.y-Z);r.y*=uFlip;
  if(uCine>0.){vec2 p=vec2(q.x*uLens.x/uLens.y,q.y);float a=atan(p.y,p.x),R=length(p);float n=h1(vec2(floor(a*38.),floor(uT*18.))),m=h1(vec2(floor(a*90.)+9.,floor(uT*18.)));
   vec3 c=mix(uCol*.22,uCol*.75,smoothstep(1.6,.1,R));c=mix(c,uCol*1.15+.12,step(.72,n)*smoothstep(.35,1.1,R));c=mix(c,vec3(1.35),step(.93,m)*smoothstep(.55,1.2,R));o=vec4(c,1.);return;}
@@ -85,7 +85,7 @@ void main(){vec3 r=normalize(X*(q.x+uLens.z)*uLens.x+Y*(q.y+uLens.w)*uLens.y-Z);
   vec2 g=vec2(atan(r.x,r.z)*26.,r.y*30.);float st=h1(floor(g));vec2 f=fract(g)-.5;c+=step(.88,st)*smoothstep(.15,.02,length(f))*(.5+.5*sin(uT*2.+st*90.))*smoothstep(.05,.3,y)*(1.-m);}
  c*=.86+.26*fb(vec2(atan(r.x,r.z)*5.,y*9.));
  if(y>.02){vec2 p=r.xz/(y+.22)*1.5+vec2(uT*.012,0.);p=vec2(p.x*.7,p.y*1.5);float n=fb(p*1.15)+(vn(p*9.)-.5)*.1;float k=smoothstep(.44,.6,n),e=smoothstep(.54,.72,n);vec3 cl=uKind<.5?mix(vec3(.42,.27,.36),vec3(.93,.62,.46),e):uKind>2.5?mix(vec3(.10,.11,.24),vec3(.24,.22,.42),e):uKind<1.5?mix(vec3(.1,.17,.27),vec3(.14,.23,.34),e):mix(vec3(.6,.69,.78),vec3(.9,.93,.95),e);c=mix(c,cl,k*smoothstep(.03,.2,y)*(uKind<.5?.75:.8));}
- c=mix(c,uCol*.1,uDark);c+=uFlk*vec3(.75,.7,1.)*(.35+.65*fb(r.xz*3.));o=vec4(c,0.);}`);
+ c=mix(c,uSky.rgb*(.7+.6*fb(vec2(atan(r.x,r.z)*4.+uT*.5,y*6.-uT*.3))),uSky.a);c=mix(c,uCol*.1,uDark);c+=uFlk*vec3(.75,.7,1.)*(.35+.65*fb(r.xz*3.));o=vec4(c,0.);}`);
 const PG=prog(`uniform mat4 VP;layout(location=0)in vec2 p;out vec3 w;void main(){w=vec3(p.x,0.,p.y);gl_Position=VP*vec4(w,1.);}`,
 `in vec3 w;out vec4 o;uniform vec3 uCam,uFog,uCol;uniform float uFogD,uKind,uDark,uT;uniform vec4 uPool;uniform vec3 uPoolC,uSun,uSunC,uSh;uniform vec4 uDec[14];uniform sampler2D uRf;uniform vec2 uRes;uniform vec4 uRg[2];uniform vec3 uRgC[2];${NOISE}${SHD}
 float star(vec2 p,float r){vec2 a=abs(p);float s1=max(a.x,a.y);vec2 q=vec2(p.x+p.y,p.x-p.y)*.7071;a=abs(q);return min(s1,max(a.x,a.y))-r;}

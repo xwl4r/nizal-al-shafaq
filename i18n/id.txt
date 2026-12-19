@@ -253,7 +253,7 @@ Terbuka di Lv {0}
 Menangi turnamen untuk membuka
 Bayangan Senja
 Elang Bayangan
-Terjangan Gerhana
+Gerhana Total
 Bos terakhir turnamen. Kembaran gelap Kael: nyawa lebih banyak, pukulan lebih keras, dan elang dari bayangan.
 Pilih peningkatan
 Napas Dalam

@@ -253,7 +253,7 @@ Débloqué au Niv. {0}
 Gagne le tournoi pour le débloquer
 Ombre du Crépuscule
 Faucon des Ombres
-Plongeon d’Éclipse
+Éclipse Totale
 Le boss final du tournoi. Un jumeau sombre de Kael : plus de vie, des coups plus durs et un faucon d’ombre.
 Choisis une amélioration
 Souffle Profond

@@ -253,7 +253,7 @@ Se desbloquea en Nv {0}
 Gana el torneo para desbloquearlo
 Sombra del Crepúsculo
 Halcón de Sombra
-Picado de Eclipse
+Eclipse Total
 El jefe final del torneo. Un gemelo oscuro de Kael: más vida, golpes más duros y un halcón de sombra.
 Elige una mejora
 Respiración Profunda

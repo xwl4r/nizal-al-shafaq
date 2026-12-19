@@ -253,7 +253,7 @@ Unlocks at Lv {0}
 Win the tournament to unlock
 Shadow of the Dusk
 Shadow Falcon
-Eclipse Dive
+Total Eclipse
 The tournament’s final boss. A dark twin of Kael: more health, harder hits and a falcon made of shadow.
 Choose an upgrade
 Deep Breath

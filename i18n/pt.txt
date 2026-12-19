@@ -253,7 +253,7 @@ Desbloqueia no Nv {0}
 Vença o torneio para desbloquear
 Sombra do Crepúsculo
 Falcão de Sombra
-Mergulho de Eclipse
+Eclipse Total
 O chefe final do torneio. Um gêmeo sombrio de Kael: mais vida, golpes mais fortes e um falcão de sombra.
 Escolha uma melhoria
 Respiração Profunda

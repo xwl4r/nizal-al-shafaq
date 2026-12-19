@@ -253,7 +253,7 @@ Si sblocca al Liv. {0}
 Vinci il torneo per sbloccarlo
 Ombra del Crepuscolo
 Falco d’Ombra
-Picchiata di Eclisse
+Eclissi Totale
 Il boss finale del torneo. Un gemello oscuro di Kael: più vita, colpi più duri e un falco d’ombra.
 Scegli un potenziamento
 Respiro Profondo

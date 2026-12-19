@@ -84,6 +84,8 @@ const FXM={};
  for(let i=0;i<5;i++)m.spike([0,0,-.35],[(i-2)*.16,0,-1.0+Math.abs(i-2)*.05],[0,0,0],.1,i%2?f1:f2,5,.2)}FXM.falcon=m.build();
  // flame petal
  m=new MB;m.sheet(6,10,(u,v)=>{const w=Math.sin(Math.min(1,v*1.02)*3.05)**.75*.42;return[(u-.5)*2*w,v*1.9,.5*Math.sin(v*2.4)-(Math.abs(u-.5)*2)**2*-.16]},.02,p=>p[1]<.5?[.9,.9,.9]:p[1]<1.2?[.45,.45,.45]:[.1,.1,.1]);FXM.petal=m.build();
+ // thin ring, radius 1 in the xz plane: shockwaves, the fire ring, coronas
+ m=new MB;m.tube(Array.from({length:49},(_,i)=>[Math.cos(i/48*TAU),0,Math.sin(i/48*TAU)]),Array(49).fill(.05),6,[.25,.25,.25]);FXM.ring=m.build();
 }
 // ---------- arenas ----------
 const AR=[

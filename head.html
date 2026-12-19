@@ -121,11 +121,11 @@ h1,h2,.big{font-family:var(--fd);font-weight:var(--fw);margin:0;line-height:1.05
 </div>
 <style>
 #clash{position:absolute;left:var(--sl);right:var(--sr);bottom:30%;z-index:6;text-align:center;pointer-events:none;direction:ltr}#clash b{display:inline-block;font:var(--fw) 44px/1.1 var(--fd);direction:var(--dir);text-shadow:0 4px 0 var(--ver),0 8px 0 var(--ink)}#clash b.pp{animation:pp .12s ease-out}#clash div{height:26px;margin:14px 20px 0;background:var(--b);transform:skewX(-18deg);border:3px solid var(--ink);position:relative;overflow:hidden}#clash i{position:absolute;inset:0 auto 0 0;width:50%;background:var(--a);border-right:5px solid #fff}
-#mash{position:absolute;left:0;right:0;bottom:12%;z-index:6;text-align:center;pointer-events:none;font-weight:800;font-size:19px;text-shadow:0 2px 0 var(--ink),0 0 8px var(--ink)}#mash b{font:var(--fw) 40px/1 var(--fd);color:var(--gold);margin:0 10px;direction:ltr;display:inline-block}
+#skip{position:absolute;bottom:1.6%;inset-inline-end:max(16px,env(safe-area-inset-right));z-index:7;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(10,8,20,.55);color:#fff;font-weight:800;font-size:14px;letter-spacing:.04em;pointer-events:auto}#skip i{font-style:normal;opacity:.8}#skip:active{transform:scale(.95)}#mash{position:absolute;left:0;right:0;bottom:12%;z-index:6;text-align:center;pointer-events:none;font-weight:800;font-size:19px;text-shadow:0 2px 0 var(--ink),0 0 8px var(--ink)}#mash b{font:var(--fw) 40px/1 var(--fd);color:var(--gold);margin:0 10px;direction:ltr;display:inline-block}
 .inclash #hud>#cb,.inclash #joy,.inclash #btns button:not(#b-at){opacity:0}.inclash #b-at{transform:scale(1.25);transform-origin:100% 100%}.cine #pad{opacity:0!important;pointer-events:auto!important}.cine #btns button{pointer-events:auto}
 .rk b{color:var(--el)!important}.land #clash{bottom:22%}
 </style>
-<div id="clash" hidden><b data-i="clash"></b><div><i></i></div></div><div id="mash" hidden><span data-i="mash"></span><b>0%</b></div>
+<div id="clash" hidden><b data-i="clash"></b><div><i></i></div></div><div id="mash" hidden><span data-i="mash"></span><b>0%</b></div><button id="skip" hidden><span data-i="skp"></span> <i>&#9656;&#9656;</i></button>
 <div id="call" hidden></div><div id="ban" hidden><i></i><b></b></div>
 <style>
 #pad{position:absolute;top:var(--st);right:var(--sr);bottom:var(--sb);left:var(--sl);z-index:3;pointer-events:none;direction:ltr}

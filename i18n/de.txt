@@ -253,7 +253,7 @@ Ab Stufe {0}
 Gewinne das Turnier zum Freischalten
 Schatten der Dämmerung
 Schattenfalke
-Eclipse-Sturz
+Totale Finsternis
 Der Endgegner des Turniers. Ein dunkler Zwilling von Kael: mehr Leben, härtere Treffer und ein Falke aus Schatten.
 Wähle eine Verbesserung
 Tiefer Atem

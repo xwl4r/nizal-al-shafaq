@@ -253,7 +253,7 @@ Açılış: Sv {0}
 Açmak için turnuvayı kazan
 Alacakaranlığın Gölgesi
 Gölge Şahini
-Tutulma Dalışı
+Tam Tutulma
 Turnuvanın son patronu. Karanlık bir Kael kopyası: daha çok can, daha sert vuruşlar ve gölgeden bir şahin.
 Bir güçlendirme seç
 Derin Nefes
