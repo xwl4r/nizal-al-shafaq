@@ -301,3 +301,12 @@ Garde auto
 Attaque
 Exercice permut.
 Replacer
+Relais
+Contre le mur !
+Passer
+Pas ninja
+Saute avec le stick sur le côté ou en arrière : un bond rapide autour de l’adversaire ou un salto arrière. Les projectiles te traversent.
+Annulation par ruée
+Quand un coup touche, Ruée coupe l’attaque et fonce sur l’adversaire. S’il est en l’air ou projeté, elle enchaîne aussitôt un combo aérien.
+Relais de chef
+Maintiens Garde et touche Soutien : ton partenaire prend la main et fonce, même en plein combo.

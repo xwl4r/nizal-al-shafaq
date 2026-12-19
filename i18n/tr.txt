@@ -301,3 +301,12 @@ Oto savunma
 Saldır
 Değiş alıştırması
 Sıfırla
+Değiştir
+Duvara yapıştı!
+Geç
+Ninja adımı
+Çubuk yandayken ya da geriyken zıpla: rakibin etrafında hızlı bir sıçrayış ya da geriye takla. Mermiler içinden geçer.
+Atılarak iptal
+Vuruş isabet edince Atıl saldırıyı keser ve rakibe uçar. Rakip havadaysa ya da savrulduysa doğrudan hava kombosuna geçer.
+Lider değişimi
+Savunmayı basılı tut ve Desteğe dokun: ortağın devralır ve atılır, kombonun ortasında bile.

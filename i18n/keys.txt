@@ -6,3 +6,4 @@ nr0 nr1 nr2 nr3 nr4 nr5 lv xpn gxp sdn gsd lvup prof mis mdone wins m0 m1 m2 m3 
 cd5 cd5d cd6 cd6d cd7 cd7d cd8 cd8d cd9 cd9d
 grb rcv
 shp ssp spw sy0 sy1 sy2 sy3 sy4 flw ulko dmy dm0 dm1 dm2 dm3 rpos
+lsw wsp skp h_nm h_nmd h_dc h_dcd h_ls h_lsd

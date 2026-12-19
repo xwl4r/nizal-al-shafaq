@@ -301,3 +301,12 @@ Tahan otomatis
 Serang
 Latihan tukar
 Atur ulang
+Ganti
+Hantam dinding!
+Lewati
+Langkah ninja
+Lompat dengan stik ke samping atau belakang: lompatan cepat mengitari lawan atau salto ke belakang. Proyektil menembus dirimu.
+Batal dengan melesat
+Saat serangan kena, Melesat memotong serangan dan terbang ke lawan. Jika lawan melayang atau terpental, langsung jadi kombo udara.
+Ganti pemimpin
+Tahan Tahan lalu ketuk Bantuan: rekanmu mengambil alih dan melesat masuk, bahkan di tengah kombo.

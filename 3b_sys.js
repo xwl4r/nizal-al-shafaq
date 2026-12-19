@@ -12,6 +12,15 @@ Fi.prototype.supThink=function(dt){const o=this.foe,K=this.kit;this.sT+=dt;this.
  else if(this.ph2===1&&this.kind==='a'&&this.dist()<3.4){this.ph2=2;this.step=0;this.n=0;this.dk='n';this.yaw=this.angTo();this.go(K.A7[0])}
  else{this.pt2+=dt;if(this.pt2>(this.kind==='a'&&this.ph2===1?.8:.22))this.leave()}};
 for(const id in KIT)KIT[id].A7=KIT[id].n.filter(n=>!MV[n].end&&!MV[n].hop);
+// ---------- leader switch (guard + assist) ----------
+// The partner takes over: the two swap who they are, so health (as a share), chakra, swaps and the combo count carry over.
+// The new leader blinks in beside the old spot and dashes at the foe, so mid-combo the dash keeps the combo going.
+Fi.prototype.lead=function(){const s=G.sup[this.side],o=this.foe;if(!s||s.on||this.lsc>0||G.over||G.cine||G.clash||G.cut||HURT.has(this.st)||['down','up','ko','cine','rush','cast','throw','evade'].includes(this.st))return false;
+ const old=this.p.slice(),q=this.hp/this.d.hp,mid=HURT.has(o.st),k=this.side?1:-1;for(const n of['ci','d','m','el','alt','sc']){const x=this[n];this[n]=s[n];s[n]=x}
+ this.hp=Math.max(1,q*this.d.hp);this.hpL=this.hp;this.cur=PO[IDLE[this.d.id]].slice();this.kf=null;this.rb=null;this.tr.length=0;this.gh.length=0;this.tl=[0,0,0];s.rb=null;s.cur=PO[IDLE[s.d.id]].slice();s.kf=null;
+ this.lsc=LSCD;this.scd=Math.max(this.scd,4);poof(old);SFX.sub();const A=this.angTo();this.p=[old[0]+Math.cos(A)*1.4*k,0,old[2]-Math.sin(A)*1.4*k];const r=Math.hypot(this.p[0],this.p[2]);if(r>RAD-.4){this.p[0]*=(RAD-.4)/r;this.p[2]*=(RAD-.4)/r}this.gnd=true;this.v=[0,0,0];this.set('idle');this.yaw=this.angTo();poof(this.p);puff(this.p,this.el);
+ if(mid||this.dist()>2.2){this.set('dash',[[0,'dash',40]]);this.bd=false;this.dh=true;this.dc=-k;this.dy=this.angTo()+this.dc*.5;this.yaw=this.dy;this.ach=(o.st==='jug'||o.st==='blown'||o.st==='wall')&&!o.gnd?1:0;this.inv=.25;this.hov=.9;SFX.dash()}
+ if(mid){o.hs=Math.max(o.hs,.12);this.cbT=1.5}G.name(this.d.nm,this,1);G.pop(tx('lsw'),this,'ct');if(G.mode==='fight')hudInit();if(!this.ai){G.fk=.8;CAM.wp=.25}G.ev('switch',this);return true};
 // ---------- jutsu clash ----------
 const CLS=new Set(['falcon','fire','cres','tor','ice','sky']);
 const clsOk=q=>CLS.has(q.k)&&!q.ow.own&&q.t>0&&(q.k!=='sky'||q.n===0)&&(q.k!=='tor'||!q.c);

@@ -140,7 +140,7 @@ h1,h2,.big{font-family:var(--fd);font-weight:var(--fw);margin:0;line-height:1.05
 #btns #b-sp.cd::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(28,10,18,.72) calc(var(--cd,0)*360deg),transparent 0)}#b-sp b{position:relative;z-index:1}
 .land #btns{right:12px;bottom:10px}.land #joy{height:72%}.land #stk{left:104px}
 /* context: Attack turns into Grab while Guard is held, Jump pulses as Recover when an air recovery is possible */
-#btns #b-at.grab{background:rgba(32,196,228,.94);box-shadow:inset 0 0 0 3px #e6fbff,0 0 16px rgba(80,220,255,.85)}#btns #b-jp.rec{background:var(--gold);color:var(--ink);animation:rdy .45s ease-in-out infinite}
+#btns #b-sp.sw{filter:none;box-shadow:inset 0 0 0 3px #e6fbff,0 0 16px rgba(80,220,255,.85)}#btns #b-sp.sw b{background:rgba(32,196,228,.94);color:var(--ink)}#btns #b-at.grab{background:rgba(32,196,228,.94);box-shadow:inset 0 0 0 3px #e6fbff,0 0 16px rgba(80,220,255,.85)}#btns #b-jp.rec{background:var(--gold);color:var(--ink);animation:rdy .45s ease-in-out infinite}
 /* Simple mode: chakra progress ring toward the jutsu and ultimate costs */
 #b-ju::before,#b-ul::before{content:'';position:absolute;inset:-5px;border-radius:50%;pointer-events:none;background:conic-gradient(var(--gold) calc(var(--rq,0)*1turn),rgba(255,241,218,.16) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px))}
 /* Simple mode, landscape: all 8 buttons in a flat thumb arc around Attack, below half the screen height */

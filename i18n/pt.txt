@@ -301,3 +301,12 @@ Defesa auto
 Ataque
 Treino de troca
 Reposicionar
+Revezar
+Contra a parede!
+Pular
+Passo ninja
+Pule com o direcional para o lado ou para trás: um salto rápido em volta do rival ou um mortal para trás. Projéteis atravessam você.
+Cancelar com avanço
+Quando o golpe acerta, Avanço corta o ataque e voa até o rival. Se ele estiver no ar ou arremessado, vira direto um combo aéreo.
+Troca de líder
+Segure Defesa e toque Apoio: seu parceiro assume e avança, mesmo no meio de um combo.

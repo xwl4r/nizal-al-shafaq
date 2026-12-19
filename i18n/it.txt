@@ -301,3 +301,12 @@ Difesa auto
 Attacco
 Prova scambio
 Riposiziona
+Cambio
+Contro il muro!
+Salta
+Passo ninja
+Salta con la levetta di lato o indietro: un balzo rapido attorno al rivale o un salto mortale all’indietro. I proiettili ti attraversano.
+Annulla con scatto
+Quando un colpo va a segno, Scatto interrompe l’attacco e vola verso il rivale. Se è in aria o scagliato via, passa subito a una combo aerea.
+Cambio capo
+Tieni Difesa e tocca Aiuto: il tuo compagno subentra e scatta all’attacco, anche a metà combo.

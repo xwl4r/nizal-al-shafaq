@@ -301,3 +301,12 @@ Auto-Block
 Angriff
 Tausch-Übung
 Zurücksetzen
+Wechsel
+An die Wand!
+Überspringen
+Ninja-Schritt
+Springe mit dem Stick zur Seite oder nach hinten: ein schneller Satz um den Gegner oder ein Rückwärtssalto. Geschosse fliegen durch dich hindurch.
+Sprint-Abbruch
+Trifft ein Schlag, bricht Sprint den Angriff ab und fliegt auf den Gegner zu. Ist er in der Luft oder weggeschleudert, geht es direkt in eine Luftkombo.
+Anführerwechsel
+Halte Block und tippe Hilfe: dein Partner übernimmt und stürmt herein, sogar mitten in einer Kombo.
