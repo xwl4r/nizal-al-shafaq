@@ -310,3 +310,6 @@ Cancelar con impulso
 Si el golpe conecta, Impulso corta el ataque y vuela hacia el rival. Si está en el aire o salió despedido, pasa directo a un combo aéreo.
 Relevo de líder
 Mantén Defensa y toca Apoyo: tu compañero toma el relevo y entra con impulso, incluso en mitad de un combo.
+Mando conectado
+Mando
+A saltar · B lanzar · X atacar · Y chakra · LB apoyo · RB guardia (RB + LB: cambio) · LT jutsu · RT definitiva · Start pausa

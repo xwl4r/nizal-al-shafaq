@@ -310,3 +310,6 @@ Sprint-Abbruch
 Trifft ein Schlag, bricht Sprint den Angriff ab und fliegt auf den Gegner zu. Ist er in der Luft oder weggeschleudert, geht es direkt in eine Luftkombo.
 Anführerwechsel
 Halte Block und tippe Hilfe: dein Partner übernimmt und stürmt herein, sogar mitten in einer Kombo.
+Controller verbunden
+Controller
+A Sprung · B Wurf · X Angriff · Y Chakra · LB Hilfe · RB Block (RB + LB: Wechsel) · LT Jutsu · RT Ultimate · Start Pause

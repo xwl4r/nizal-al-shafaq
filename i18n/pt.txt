@@ -310,3 +310,6 @@ Cancelar com avanço
 Quando o golpe acerta, Avanço corta o ataque e voa até o rival. Se ele estiver no ar ou arremessado, vira direto um combo aéreo.
 Troca de líder
 Segure Defesa e toque Apoio: seu parceiro assume e avança, mesmo no meio de um combo.
+Controle conectado
+Controle
+A pular · B arremessar · X atacar · Y chakra · LB apoio · RB defesa (RB + LB: troca) · LT jutsu · RT supremo · Start pausa

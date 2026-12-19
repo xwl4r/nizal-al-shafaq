@@ -29,7 +29,7 @@ body{font:500 16px/1.5 var(--fb);color:var(--cr);user-select:none;-webkit-user-s
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 [hidden]{display:none!important}
 button{font:700 17px/1.2 var(--fb);color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}.gpf{outline:3px solid var(--gold)!important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,190,70,.25),0 0 18px rgba(255,190,70,.55)!important}.gp #pad{opacity:0!important;pointer-events:none!important}
 h1,h2,.big{font-family:var(--fd);font-weight:var(--fw);margin:0;line-height:1.05}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #about h2{font-size:42px;color:var(--gold)}#abx{display:grid;gap:8px;font-size:14px;line-height:1.5}#abx h3{margin:4px 0 0;font-size:18px;color:var(--gold)}#abx p{margin:0}#abx a{color:var(--gold)}.land #about .sheet{width:min(64%,560px);align-content:stretch;grid-template-rows:auto minmax(0,1fr) auto auto;overflow:hidden}.land #abx{overflow-y:auto;min-height:0;align-content:start}.land #pk:has(.sks) .seg button{height:clamp(30px,9.5vh,42px)}.land #pk .sks button{height:clamp(28px,8.5vh,38px)}.land #about h2{font-size:32px}
@@ -64,7 +64,7 @@ h1,h2,.big{font-family:var(--fd);font-weight:var(--fw);margin:0;line-height:1.05
 <small class="cr" data-i="rights"></small>
 <button id="rkb" data-go="prof"><b></b><small></small><em></em><i><u></u></i></button>
 <div id="ttl"><img id="emb" src="img/emblem.svg" alt=""><h1 data-i="title"></h1><p data-i="tag"></p></div>
-<div class="menu"><button id="m-q" data-k="quick" data-i="quick"></button><div class="trio"><button id="m-t" data-k="tour" data-i="tour"></button><button id="m-s" data-k="surv"><span data-i="surv"></span><small id="best"></small></button><button id="m-r" data-k="train" data-i="train"></button></div>
+<div class="menu"><button id="m-q" data-k="quick" data-i="quick" data-f></button><div class="trio"><button id="m-t" data-k="tour" data-i="tour"></button><button id="m-s" data-k="surv"><span data-i="surv"></span><small id="best"></small></button><button id="m-r" data-k="train" data-i="train"></button></div>
 <div class="lk"><button data-go="how" data-i="how"></button><button data-go="set" data-i="set"></button><button data-go="lang" class="gl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9z"/></svg><span class="lnm"></span></button></div></div>
 </section>
 <style>

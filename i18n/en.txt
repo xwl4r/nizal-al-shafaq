@@ -310,3 +310,6 @@ Dash Cancel
 Once a hit lands, Dash cuts the attack short and flies at the foe. Into a launched or blown-away foe it turns straight into an air combo.
 Leader Switch
 Hold Guard and tap Assist: your partner takes over and dashes in, even in the middle of a combo.
+Controller connected
+Controller
+A jump · B throw · X attack · Y chakra · LB assist · RB guard (hold RB + LB: switch) · LT jutsu · RT ultimate · Start pause

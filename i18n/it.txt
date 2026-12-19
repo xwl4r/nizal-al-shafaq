@@ -310,3 +310,6 @@ Annulla con scatto
 Quando un colpo va a segno, Scatto interrompe l’attacco e vola verso il rivale. Se è in aria o scagliato via, passa subito a una combo aerea.
 Cambio capo
 Tieni Difesa e tocca Aiuto: il tuo compagno subentra e scatta all’attacco, anche a metà combo.
+Controller collegato
+Controller
+A salto · B lancio · X attacco · Y chakra · LB supporto · RB parata (RB + LB: cambio) · LT jutsu · RT suprema · Start pausa

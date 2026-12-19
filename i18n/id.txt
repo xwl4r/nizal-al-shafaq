@@ -310,3 +310,6 @@ Batal dengan melesat
 Saat serangan kena, Melesat memotong serangan dan terbang ke lawan. Jika lawan melayang atau terpental, langsung jadi kombo udara.
 Ganti pemimpin
 Tahan Tahan lalu ketuk Bantuan: rekanmu mengambil alih dan melesat masuk, bahkan di tengah kombo.
+Kontroler terhubung
+Kontroler
+A lompat · B lempar · X serang · Y cakra · LB bantuan · RB tahan (RB + LB: ganti) · LT jutsu · RT pamungkas · Start jeda

@@ -310,3 +310,6 @@ Atılarak iptal
 Vuruş isabet edince Atıl saldırıyı keser ve rakibe uçar. Rakip havadaysa ya da savrulduysa doğrudan hava kombosuna geçer.
 Lider değişimi
 Savunmayı basılı tut ve Desteğe dokun: ortağın devralır ve atılır, kombonun ortasında bile.
+Kumanda bağlandı
+Kumanda
+A zıpla · B fırlat · X saldır · Y çakra · LB destek · RB savun (RB + LB: değiş) · LT jutsu · RT nihai · Start duraklat

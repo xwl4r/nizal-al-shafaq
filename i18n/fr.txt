@@ -310,3 +310,6 @@ Annulation par ruée
 Quand un coup touche, Ruée coupe l’attaque et fonce sur l’adversaire. S’il est en l’air ou projeté, elle enchaîne aussitôt un combo aérien.
 Relais de chef
 Maintiens Garde et touche Soutien : ton partenaire prend la main et fonce, même en plein combo.
+Manette connectée
+Manette
+A saut · B lancer · X attaque · Y chakra · LB soutien · RB garde (RB + LB : relais) · LT jutsu · RT ultime · Start pause
